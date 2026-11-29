@@ -5,6 +5,8 @@ title: Excel の準備
 
 # Excel の準備
 
+![開発タブを出し、Alt + F11 で VBE を開き、マクロ有効ブック（.xlsm）で保存する](./images/00-thumbnail.svg)
+
 VBA を書いて動かすまでの準備です。勉強会の前に一度通しておくと、当日すぐに手を動かせます。
 
 ## 使える Excel

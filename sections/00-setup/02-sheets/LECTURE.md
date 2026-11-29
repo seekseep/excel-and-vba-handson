@@ -5,6 +5,8 @@ title: スプレッドシートの準備
 
 # スプレッドシートの準備
 
+![練習用のスプレッドシートをコピーし、Apps Script エディタを開いて、初回だけ承認する](./images/00-thumbnail.svg)
+
 Google スプレッドシートでは、VBA の代わりに **Google Apps Script（GAS）** でマクロを書きます。言語は JavaScript ですが、この教材では VBA と同じ考え方で書けるところだけを使います。
 
 ## 必要なもの
