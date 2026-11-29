@@ -1,10 +1,12 @@
 /**
  * レクチャーのパス・配布物の命名規約を一元管理するモジュール。
  *
- *   sections/<sec>/<lec>/example        … 完成コード（本文の ::codeview / プレビューの元）
+ *   sections/<sec>/<lec>/example        … 完成コード（本文の ::tree・::diff の元）
+ *   sections/<sec>/<lec>/stages/<name>  … 本文の途中のデモに出す、その時点のコード（::::sheetdemo{stage=...}）
  *   sections/<sec>/<lec>/demos/<name>   … 解説用の小さなデモ（プレビューのみ）
  *   downloads/<sec>-<lec>-assets.zip    … 素材だけの ZIP（example/assets/ がある節のみ）
- * 練習用ブック（sections/<sec>/<lec>/book/）の配布名と URL は books.mjs。
+ * この教材ではコードの ZIP は配らない。練習用ブック（sections/<sec>/<lec>/book/）の配布名と URL は books.mjs、
+ * サンプルのスプレッドシートは spreadsheets.mjs。zipBasenameFor などは handson-builder の雛形の名残（今は使っていない）。
  *   preview/<sec>-<lec>/                … ライブプレビュー（build-previews.mjs）
  *   preview/<sec>-<lec>--<name>/        … デモのライブプレビュー（同上）
  */
@@ -17,7 +19,7 @@ export function parseLectureRel(lectureRel) {
   return m ? { sec: m[1], lec: m[2] } : null;
 }
 
-/** レクチャーの完成コードのディレクトリ（`sections/<sec>/<lec>/example`）。 */
+/** レクチャーの動くコードのディレクトリ（`sections/<sec>/<lec>/example`）。 */
 export function exampleDirOf(lectureRel) {
   return `${lectureRel}/example`;
 }
@@ -41,6 +43,55 @@ export function demoDirOf(lectureRel, name) {
  */
 export function previewNameOf(sec, lec, demo) {
   return demo ? `${sec}-${lec}--${demo}` : `${sec}-${lec}`;
+}
+
+/** 配布 ZIP のファイル名（`<sec>-<lec>.zip`）。 */
+export function zipBasenameFor(sec, lec) {
+  return `${sec}-${lec}.zip`;
+}
+
+/**
+ * project 方式の配布 ZIP の中のルートフォルダ名（`<sec>-<lec>`）。どの節の ZIP を展開しても名前がぶつからない。
+ * ::tree のエディタの題にも使う。
+ */
+export function zipRootFor(sec, lec) {
+  return `${sec}-${lec}`;
+}
+
+/**
+ * 教材ファイルかどうか（レクチャー相対パス）。project 方式の ZIP・::tree・::diff の対象から外す。
+ * generated/ は ::diff{base="generated"} の比べる相手（コマンドが作った直後のファイル）。
+ * README.md はレクチャーの説明なので ZIP には入れるが、ツリーには出さない（isTreeHidden）。
+ */
+export function isLectureAsset(relToLecture) {
+  return (
+    relToLecture === 'LECTURE.md' ||
+    relToLecture.startsWith('images/') ||
+    relToLecture.startsWith('demos/') ||
+    relToLecture.startsWith('generated/') ||
+    relToLecture.startsWith('stages/')
+  );
+}
+
+/**
+ * ::tree に出さないファイル（教材ファイルとレクチャー直下の README.md）。
+ * 練習用ブック（book/）は本文の `:::download` で配るので、ツリーにはコード（example/）だけを出す。
+ */
+export function isTreeHidden(relToLecture) {
+  return isLectureAsset(relToLecture) || relToLecture === 'README.md' || relToLecture.startsWith('book/');
+}
+
+/**
+ * 環境ごとの配布 ZIP のファイル名（`<sec>-<lec>-excel.zip` / `<sec>-<lec>-sheets.zip`）。
+ * Office マクロ系で、Excel には vba/、スプレッドシートには gas/ だけを入れる。
+ */
+export function platformZipBasenameFor(sec, lec, platform) {
+  return `${sec}-${lec}-${platform}.zip`;
+}
+
+/** サイト上の配布 ZIP への URL（`<base>/downloads/<sec>-<lec>.zip`）。 */
+export function downloadUrlFor(base, sec, lec) {
+  return `${base}/downloads/${zipBasenameFor(sec, lec)}`;
 }
 
 /** 素材だけの ZIP のファイル名（`<sec>-<lec>-assets.zip`）。 */

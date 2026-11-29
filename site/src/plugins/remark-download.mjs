@@ -13,6 +13,8 @@
  *
  * Google スプレッドシートの「コピーを作成」へのリンクはスプレッドシートを選んでいるときだけ、
  * それ以外（Excel のブック）は、スプレッドシートのリンクが並んでいるときは Excel を選んでいるときだけ出す。
+ * Excel のブック（.xlsx / .xlsm）へのリンクは、スプレッドシートのリンクが並んでいなくても Excel を選んでいるときだけ出す
+ * （第 2 章のようにサンプルのスプレッドシートが無い節で、スプレッドシートの受講者にブックを見せない）。
  */
 
 /** containerDirective を再帰的に拾うシンプルな visitor。 */
@@ -26,6 +28,8 @@ function visit(node, callback) {
 
 // `:::download` の中に書いた Google スプレッドシートのリンク（sync-lectures.mjs が `./spreadsheet` を差し替えたもの）。
 const SPREADSHEET_RE = /^https:\/\/docs\.google\.com\/spreadsheets\//;
+// Excel の練習用ブック（sync-lectures.mjs が `./start-book` / `./done-book` を差し替えたもの）。
+const BOOK_RE = /\.xls[xm]$/i;
 
 /** 子ノードを再帰的にたどって link ノードをすべて返す。 */
 function findLinks(node, out = []) {
@@ -75,7 +79,7 @@ export default function remarkDownload() {
       const buttons = links.map((l) =>
         isSheet(l)
           ? button({ href: l.url, label: l.children, className: ['platform-only--sheets'], icon: 'copy', download: false })
-          : button({ href: l.url, label: l.children, className: hasSheet ? ['platform-only--excel'] : [] }),
+          : button({ href: l.url, label: l.children, className: hasSheet || BOOK_RE.test(l.url) ? ['platform-only--excel'] : [] }),
       );
 
       if (buttons.length === 1) {

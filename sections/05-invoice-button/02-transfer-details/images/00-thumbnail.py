@@ -1,6 +1,7 @@
 """5-2 サムネ: 売上からその顧客の行だけを選んで、請求書の明細に書き写す。5 社分くり返す（SOURCE-PATH-GOAL + CYCLE）。"""
+import pathlib
 import sys
-sys.path.insert(0, "/Users/seekseep/.claude/skills/genfig")
+sys.path.insert(0, str(next(p / ".claude/skills/genfig" for p in pathlib.Path(__file__).resolve().parents if (p / ".claude/skills/genfig").is_dir())))
 from genfig import Canvas
 
 c = Canvas(900, 300)

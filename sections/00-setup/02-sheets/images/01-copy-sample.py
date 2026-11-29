@@ -1,6 +1,7 @@
 """サンプルのスプレッドシートは閲覧のみ。「コピーを作成」で自分のマイドライブに作ってから使う。始める状態と完成版の 2 種類（SOURCE-PATH-GOAL + BLOCKAGE）。"""
+import pathlib
 import sys
-sys.path.insert(0, "/Users/seekseep/.claude/skills/genfig")
+sys.path.insert(0, str(next(p / ".claude/skills/genfig" for p in pathlib.Path(__file__).resolve().parents if (p / ".claude/skills/genfig").is_dir())))
 from genfig import Canvas
 
 c = Canvas(1040, 450)

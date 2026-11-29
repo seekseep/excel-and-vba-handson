@@ -1,6 +1,7 @@
 """3-4: 原因の探し方の 4 手順。ずれを確かめる → 止める → 比べながら進める → 直して確かめる（合わなければ最初から）（CYCLE）。"""
+import pathlib
 import sys
-sys.path.insert(0, "/Users/seekseep/.claude/skills/genfig")
+sys.path.insert(0, str(next(p / ".claude/skills/genfig" for p in pathlib.Path(__file__).resolve().parents if (p / ".claude/skills/genfig").is_dir())))
 from genfig import Canvas
 
 c = Canvas(1000, 440)

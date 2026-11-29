@@ -1,6 +1,7 @@
 """1-1: 月末の 5 つの作業。1〜3 の集計は関数でできて、4・5 のシート作成と PDF は VBA の出番（SOURCE-PATH-GOAL + CONTAINER）。"""
+import pathlib
 import sys
-sys.path.insert(0, "/Users/seekseep/.claude/skills/genfig")
+sys.path.insert(0, str(next(p / ".claude/skills/genfig" for p in pathlib.Path(__file__).resolve().parents if (p / ".claude/skills/genfig").is_dir())))
 from genfig import Canvas
 
 c = Canvas(1240, 420)

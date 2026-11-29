@@ -1,6 +1,7 @@
 """3-1: この節の流れ。関数で答えを用意してから、各行の金額を VBA で出して見比べる（SOURCE-PATH-GOAL）。"""
+import pathlib
 import sys
-sys.path.insert(0, "/Users/seekseep/.claude/skills/genfig")
+sys.path.insert(0, str(next(p / ".claude/skills/genfig" for p in pathlib.Path(__file__).resolve().parents if (p / ".claude/skills/genfig").is_dir())))
 from genfig import Canvas
 
 c = Canvas(1000, 400)

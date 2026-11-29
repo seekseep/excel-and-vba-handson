@@ -121,7 +121,9 @@ stop:
 - [ ] J5 に H5 の顧客の合計を VBA で出した
 - [ ] `DebugPractice` の間違いを、ブレークポイントかログで見つけて直した
 
-::codeview[この節のコード（DebugPractice は直す前の状態）]{defaultFile="vba/DebugPractice.bas"}
+## この節を終えたときのディレクトリ
+
+::tree[この節のコード（DebugPractice は直す前の状態）]
 
 :::faq
 

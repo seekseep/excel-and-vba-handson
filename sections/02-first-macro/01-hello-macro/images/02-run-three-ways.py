@@ -1,6 +1,7 @@
 """Excel でマクロを動かす 3 つの入口。VBE の F5、「開発」→「マクロ」の一覧、シートのボタン。どれも同じ Hello が動く（SOURCE-PATH-GOAL の合流）。"""
+import pathlib
 import sys
-sys.path.insert(0, "/Users/seekseep/.claude/skills/genfig")
+sys.path.insert(0, str(next(p / ".claude/skills/genfig" for p in pathlib.Path(__file__).resolve().parents if (p / ".claude/skills/genfig").is_dir())))
 from genfig import Canvas
 
 c = Canvas(1000, 420)

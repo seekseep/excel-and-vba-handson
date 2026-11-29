@@ -2,8 +2,9 @@
 
 3-2 と 2-2 で同じ図を使う。直したらこのファイルと SVG を 2 か所にコピーする。
 """
+import pathlib
 import sys
-sys.path.insert(0, "/Users/seekseep/.claude/skills/genfig")
+sys.path.insert(0, str(next(p / ".claude/skills/genfig" for p in pathlib.Path(__file__).resolve().parents if (p / ".claude/skills/genfig").is_dir())))
 from genfig import Canvas
 
 c = Canvas(1000, 470)

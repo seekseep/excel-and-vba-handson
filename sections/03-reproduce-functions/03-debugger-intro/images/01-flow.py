@@ -1,6 +1,7 @@
 """3-3: デバッガーの流れ。置く → 実行する（黄色い行で止まる） → 変数を見る → 1 行進める（くり返す）→ 止める（SOURCE-PATH-GOAL + CYCLE）。"""
+import pathlib
 import sys
-sys.path.insert(0, "/Users/seekseep/.claude/skills/genfig")
+sys.path.insert(0, str(next(p / ".claude/skills/genfig" for p in pathlib.Path(__file__).resolve().parents if (p / ".claude/skills/genfig").is_dir())))
 from genfig import Canvas
 
 c = Canvas(1080, 420)

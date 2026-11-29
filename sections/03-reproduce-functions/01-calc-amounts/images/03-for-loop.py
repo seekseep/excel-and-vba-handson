@@ -1,6 +1,7 @@
 """3-1: For のくり返し。i が 2, 3, 4 … 31 と変わり、1 周ごとに i 行目の D × E を F に書く（CYCLE / SOURCE-PATH-GOAL）。"""
+import pathlib
 import sys
-sys.path.insert(0, "/Users/seekseep/.claude/skills/genfig")
+sys.path.insert(0, str(next(p / ".claude/skills/genfig" for p in pathlib.Path(__file__).resolve().parents if (p / ".claude/skills/genfig").is_dir())))
 sys.path.insert(0, "../../../../tools")
 from genfig import Canvas
 from figtable import table

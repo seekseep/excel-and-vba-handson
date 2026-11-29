@@ -1,6 +1,7 @@
 """6-3: よくある出欠表の 4 つの問題（①〜④）と、それを1 行に 1 件の出欠と社員マスタに設計し直す（SOURCE-PATH-GOAL + LINK）。"""
+import pathlib
 import sys
-sys.path.insert(0, "/Users/seekseep/.claude/skills/genfig")
+sys.path.insert(0, str(next(p / ".claude/skills/genfig" for p in pathlib.Path(__file__).resolve().parents if (p / ".claude/skills/genfig").is_dir())))
 sys.path.insert(0, "../../../../tools")
 from genfig import Canvas
 from figtable import table

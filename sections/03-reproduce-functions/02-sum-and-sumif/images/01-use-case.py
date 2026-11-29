@@ -1,6 +1,7 @@
 """3-2: SUM と SUMIF の使いどころ。10 月の明細から「月の合計」と「顧客ごとの合計」を出す（SPLITTING + SOURCE-PATH-GOAL）。"""
+import pathlib
 import sys
-sys.path.insert(0, "/Users/seekseep/.claude/skills/genfig")
+sys.path.insert(0, str(next(p / ".claude/skills/genfig" for p in pathlib.Path(__file__).resolve().parents if (p / ".claude/skills/genfig").is_dir())))
 from genfig import Canvas
 
 c = Canvas(1000, 440)

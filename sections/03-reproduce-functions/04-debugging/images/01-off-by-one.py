@@ -1,6 +1,7 @@
 """3-4: 1 行ずれのバグ。正しい SumTotal は 2 行目から足して 68,580。バグありは 3 行目から足すので 2 行目の 1,250 が抜けて 67,330（PART-WHOLE / SCALE）。"""
+import pathlib
 import sys
-sys.path.insert(0, "/Users/seekseep/.claude/skills/genfig")
+sys.path.insert(0, str(next(p / ".claude/skills/genfig" for p in pathlib.Path(__file__).resolve().parents if (p / ".claude/skills/genfig").is_dir())))
 from genfig import Canvas
 from genfig.tokens import PALETTE
 

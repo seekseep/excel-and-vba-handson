@@ -1,6 +1,7 @@
 """第3章: デバッガーの使い方。止める → 変数を見る → 1 行進める をくり返し、おかしな値を見つける（CYCLE + SOURCE-PATH-GOAL）。"""
+import pathlib
 import sys
-sys.path.insert(0, "/Users/seekseep/.claude/skills/genfig")
+sys.path.insert(0, str(next(p / ".claude/skills/genfig" for p in pathlib.Path(__file__).resolve().parents if (p / ".claude/skills/genfig").is_dir())))
 from genfig import Canvas
 
 c = Canvas(1040, 330)
