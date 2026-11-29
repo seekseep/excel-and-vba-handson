@@ -100,6 +100,7 @@ function normalizeLectureRef(ref) {
 }
 
 function baseLectureOf(lectureRel, from) {
+  if (from === 'none') return null;
   return from ? normalizeLectureRef(from) : previousProjectLecture(lectureRel);
 }
 

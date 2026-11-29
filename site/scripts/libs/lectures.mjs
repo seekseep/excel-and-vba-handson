@@ -58,6 +58,13 @@ export function isProjectLecture(lectureRel) {
   });
 }
 
+/**
+ * 「前の節」を章をまたいでたどるか（handson-builder の雛形の設定。雛形の既定は true）。
+ * この教材は章ごとに別の練習用ブック（first-macro・sales・invoice）で始め直すので false にし、同じ章の中だけでたどる。
+ * 章の最初の節は「前」が無く、::tree は作成・変更の印を付けない（books.mjs の startBookOf と同じ考え方）。
+ */
+const PREVIOUS_ACROSS_CHAPTERS = false;
+
 /** プロジェクトを持つレクチャーだけを順に返す。 */
 export function listProjectLectures() {
   return listLectures().filter(isProjectLecture);
@@ -65,17 +72,14 @@ export function listProjectLectures() {
 
 /**
  * 直前のプロジェクトを持つレクチャー（`sections/<sec>/<lec>`）。無ければ null。
- *
- * handson-builder の雛形は章をまたいでたどる（03 章の最初の節の「前」は 02 章の最後の節）が、
- * この教材は章ごとに別の練習用ブック（first-macro・sales・invoice）で始め直すので、同じ章の中だけでたどる。
- * 章の最初の節は「前」が無く、::tree は作成・変更の印を付けない（books.mjs の startBookOf と同じ考え方）。
+ * 章をまたぐかは PREVIOUS_ACROSS_CHAPTERS で決める。
  */
 export function previousProjectLecture(lectureRel) {
   const all = listLectures();
   const i = all.indexOf(lectureRel);
   const chapter = (rel) => rel.split('/').slice(0, 2).join('/');
   for (let j = (i === -1 ? all.length : i) - 1; j >= 0; j--) {
-    if (i !== -1 && chapter(all[j]) !== chapter(lectureRel)) return null;
+    if (!PREVIOUS_ACROSS_CHAPTERS && i !== -1 && chapter(all[j]) !== chapter(lectureRel)) return null;
     if (isProjectLecture(all[j])) return all[j];
   }
   return null;
