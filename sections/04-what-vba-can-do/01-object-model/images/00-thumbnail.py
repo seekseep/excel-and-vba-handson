@@ -1,6 +1,7 @@
 """第4章: Excel のオブジェクトの入れ子。Application ⊃ Workbook ⊃ Worksheet ⊃ Range（CONTAINER）。"""
+import pathlib
 import sys
-sys.path.insert(0, "/Users/seekseep/.claude/skills/genfig")
+sys.path.insert(0, str(next(p / ".claude/skills/genfig" for p in pathlib.Path(__file__).resolve().parents if (p / ".claude/skills/genfig").is_dir())))
 from genfig import Canvas
 
 c = Canvas(900, 460)

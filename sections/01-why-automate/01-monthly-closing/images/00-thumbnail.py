@@ -1,6 +1,7 @@
 """第1章サムネ: 手作業 → 関数 → VBA と道具を持ち替えて、月末の請求書づくりを片付ける（SOURCE-PATH-GOAL）。"""
+import pathlib
 import sys
-sys.path.insert(0, "/Users/seekseep/.claude/skills/genfig")
+sys.path.insert(0, str(next(p / ".claude/skills/genfig" for p in pathlib.Path(__file__).resolve().parents if (p / ".claude/skills/genfig").is_dir())))
 from genfig import Canvas
 
 c = Canvas(880, 300)

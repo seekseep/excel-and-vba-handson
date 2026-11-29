@@ -1,6 +1,7 @@
 """6-2: 顧客名を毎回手で打つと表記がゆれ、集計で別の会社に分かれる（SPLITTING）。"""
+import pathlib
 import sys
-sys.path.insert(0, "/Users/seekseep/.claude/skills/genfig")
+sys.path.insert(0, str(next(p / ".claude/skills/genfig" for p in pathlib.Path(__file__).resolve().parents if (p / ".claude/skills/genfig").is_dir())))
 sys.path.insert(0, "../../../../tools")
 from genfig import Canvas
 from figtable import table

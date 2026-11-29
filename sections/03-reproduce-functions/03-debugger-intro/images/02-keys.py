@@ -1,6 +1,7 @@
 """3-3: デバッガーの操作の対応表。Excel（VBE）のキー・メニューと、Apps Script エディタのボタン（表そのもの）。"""
+import pathlib
 import sys
-sys.path.insert(0, "/Users/seekseep/.claude/skills/genfig")
+sys.path.insert(0, str(next(p / ".claude/skills/genfig" for p in pathlib.Path(__file__).resolve().parents if (p / ".claude/skills/genfig").is_dir())))
 sys.path.insert(0, "../../../../tools")
 from genfig import Canvas
 from figtable import table

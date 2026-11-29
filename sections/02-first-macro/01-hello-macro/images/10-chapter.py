@@ -1,6 +1,7 @@
 """2 章で作るもの: メッセージを出す → セルに書く → 読んで計算して書く、の 3 つの小さなマクロ（SOURCE-PATH-GOAL）。"""
+import pathlib
 import sys
-sys.path.insert(0, "/Users/seekseep/.claude/skills/genfig")
+sys.path.insert(0, str(next(p / ".claude/skills/genfig" for p in pathlib.Path(__file__).resolve().parents if (p / ".claude/skills/genfig").is_dir())))
 from genfig import Canvas
 
 c = Canvas(1000, 300)

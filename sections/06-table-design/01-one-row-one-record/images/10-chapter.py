@@ -1,6 +1,7 @@
 """第 6 章: 1 行に 1 件の表にする → 同じことをマスタに分ける → 新しいシートを設計する（SOURCE-PATH-GOAL）。"""
+import pathlib
 import sys
-sys.path.insert(0, "/Users/seekseep/.claude/skills/genfig")
+sys.path.insert(0, str(next(p / ".claude/skills/genfig" for p in pathlib.Path(__file__).resolve().parents if (p / ".claude/skills/genfig").is_dir())))
 from genfig import Canvas
 
 c = Canvas(1000, 300)

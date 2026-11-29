@@ -16,13 +16,18 @@
 
   // `::codeview` のパネルも、選んだ環境のファイルを開いた状態にそろえる（もう一方のファイルは platform.css で一覧から隠す）。
   // vba/SalesSummary.bas を開いていたら gas/SalesSummary.gs のように、同じ名前の相方を優先する。
+  // `::tree` のパネルはレクチャーからのパス（example/vba/SalesSummary.bas）なので、example/ の下も見る。
+  function inPlatformDir(file, platform) {
+    return file.indexOf(DIR[platform]) === 0 || file.indexOf('example/' + DIR[platform]) === 0;
+  }
+
   function syncEditors(platform) {
     document.querySelectorAll('.editor').forEach(function (editor) {
       var active = editor.querySelector('.editor__file.is-active');
-      if (active && active.dataset.file.indexOf(DIR[platform]) === 0) return;
+      if (active && inPlatformDir(active.dataset.file, platform)) return;
       var files = Array.prototype.slice.call(editor.querySelectorAll('.editor__file'));
       var inDir = files.filter(function (btn) {
-        return btn.dataset.file.indexOf(DIR[platform]) === 0;
+        return inPlatformDir(btn.dataset.file, platform);
       });
       if (inDir.length === 0) return;
       var base = active ? baseName(active.dataset.file) : '';

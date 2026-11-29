@@ -30,6 +30,14 @@
   display: none;
 }
 
+/* `::tree` のパネル（レクチャーからのパス）でも、選んでいない環境のフォルダとファイルを隠す。 */
+:root:not([data-platform='sheets']) .editor__file[data-file^='example/gas/'],
+:root:not([data-platform='sheets']) .editor__dir[data-dir='example/gas'],
+:root[data-platform='sheets'] .editor__file[data-file^='example/vba/'],
+:root[data-platform='sheets'] .editor__dir[data-dir='example/vba'] {
+  display: none;
+}
+
 /* `::platform-choice`（進め方のページの冒頭）の、環境を選ぶ大きなボタン。 */
 .platform-choice {
   display: grid;

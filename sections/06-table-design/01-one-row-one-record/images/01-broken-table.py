@@ -1,6 +1,7 @@
 """6-1: 見やすく整えた表の、集計やマクロを止める 5 つの崩れと、それぞれ何が困るか（BLOCKAGE）。"""
+import pathlib
 import sys
-sys.path.insert(0, "/Users/seekseep/.claude/skills/genfig")
+sys.path.insert(0, str(next(p / ".claude/skills/genfig" for p in pathlib.Path(__file__).resolve().parents if (p / ".claude/skills/genfig").is_dir())))
 sys.path.insert(0, "../../../../tools")
 from genfig import Canvas
 from figtable import table

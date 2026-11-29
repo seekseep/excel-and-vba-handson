@@ -1,6 +1,7 @@
 """6-1: データの表の 3 つの決まり。1 行に 1 件、1 列に 1 種類、1 セルに 1 つの値（PART-WHOLE）。"""
+import pathlib
 import sys
-sys.path.insert(0, "/Users/seekseep/.claude/skills/genfig")
+sys.path.insert(0, str(next(p / ".claude/skills/genfig" for p in pathlib.Path(__file__).resolve().parents if (p / ".claude/skills/genfig").is_dir())))
 from genfig import Canvas
 
 c = Canvas(1000, 330)

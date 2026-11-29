@@ -2,8 +2,9 @@
 
 0-3 と 3-1（91-last-row）に同じ図を置く。直すときは両方の images/ で走らせる。
 """
+import pathlib
 import sys
-sys.path.insert(0, "/Users/seekseep/.claude/skills/genfig")
+sys.path.insert(0, str(next(p / ".claude/skills/genfig" for p in pathlib.Path(__file__).resolve().parents if (p / ".claude/skills/genfig").is_dir())))
 sys.path.insert(0, "../../../../tools")
 from genfig import Canvas
 from figtable import table

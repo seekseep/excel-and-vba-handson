@@ -3,8 +3,9 @@
 上の段が出来上がるパス、下の段がそれぞれの部品を作るコード（コード → 値の向きに矢印）。
 キャンバスを表示幅（720px）にして、座標と字の大きさを表示どおりにしている。
 """
+import pathlib
 import sys
-sys.path.insert(0, "/Users/seekseep/.claude/skills/genfig")
+sys.path.insert(0, str(next(p / ".claude/skills/genfig" for p in pathlib.Path(__file__).resolve().parents if (p / ".claude/skills/genfig").is_dir())))
 from genfig import Canvas
 from genfig.text import text_width
 

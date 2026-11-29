@@ -1,6 +1,7 @@
 """6-1（6-3 の 00-thumbnail と同じ図）: 元のデータ（明細とマスタ）と、見せる表（集計と帳票）を分ける（CONTAINER + SOURCE-PATH-GOAL）。"""
+import pathlib
 import sys
-sys.path.insert(0, "/Users/seekseep/.claude/skills/genfig")
+sys.path.insert(0, str(next(p / ".claude/skills/genfig" for p in pathlib.Path(__file__).resolve().parents if (p / ".claude/skills/genfig").is_dir())))
 from genfig import Canvas
 
 c = Canvas(1100, 360)

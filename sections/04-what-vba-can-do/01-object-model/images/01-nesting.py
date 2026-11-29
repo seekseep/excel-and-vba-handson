@@ -3,8 +3,9 @@
 上の段のコードの部品と、下の段の箱の左端をそろえ、「外側から内側へ `.` でたどる」ことを見せる。
 キャンバスを表示幅（720px）にして、座標と字の大きさを表示どおりにしている。
 """
+import pathlib
 import sys
-sys.path.insert(0, "/Users/seekseep/.claude/skills/genfig")
+sys.path.insert(0, str(next(p / ".claude/skills/genfig" for p in pathlib.Path(__file__).resolve().parents if (p / ".claude/skills/genfig").is_dir())))
 from genfig import Canvas
 from genfig.text import text_width
 

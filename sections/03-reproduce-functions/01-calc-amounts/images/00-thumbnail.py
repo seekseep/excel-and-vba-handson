@@ -1,6 +1,7 @@
 """第3章サムネ: 同じ売上明細を関数と VBA の 2 通りで集計し、答えが一致する（SPLITTING → 合流）。"""
+import pathlib
 import sys
-sys.path.insert(0, "/Users/seekseep/.claude/skills/genfig")
+sys.path.insert(0, str(next(p / ".claude/skills/genfig" for p in pathlib.Path(__file__).resolve().parents if (p / ".claude/skills/genfig").is_dir())))
 from genfig import Canvas
 
 c = Canvas(900, 360)

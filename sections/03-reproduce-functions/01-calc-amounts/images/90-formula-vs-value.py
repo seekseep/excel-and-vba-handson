@@ -2,8 +2,9 @@
 
 3-1・3-2・3-4 と 1-1 で同じ図を使う。直したらこのファイルと SVG を 4 か所にコピーする。
 """
+import pathlib
 import sys
-sys.path.insert(0, "/Users/seekseep/.claude/skills/genfig")
+sys.path.insert(0, str(next(p / ".claude/skills/genfig" for p in pathlib.Path(__file__).resolve().parents if (p / ".claude/skills/genfig").is_dir())))
 sys.path.insert(0, "../../../../tools")
 from genfig import Canvas
 from figtable import table

@@ -22,13 +22,9 @@ title: PDF にしてボタンから実行する
 
 :::::platform
 ::::excel
-```vb
-        ' ブックと同じフォルダに PDF を書き出す
-        pdfPath = ThisWorkbook.Path & Application.PathSeparator & "請求書_" & customerName & ".pdf"
-        invoiceSheet.ExportAsFixedFormat Type:=xlTypePDF, Filename:=pdfPath
-```
+::diff{file="example/vba/Invoice.bas"}
 
-`Dim pdfPath As String` も足します。実行すると、ブックと同じフォルダに 5 つの PDF ができます。
+実行すると、ブックと同じフォルダに 5 つの PDF ができます。
 
 :::warning[PDF が保存できないときは]
 - **OneDrive に保存したブック** では `ThisWorkbook.Path` が `https://…` になり、PDF を書き出せないことがあります。ブックをデスクトップなど PC の中のフォルダに保存し直してください
@@ -207,7 +203,9 @@ msgbox = 5 件の請求書を作りました
 - **明細が 20 行を超えたら** — テンプレートの明細欄は 20 行です。超えたときにどうするか（エラーにする、2 ページ目を作る）を考えて実装する
 - **メールで送る** — 作った PDF を顧客に送るところまで自動化する。Excel なら Outlook、スプレッドシートなら `GmailApp` を使います。ただし誤送信は取り返しがつかないので、まず「下書きを作る」までにするのがおすすめです
 
-::codeview[この章の完成コード]
+## この節を終えたときのディレクトリ
+
+::tree[この章の完成コード]
 
 :::faq
 

@@ -1,6 +1,7 @@
 """6-2: 名前でつなぐと、社名の変更で全部の行を直し、同姓同名を区別できない。コードなら 1 セルで済み、区別もできる（BALANCE）。"""
+import pathlib
 import sys
-sys.path.insert(0, "/Users/seekseep/.claude/skills/genfig")
+sys.path.insert(0, str(next(p / ".claude/skills/genfig" for p in pathlib.Path(__file__).resolve().parents if (p / ".claude/skills/genfig").is_dir())))
 sys.path.insert(0, "../../../../tools")
 from genfig import Canvas
 from figtable import table

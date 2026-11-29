@@ -168,7 +168,9 @@ End If
 ```
 :::
 
-::codeview[この節の完成コード]{defaultFile="vba/SalesSummary.bas"}
+## この節を終えたときのディレクトリ
+
+::tree[この節の完成コード]
 
 :::faq
 
