@@ -89,7 +89,7 @@ tabs = 請求書_ひまわり商事 <- 請求書テンプレート
 
 ## 付録
 
-- [過去のハンズオン](./PAST-HANDSON.md) … これまでに作ったハンズオンの一覧
+- [その他のハンズオン](./PAST-HANDSON.md) … これまでに作ったハンズオンの一覧
 - [この資料の作り方](./HOW-THIS-WAS-MADE.md) … この教材を作るのに使った Claude Code のスキル（genfig と handson-builder）の紹介
 
 ## ライセンス
