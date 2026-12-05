@@ -197,7 +197,6 @@ export default defineConfig({
         {
           label: '付録',
           items: [
-            { label: 'その他のハンズオン', link: '/past-handson/' },
             { label: 'この資料の作り方', link: '/how-this-was-made/' },
           ],
         },
