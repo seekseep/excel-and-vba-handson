@@ -2,6 +2,8 @@
   "title": "はじめての VBA ハンズオン",
   "description": "Excel 作業を自動化しよう",
   "category": "office",
+  "level": 1,
+  "audience": "Excel の作業を自動化したい、プログラミング未経験の人",
   "tags": [],
   "publishedAt": "2026-10-20",
   "visibility": "public",
