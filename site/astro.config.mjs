@@ -144,9 +144,10 @@ export default defineConfig({
         './src/styles/gbrowser.css',
         './src/styles/debug.css',
       ],
-      // テーマ切り替えの左に Excel ／ スプレッドシートの切り替えを置く。
+      // テーマ切り替えの場所に Excel ／ スプレッドシートの切り替えを置き、いつもライトで表示する。
       components: {
         ThemeSelect: './src/components/ThemeSelect.astro',
+        ThemeProvider: './src/components/ThemeProvider.astro',
       },
       // `:::code` が付けた startLineNumber / startNewLineNumber を読んで
       // ガターに行番号を出す自作プラグイン。それ以外のコードブロックには何もしない。
