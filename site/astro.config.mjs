@@ -198,6 +198,7 @@ export default defineConfig({
           label: '付録',
           items: [
             { label: 'この資料の作り方', link: '/how-this-was-made/' },
+            { label: 'ライセンス', link: '/license/' },
           ],
         },
       ],
