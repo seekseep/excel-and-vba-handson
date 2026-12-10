@@ -197,13 +197,8 @@ export default defineConfig({
         { label: '4. VBAだからできること', items: [{ autogenerate: { directory: '04-what-vba-can-do' } }] },
         { label: '5. ボタンひとつで請求書を作ろう', items: [{ autogenerate: { directory: '05-invoice-button' } }] },
         { label: '6. 扱いやすい表を作ろう', items: [{ autogenerate: { directory: '06-table-design' } }] },
-        {
-          label: '付録',
-          items: [
-            { label: 'この資料の作り方', link: '/how-this-was-made/' },
-            { label: 'ライセンス', link: '/license/' },
-          ],
-        },
+        { label: '付録', link: '/how-this-was-made/' },
+        { label: 'ライセンス', link: '/license/' },
       ],
       editLink: {
         baseUrl: `${repoUrl}/edit/main/`,
