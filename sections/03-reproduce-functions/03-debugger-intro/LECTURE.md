@@ -125,7 +125,7 @@ console.log(i, sheet.getRange(i, 6).getValue(), total);
 
 :::::platform
 ::::excel
-「売上」シートの **売上合計を出す** ボタンを押します（「開発」タブ →「マクロ」で `SumTotal` を選んで「実行」を押しても同じです）。
+「開発」タブ →「マクロ」で `SumTotal` を選んで「実行」を押します。
 ::::
 ::::sheets
 Apps Script エディタの関数の選択欄で `sumTotal` を選び、「▶ 実行」を押します。
