@@ -73,7 +73,7 @@ Sub CalcTaxIncluded()
 End Sub
 ```
 
-- `Dim price As Long` … `price` という名前の **変数**（値を入れておく箱）を用意する。`As Long` は「整数を入れる箱」という意味
+- `Dim price As Long` … `price` という名前の **変数**（値を入れておく箱）を用意する。`As Long` は「整数を入れる箱」という意味。`Dim` は **ディム** と読みます（Dimension の略）
 - `price = Range("B1").Value` … B1 の値を `price` に入れる
 - `Int(price * 1.1)` … 1.1 倍して、小数点以下を切り捨てる
 ::::

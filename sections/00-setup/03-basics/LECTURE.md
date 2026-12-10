@@ -15,6 +15,52 @@ title: 基本的な知識
 
 VBA と GAS という言語そのものの書き方です。Excel やスプレッドシートを操作しないプログラムでも同じように使います。
 
+### キーワードの読み方
+
+コードに出てくる英語の読み方と、元の英語です。
+
+:::::platform
+::::excel
+| キーワード | 読み | 元の英語 | 意味 |
+|---|---|---|---|
+| `Sub` 〜 `End Sub` | サブ／エンドサブ | Subroutine | 名前の付いた手順（マクロ） |
+| `Function` | ファンクション | Function | 値を返す手順 |
+| `Dim` | ディム | Dimension | 変数を用意する |
+| `As` | アズ | as | 〜として（型を決める） |
+| `Long` | ロング | Long Integer | 整数 |
+| `String` | ストリング | String | 文字列 |
+| `Double` | ダブル | Double-precision | 小数 |
+| `Set` | セット | set | オブジェクトを変数に入れる |
+| `If` `Then` `Else` `End If` | イフ／ゼン／エルス／エンドイフ | if, then, else | 条件で分ける |
+| `For` `To` `Next` | フォー／トゥー／ネクスト | for, to, next | 番号で回す |
+| `For Each` `In` | フォーイーチ／イン | for each, in | 全部について回す |
+| `MsgBox` | メッセージボックス | Message Box | 小窓を出す |
+| `Debug.Print` | デバッグプリント | debug, print | イミディエイト ウィンドウに出す |
+| `Option Explicit` | オプションエクスプリシット | explicit（明示的な） | 変数の宣言を強制する |
+| `Range` | レンジ | range（範囲） | セル・セル範囲 |
+| `Cells` | セルズ | cells | 行と列の番号で指すセル |
+| `Worksheets` | ワークシーツ | worksheets | シートの集まり |
+| `Application` | アプリケーション | application | Excel そのもの |
+
+VBA は Visual Basic for Applications（ビジュアルベーシック・フォー・アプリケーションズ）の略です。
+::::
+::::sheets
+| キーワード | 読み | 元の英語 | 意味 |
+|---|---|---|---|
+| `function` | ファンクション | function | 名前の付いた手順（関数） |
+| `const` | コンスト | constant（定数） | あとで変えない変数 |
+| `let` | レット | let | あとで変える変数 |
+| `if` `else` | イフ／エルス | if, else | 条件で分ける |
+| `for` `of` | フォー／オブ | for, of | くり返す |
+| `return` | リターン | return | 値を返す |
+| `SpreadsheetApp` | スプレッドシートアップ | Spreadsheet App | スプレッドシートそのもの |
+| `getRange` | ゲットレンジ | get range | セル・セル範囲を取る |
+| `console.log` | コンソールログ | console, log | 実行ログに出す |
+
+GAS は Google Apps Script（グーグル・アップス・スクリプト）の略です。
+::::
+:::::
+
 ### マクロの形
 
 マクロは「名前の付いた手順のかたまり」です。はじまりと終わりの間に、上から順に実行したい命令を書きます。（2 章）
