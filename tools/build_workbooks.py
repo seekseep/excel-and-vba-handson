@@ -401,28 +401,9 @@ def save_xlsm(wb, lecture_dir, name, buttons=()):
 
 
 # 節ごとのボタン。表示する文字は本文（「◯◯」ボタンを押します）と揃える
-SALES_BUTTONS = {
-    "CalcAmounts": Button("売上", "L2", "金額を計算", "CalcAmounts"),
-    "SumTotal": Button("売上", "L5", "売上合計を出す", "SumTotal"),
-    "SumByCustomer": Button("売上", "L8", "顧客別に集計", "SumByCustomer"),
-    "SumAllCustomers": Button("売上", "L11", "全顧客を集計", "SumAllCustomers"),
-    "SumTotalWithBug": Button("売上", "L14", "合計（バグあり）", "SumTotalWithBug"),
-}
-DEMO_BUTTONS = {
-    "ShowObjects": Button("売上", "L2", "ブックの情報を出す", "ShowObjects"),
-    "DecorateSales": Button("売上", "L5", "表を整える", "DecorateSales"),
-    "SplitByCustomer": Button("売上", "L8", "顧客別に分ける", "SplitByCustomer"),
-    "DeleteDemoSheets": Button("売上", "L11", "増えたシートを消す", "DeleteDemoSheets"),
-    "SaveBackup": Button("売上", "L14", "バックアップを保存", "SaveBackup"),
-}
 INVOICE_BUTTONS = {
     "CreateInvoices": Button("顧客", "F2", "請求書を作る", "CreateInvoices"),
     "DeleteInvoices": Button("顧客", "F5", "請求書シートを消す", "DeleteInvoices"),
-}
-FIRST_BUTTONS = {
-    "Hello": Button("Sheet1", "D2", "あいさつする", "Hello"),
-    "WriteCells": Button("Sheet1", "D5", "セルに書く", "WriteCells"),
-    "CalcTaxIncluded": Button("Sheet1", "D8", "税込価格を計算", "CalcTaxIncluded"),
 }
 
 
@@ -608,8 +589,8 @@ def main():
 
     # 2 章: 空白のブックから始める。終えた状態として、空のシートにマクロを入れたブックを作る
     for lecture, buttons in (
-        ("01-hello-macro", pick(FIRST_BUTTONS, "Hello")),
-        ("02-cells-and-variables", pick(FIRST_BUTTONS, "Hello")),
+        ("01-hello-macro", ()),
+        ("02-cells-and-variables", ()),
     ):
         wb = Workbook()
         wb.active.title = "Sheet1"
@@ -639,13 +620,12 @@ def main():
         for i, (name, *_rest) in enumerate(CUSTOMERS, start=5):
             wb["売上"].cell(row=i, column=10, value=totals[name])
 
-    # ボタンは受講者がマクロを書いた節で置く（3-1 で金額を計算、3-2 で残りの 2 つ）
-    summary = pick(SALES_BUTTONS, "CalcAmounts", "SumTotal", "SumByCustomer")
+    # ボタンは第 5 章で初めて置く。それまでのブックには置かない（「開発」→「マクロ」で実行する）
     for lecture, end_state, buttons, with_start in (
-        ("01-calc-amounts", end_31, pick(SALES_BUTTONS, "CalcAmounts"), True),
-        ("02-sum-and-sumif", end_32, summary, False),
-        ("03-debugger-intro", end_32, summary, False),
-        ("04-debugging", end_34, summary + pick(SALES_BUTTONS, "SumAllCustomers", "SumTotalWithBug"), True),
+        ("01-calc-amounts", end_31, (), True),
+        ("02-sum-and-sumif", end_32, (), False),
+        ("03-debugger-intro", end_32, (), False),
+        ("04-debugging", end_34, (), True),
     ):
         wb = Workbook()
         ws = wb.active
@@ -656,8 +636,8 @@ def main():
 
     # 4 章: 同じ表を金額まで埋めた状態（デモは集計済みの表から始める）
     for lecture, buttons in (
-        ("01-object-model", pick(DEMO_BUTTONS, "ShowObjects")),
-        ("02-sheet-operations", list(DEMO_BUTTONS.values())),
+        ("01-object-model", ()),
+        ("02-sheet-operations", ()),
     ):
         wb = Workbook()
         ws = wb.active
