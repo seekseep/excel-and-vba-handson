@@ -24,7 +24,7 @@ table(c, x0, y0, [
 def note(x, y, title, body, color):
     n = c.sticky(x, y, 280, 48 + 28 * (body.count("\n") + 1) + 16, color=color, weight="thin")
     c.text(x + 16, y + 32, title, scale="label", align="left")
-    c.text(x + 16, y + 62, body, scale="caption", align="left")
+    c.text(x + 16, y + 62, body, scale="body", align="left")
     return n
 
 n1 = note(14, 40, "① セルの結合", "値は先頭の 1 行だけ。\n2 行目の顧客が空で\nSUMIF・フィルター・\n並べ替えから漏れる", "red")

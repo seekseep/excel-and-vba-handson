@@ -20,11 +20,11 @@ for x, color, head, sub, rows in groups:
     w = 336
     c.sticky(x, 56, w, 228, color=color, weight="thin")
     c.text(x + w / 2, 90, head, scale="label", fill="#0f172a")
-    c.text(x + w / 2, 116, sub, scale="body")
+    c.text(x + w / 2, 116, sub, scale="label")
     for i, (code, meaning) in enumerate(rows):
         y = 134 + i * 48
         c.sticky(x + 24, y, w - 48, 38, color=color, rx=8, weight="thin")
-        c.text(x + 40, y + 25, code, scale="body", font="technical", weight="700",
+        c.text(x + 40, y + 25, code, scale="label", font="technical", weight="700",
                fill="#0f172a", align="left")
-        c.text(x + w - 40, y + 25, meaning, scale="body", align="right")
+        c.text(x + w - 40, y + 25, meaning, scale="label", align="right")
 c.save("03-property-method.svg")

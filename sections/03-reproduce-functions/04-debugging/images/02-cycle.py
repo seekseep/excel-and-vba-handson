@@ -18,10 +18,10 @@ cards = []
 for x, y, color, title, body in STEPS:
     cards.append(c.sticky(x, y, W, H, color=color, weight="thin"))
     c.text(x + W / 2, y + 40, title, scale="label")
-    c.text(x + W / 2, y + 74, body, scale="caption")
+    c.text(x + W / 2, y + 74, body, scale="body")
 c.link(cards[0], cards[1])
 c.link(cards[1], cards[2])
 c.link(cards[2], cards[3])
 c.link(cards[3], cards[0], primary=False, dash="dashed")
-c.text(280, 246, "合わなければ ① から", scale="caption", align="left")
+c.text(280, 246, "合わなければ ① から", scale="body", align="left")
 c.save("02-cycle.svg")

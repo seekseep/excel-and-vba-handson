@@ -18,7 +18,7 @@ x = 450 - (sum(widths) + gap * (len(parts) - 1)) / 2
 for (s, col, note), w in zip(parts, widths):
     if col:
         c.sticky(x, 24, w, 46, color=col, rx=6, weight="thin")
-        c.text(x + w / 2, 96, note, scale="caption")
+        c.text(x + w / 2, 96, note, scale="body")
     c.text(x + w / 2, 55, s, scale="label", font="technical")
     x += w + gap
 
@@ -28,7 +28,7 @@ sx = 120
 table(c, sx, 150, [
     ["A 日付", "B 顧客", "C 商品", "D 住所（この式）"],
     ["10/07", "ひまわり商事", "ホッチキス", "東京都中央区ひまわり…"],
-], [70, 130, 90, 210], color="gray", h=h, scale="body",
+], [70, 130, 90, 210], color="gray", h=h, scale="label",
     fills={(0, k): "gray" for k in range(4)} | {(1, 1): "yellow", (1, 3): "green"})
 
 c.text(100, 345, "顧客", scale="label", align="right")
@@ -38,7 +38,7 @@ table(c, sx, ky, [
     ["ひまわり商事", "〒104-0000", "東京都中央区ひまわり…"],
     ["あおば設計事務所", "〒160-0000", "東京都新宿区あおば台…"],
     ["みなと物産", "〒231-0000", "神奈川県横浜市中区…"],
-], [140, 110, 210], color="gray", h=h, scale="body",
+], [140, 110, 210], color="gray", h=h, scale="label",
     fills={(0, 0): "blue", (0, 1): "gray", (0, 2): "green", (1, 0): "yellow", (1, 2): "green"})
 
 b2 = (sx + 70 + 65, 150 + h * 2)
@@ -53,5 +53,5 @@ c.link((rx, 150 + h * 1.5), (sx + 500, 150 + h * 1.5))
 c.text(rx + 16, 262, "② 同じ行の\n　 C 列を\n③ 返す", scale="label", align="left")
 
 note = c.sticky(120, 510, 660, 60, color="yellow", weight="thin", rx=8)
-c.text(450, 548, "第 5 章のマクロも同じつなぎ方（顧客名で 2 枚のシートをつなぐ）", scale="caption")
+c.text(450, 548, "第 5 章のマクロも同じつなぎ方（顧客名で 2 枚のシートをつなぐ）", scale="body")
 c.save("04-xlookup.svg")

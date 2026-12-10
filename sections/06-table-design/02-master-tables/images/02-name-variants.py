@@ -26,5 +26,5 @@ summary = table(c, 600, 107, [
     ["ヒマワリ商事", "900"],
 ], [170, 90], color="orange", h=34, fills={(r, 0): "red" for r in range(2, 5)})
 c.link(sales, summary, label="SUMIF")
-c.text(480, 310, "人には同じ会社に見えても、関数やマクロには別の文字列。1 社が 4 社に分かれる（␣ は末尾の空白）", scale="caption")
+c.text(480, 310, "人には同じ会社に見えても、関数やマクロには別の文字列。1 社が 4 社に分かれる（␣ は末尾の空白）", scale="body")
 c.save("02-name-variants.svg")

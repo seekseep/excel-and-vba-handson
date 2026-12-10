@@ -11,16 +11,16 @@ c.sticky(752, 40, 464, 340, color="blue", weight="thin", dash="dashed")
 c.text(984, 76, "VBA の出番", scale="label")
 
 steps = [
-    (140, "1. 金額を出す", "単価 × 数量\nを各行に", "1f9ee"),        # 🧮
-    (374, "2. 売上合計", "月の合計を\n出す", "1f4ca"),                # 📊
-    (608, "3. 顧客ごとの合計", "5 社それぞれの\n合計を出す", "1f465"),  # 👥
-    (868, "4. 請求書を作る", "ひな形をコピーして\n宛名と明細を書き写す", "1f4c4"),  # 📄
-    (1100, "5. PDF で保存", "5 社分を\nそれぞれ保存", "1f4c1"),      # 📁
+    (140, "1. 金額を出す", "各行に\n単価×数量", "1f9ee"),        # 🧮
+    (374, "2. 売上合計", "月の合計", "1f4ca"),                # 📊
+    (608, "3. 顧客別", "5 社の合計", "1f465"),  # 👥
+    (868, "4. 請求書を作る", "ひな形に\n宛名と明細", "1f4c4"),  # 📄
+    (1100, "5. PDF で保存", "5 社分を\n保存", "1f4c1"),      # 📁
 ]
 nodes = []
 for x, title, detail, cp in steps:
     n = c.node(x, 190, title, emoji_cp=cp, label_scale="label")
-    c.text(x, n.below(26), detail, scale="caption")
+    c.text(x, n.below(26), detail, scale="body")
     nodes.append(n)
 for a, b in zip(nodes, nodes[1:]):
     c.link(a, b)

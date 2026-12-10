@@ -12,7 +12,7 @@ names = ["ひまわり商事", "あおば設計事務所", "みなと物産", "�
 for i, n in enumerate(names):
     y = 82 + i * 58
     c.sticky(440, y, 220, 44, color="yellow", rx=8, weight="thin")
-    c.text(550, y + 29, n, scale="body")
+    c.text(550, y + 29, n, scale="label")
 save = c.node(900, 210, "ブックのコピーを保存", emoji_cp="1f4be", label_scale="label")  # 💾
 c.link(sales, group, label="振り分ける")
 c.link(group, save, label="保存")

@@ -7,19 +7,21 @@ from genfig import Canvas
 c = Canvas(1000, 400)
 c.text(500, 44, "この節の流れ：答えを用意してから、VBA で出す", scale="heading")
 
-rows = c.node(110, 225, "売上明細\n単価・数量 30 行", emoji_cp="1f4d2")        # 📒
+rows = c.node(80, 210, "売上明細\n30 行", emoji_cp="1f4d2", label_scale="label")        # 📒
 
-func = c.sticky(240, 130, 240, 190, color="yellow", weight="thin")
-c.text(360, 170, "① 関数で答えを用意", scale="label")
-c.text(360, 232, "F2 に =D2*E2\nF31 までコピー", scale="body")
-c.text(360, 290, "（SUM・SUMIF も）", scale="body")
+func = c.sticky(160, 105, 320, 210, color="yellow", weight="thin")
+c.text(320, 150, "① 関数で答えを用意", scale="heading")
+c.text(320, 208, "F2: =D2*E2", scale="heading", font="technical")
+c.text(320, 252, "F31 までコピー", scale="label")
+c.text(320, 290, "SUM・SUMIF も", scale="label")
 
-vba = c.sticky(530, 130, 240, 190, color="blue", weight="thin")
-c.text(650, 170, "② VBA で金額を出す", scale="label")
-c.text(650, 232, "単価 × 数量 を\n31 行目までくり返す", scale="body")
-c.text(650, 290, "（For 〜 Next）", scale="body")
+vba = c.sticky(520, 105, 320, 210, color="blue", weight="thin")
+c.text(680, 150, "② VBA で金額を出す", scale="heading")
+c.text(680, 208, "For i = 2 To 31", scale="heading", font="technical")
+c.text(680, 252, "単価 × 数量 を", scale="label")
+c.text(680, 290, "1 行ずつ F 列に書く", scale="label")
 
-ok = c.node(890, 225, "①と②の金額が\n同じか見比べる", emoji_cp="2705")          # ✅
+ok = c.node(925, 210, "①と②を\n見比べる", emoji_cp="2705", label_scale="label")   # ✅
 
 c.link(rows, func)
 c.link(func, vba)
