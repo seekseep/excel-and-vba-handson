@@ -606,26 +606,29 @@ def main():
         for r, (_, _, _, price, quantity) in enumerate(sales, start=2):
             ws.cell(row=r, column=6, value=price * quantity)
 
+    def put_function_answers(ws):
+        # 3-1 の「まずは関数で解く」で受講者が入れる式。3-2 以降は J 列（VBA）をこの I 列と見比べる
+        ws["I2"] = "=SUM(F2:F31)"
+        for r in range(5, 10):
+            ws.cell(row=r, column=9, value=f"=SUMIF($B$2:$B$31, H{r}, $F$2:$F$31)")
+
     def end_31(wb):
         fill_amounts(wb["売上"])
+        put_function_answers(wb["売上"])
 
     def end_32(wb):
         ws = wb["売上"]
         fill_amounts(ws)
+        put_function_answers(ws)
         ws["J2"] = sum(totals.values())
         ws["J5"] = totals[CUSTOMERS[0][0]]
-
-    def end_34(wb):
-        end_32(wb)
-        for i, (name, *_rest) in enumerate(CUSTOMERS, start=5):
-            wb["売上"].cell(row=i, column=10, value=totals[name])
 
     # ボタンは第 5 章で初めて置く。それまでのブックには置かない（「開発」→「マクロ」で実行する）
     for lecture, end_state, buttons, with_start in (
         ("01-calc-amounts", end_31, (), True),
         ("02-sum-and-sumif", end_32, (), False),
         ("03-debugger-intro", end_32, (), False),
-        ("04-debugging", end_34, (), True),
+        ("04-debugging", end_32, (), True),
     ):
         wb = Workbook()
         ws = wb.active

@@ -38,7 +38,7 @@ Apps Script エディタの関数の選択欄で `sumTotalWithBug` を選び、�
 ::::
 :::::
 
-::::sheetdemo[SumTotalWithBug を実行すると、J2 が 67,330 になる（関数の 68,580 と合わない）]{book="book/sales.xlsx" sheet="売上" macro="SumTotalWithBug" macros="CalcAmounts,SumAllCustomers,SumByCustomer,SumTotal,SumTotalWithBug"}
+::::sheetdemo[SumTotalWithBug を実行すると、J2 が 67,330 になる（関数の 68,580 と合わない）]{book="book/sales.xlsx" sheet="売上" macro="SumTotalWithBug" macros="CalcAmounts,SumByCustomer,SumTotal,SumTotalWithBug"}
 before F2:F31 = 1250, 2500, 1360, 1650, 1800, 6800, 360, 1200, 1250, 600, 11000, 60, 1100, 8160, 1800, 6800, 1100, 8160, 600, 120, 900, 360, 250, 1250, 250, 500, 2500, 3200, 500, 1200
 before I2 = 68580
 J2 = 67330

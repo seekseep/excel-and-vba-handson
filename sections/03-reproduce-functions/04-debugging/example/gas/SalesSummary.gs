@@ -29,17 +29,3 @@ function sumByCustomer() {
   }
   sheet.getRange('J5').setValue(total);
 }
-
-function sumAllCustomers() {
-  const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('売上');
-  const lastRow = sheet.getLastRow();
-  for (let c = 5; c <= 9; c++) {
-    let total = 0;
-    for (let i = 2; i <= lastRow; i++) {
-      if (sheet.getRange(i, 2).getValue() === sheet.getRange(c, 8).getValue()) {
-        total = total + sheet.getRange(i, 6).getValue();
-      }
-    }
-    sheet.getRange(c, 10).setValue(total);
-  }
-}

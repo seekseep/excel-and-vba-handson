@@ -39,21 +39,3 @@ Sub SumByCustomer()
     Next i
     Range("J5").Value = total
 End Sub
-
-Sub SumAllCustomers()
-    Dim lastRow As Long
-    Dim c As Long
-    Dim i As Long
-    Dim total As Long
-
-    lastRow = Cells(Rows.Count, 1).End(xlUp).Row
-    For c = 5 To 9
-        total = 0
-        For i = 2 To lastRow
-            If Cells(i, 2).Value = Cells(c, 8).Value Then
-                total = total + Cells(i, 6).Value
-            End If
-        Next i
-        Cells(c, 10).Value = total
-    Next c
-End Sub
