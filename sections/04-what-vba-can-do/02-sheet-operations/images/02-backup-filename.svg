@@ -2,31 +2,31 @@
 <defs><marker id="aR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="#475569"/></marker><marker id="aRsub" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="#94a3b8"/></marker></defs>
 <rect x="0" y="0" width="720" height="370" fill="#ffffff"/>
 <text x="360" y="34" text-anchor="middle" font-size="17.0" fill="#475569" font-weight="600">5 つの部品を &amp; でつないで、1 本のパスにする（例は Windows）</text>
-<rect x="56.36" y="96" width="203.2" height="44" rx="4" fill="#dcfce7" stroke="#22c55e" stroke-width="2.0"/>
-<text x="157.96" y="123" text-anchor="middle" font-size="15.0" fill="#0f172a" font-weight="700" font-family="'SFMono-Regular','Consolas','Noto Sans Mono','Courier New',monospace">C:\Users\…\Documents</text>
-<text x="157.96" y="82" text-anchor="middle" font-size="15.0" fill="#475569" font-weight="400">このブックのフォルダ</text>
-<path d="M157.96 174.00 L157.96 144.00" fill="none" stroke="#94a3b8" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 6" marker-end="url(#aRsub)"/>
-<text x="157.96" y="196" text-anchor="middle" font-size="15.0" fill="#0f172a" font-weight="400" font-family="'SFMono-Regular','Consolas','Noto Sans Mono','Courier New',monospace">ThisWorkbook.Path</text>
-<rect x="259.56" y="96" width="25.36" height="44" rx="4" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2.0"/>
-<text x="272.24" y="123" text-anchor="middle" font-size="15.0" fill="#0f172a" font-weight="700" font-family="'SFMono-Regular','Consolas','Noto Sans Mono','Courier New',monospace">\</text>
-<text x="272.24" y="82" text-anchor="middle" font-size="15.0" fill="#475569" font-weight="400">区切り</text>
-<path d="M272.24 294.00 L272.24 144.00" fill="none" stroke="#94a3b8" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 6" marker-end="url(#aRsub)"/>
-<text x="272.24" y="316" text-anchor="middle" font-size="15.0" fill="#0f172a" font-weight="400" font-family="'SFMono-Regular','Consolas','Noto Sans Mono','Courier New',monospace">Application.PathSeparator</text>
-<text x="272.24" y="340" text-anchor="middle" font-size="15.0" fill="#475569" font-weight="400">Windows は \、Mac は /</text>
-<rect x="284.92" y="96" width="159.52" height="44" rx="4" fill="#dbeafe" stroke="#3b82f6" stroke-width="2.0"/>
-<text x="364.68" y="123" text-anchor="middle" font-size="15.0" fill="#0f172a" font-weight="700" font-family="'SFMono-Regular','Consolas','Noto Sans Mono','Courier New',monospace">売上_バックアップ_</text>
-<text x="364.68" y="82" text-anchor="middle" font-size="15.0" fill="#475569" font-weight="400">決まった文字</text>
-<path d="M364.68 174.00 L364.68 144.00" fill="none" stroke="#94a3b8" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 6" marker-end="url(#aRsub)"/>
-<text x="364.68" y="196" text-anchor="middle" font-size="15.0" fill="#0f172a" font-weight="400" font-family="'SFMono-Regular','Consolas','Noto Sans Mono','Courier New',monospace">"売上_バックアップ_"</text>
-<rect x="444.44" y="96" width="156.4" height="44" rx="4" fill="#fef9c3" stroke="#f59e0b" stroke-width="2.0"/>
-<text x="522.64" y="123" text-anchor="middle" font-size="15.0" fill="#0f172a" font-weight="700" font-family="'SFMono-Regular','Consolas','Noto Sans Mono','Courier New',monospace">20261022_143005</text>
-<text x="522.64" y="82" text-anchor="middle" font-size="15.0" fill="#475569" font-weight="400">今の日時</text>
-<path d="M522.64 234.00 L522.64 144.00" fill="none" stroke="#94a3b8" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 6" marker-end="url(#aRsub)"/>
-<text x="522.64" y="256" text-anchor="middle" font-size="15.0" fill="#0f172a" font-weight="400" font-family="'SFMono-Regular','Consolas','Noto Sans Mono','Courier New',monospace">Format(Now, "yyyymmdd_hhnnss")</text>
-<text x="522.64" y="280" text-anchor="middle" font-size="15.0" fill="#475569" font-weight="400">年月日_時分秒（nn は分）</text>
-<rect x="600.84" y="96" width="62.8" height="44" rx="4" fill="#ede9fe" stroke="#8b5cf6" stroke-width="2.0"/>
-<text x="632.24" y="123" text-anchor="middle" font-size="15.0" fill="#0f172a" font-weight="700" font-family="'SFMono-Regular','Consolas','Noto Sans Mono','Courier New',monospace">.xlsm</text>
-<text x="632.24" y="82" text-anchor="middle" font-size="15.0" fill="#475569" font-weight="400">拡張子</text>
-<path d="M632.24 174.00 L632.24 144.00" fill="none" stroke="#94a3b8" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 6" marker-end="url(#aRsub)"/>
-<text x="632.24" y="196" text-anchor="middle" font-size="15.0" fill="#0f172a" font-weight="400" font-family="'SFMono-Regular','Consolas','Noto Sans Mono','Courier New',monospace">".xlsm"</text>
+<rect x="21.208" y="96" width="228.16" height="44" rx="4" fill="#dcfce7" stroke="#22c55e" stroke-width="2.0"/>
+<text x="135.288" y="123" text-anchor="middle" font-size="17.0" fill="#0f172a" font-weight="700" font-family="'SFMono-Regular','Consolas','Noto Sans Mono','Courier New',monospace">C:\Users\…\Documents</text>
+<text x="135.288" y="82" text-anchor="middle" font-size="17.0" fill="#475569" font-weight="600">フォルダ</text>
+<path d="M135.29 174.00 L135.29 144.00" fill="none" stroke="#94a3b8" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 6" marker-end="url(#aRsub)"/>
+<text x="135.288" y="196" text-anchor="middle" font-size="17.0" fill="#0f172a" font-weight="600" font-family="'SFMono-Regular','Consolas','Noto Sans Mono','Courier New',monospace">ThisWorkbook.Path</text>
+<rect x="249.368" y="96" width="26.608" height="44" rx="4" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2.0"/>
+<text x="262.672" y="123" text-anchor="middle" font-size="17.0" fill="#0f172a" font-weight="700" font-family="'SFMono-Regular','Consolas','Noto Sans Mono','Courier New',monospace">\</text>
+<text x="262.672" y="82" text-anchor="middle" font-size="17.0" fill="#475569" font-weight="600">区切り</text>
+<path d="M262.67 294.00 L262.67 144.00" fill="none" stroke="#94a3b8" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 6" marker-end="url(#aRsub)"/>
+<text x="262.672" y="316" text-anchor="middle" font-size="17.0" fill="#0f172a" font-weight="600" font-family="'SFMono-Regular','Consolas','Noto Sans Mono','Courier New',monospace">Application.PathSeparator</text>
+<text x="262.672" y="340" text-anchor="middle" font-size="17.0" fill="#475569" font-weight="600">Windows は \、Mac は /</text>
+<rect x="275.976" y="96" width="178.656" height="44" rx="4" fill="#dbeafe" stroke="#3b82f6" stroke-width="2.0"/>
+<text x="365.304" y="123" text-anchor="middle" font-size="17.0" fill="#0f172a" font-weight="700" font-family="'SFMono-Regular','Consolas','Noto Sans Mono','Courier New',monospace">売上_バックアップ_</text>
+<text x="365.304" y="82" text-anchor="middle" font-size="17.0" fill="#475569" font-weight="600">文字</text>
+<path d="M365.30 174.00 L365.30 144.00" fill="none" stroke="#94a3b8" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 6" marker-end="url(#aRsub)"/>
+<text x="365.304" y="196" text-anchor="middle" font-size="17.0" fill="#0f172a" font-weight="600" font-family="'SFMono-Regular','Consolas','Noto Sans Mono','Courier New',monospace">"売上_バックアップ_"</text>
+<rect x="454.632" y="96" width="175.12" height="44" rx="4" fill="#fef9c3" stroke="#f59e0b" stroke-width="2.0"/>
+<text x="542.192" y="123" text-anchor="middle" font-size="17.0" fill="#0f172a" font-weight="700" font-family="'SFMono-Regular','Consolas','Noto Sans Mono','Courier New',monospace">20261022_143005</text>
+<text x="542.192" y="82" text-anchor="middle" font-size="17.0" fill="#475569" font-weight="600">今の日時</text>
+<path d="M542.19 234.00 L542.19 144.00" fill="none" stroke="#94a3b8" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 6" marker-end="url(#aRsub)"/>
+<text x="542.192" y="256" text-anchor="middle" font-size="17.0" fill="#0f172a" font-weight="600" font-family="'SFMono-Regular','Consolas','Noto Sans Mono','Courier New',monospace">Format(Now, "yyyymmdd_hhnnss")</text>
+<text x="542.192" y="280" text-anchor="middle" font-size="17.0" fill="#475569" font-weight="600">年月日_時分秒（nn は分）</text>
+<rect x="629.752" y="96" width="69.04" height="44" rx="4" fill="#ede9fe" stroke="#8b5cf6" stroke-width="2.0"/>
+<text x="664.272" y="123" text-anchor="middle" font-size="17.0" fill="#0f172a" font-weight="700" font-family="'SFMono-Regular','Consolas','Noto Sans Mono','Courier New',monospace">.xlsm</text>
+<text x="664.272" y="82" text-anchor="middle" font-size="17.0" fill="#475569" font-weight="600">拡張子</text>
+<path d="M664.27 174.00 L664.27 144.00" fill="none" stroke="#94a3b8" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 6" marker-end="url(#aRsub)"/>
+<text x="664.272" y="196" text-anchor="middle" font-size="17.0" fill="#0f172a" font-weight="600" font-family="'SFMono-Regular','Consolas','Noto Sans Mono','Courier New',monospace">".xlsm"</text>
 </svg>

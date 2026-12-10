@@ -25,5 +25,5 @@ customers = table(c, 630, 132, [
     ["みなと物産", "横浜市中区みなと 5-5-1", "鈴木 様"],
 ], [130, 170, 84], color="blue", h=32, fills={(r, 0): "yellow" for r in range(1, 4)})
 c.link(sales, customers, label="顧客名で引く", both=False)
-c.text(520, 330, "住所や担当者は顧客シートに 1 回だけ書く。売上には「どの顧客か」だけを書く", scale="caption")
+c.text(520, 330, "住所や担当者は顧客シートに 1 回だけ書く。売上には「どの顧客か」だけを書く", scale="body")
 c.save("00-thumbnail.svg")

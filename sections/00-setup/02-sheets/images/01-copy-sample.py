@@ -18,12 +18,12 @@ for cy, where, button, name, note in rows:
         box = c.sticky(x, cy - 70, 300, 140, color=color, weight="thin")
         c.emoji(cp, x + 18, cy - 54, 40)                                   # 🔒 / ✏️
         c.text(x + 170, cy - 22, name, scale="heading")
-        c.text(x + 150, cy + 18, note, scale="caption")
-        c.text(x + 150, cy + 48, status, scale="caption", fill=fill)
+        c.text(x + 150, cy + 18, note, scale="body")
+        c.text(x + 150, cy + 48, status, scale="body", fill=fill)
         if x == 40:
             src = box
         else:
             dst = box
     c.link(src, dst, label="コピーを作成", label_pos="above")
-    c.text(520, cy + 28, f"{where}\n「{button}」", scale="caption")
+    c.text(520, cy + 28, f"{where}\n「{button}」", scale="body")
 c.save("01-copy-sample.svg")

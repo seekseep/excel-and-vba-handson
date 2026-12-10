@@ -14,7 +14,7 @@ srcs = []
 for y, title, note in ways:
     srcs.append(c.sticky(30, y, 340, 100, color="blue", weight="thin"))
     c.text(200, y + 38, title, scale="label", fill="#0f172a")
-    c.text(200, y + 64, note, scale="caption")
+    c.text(200, y + 64, note, scale="body")
 hello = c.hexagon(500, 150, 160, 100, color="purple")
 c.text(580, 208, "Hello", scale="heading", font="technical")
 msg = c.node(860, 200, "「こんにちは、VBA！」", emoji_cp="1f4ac", w=100, h=80, label_scale="label")   # 💬

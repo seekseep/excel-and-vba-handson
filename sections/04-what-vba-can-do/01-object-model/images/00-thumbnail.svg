@@ -9,5 +9,5 @@
 <text x="150" y="198" text-anchor="start" font-size="21.25" fill="#475569" font-weight="600">シート（Worksheet） ― 例: Worksheets("売上")</text>
 <rect x="160" y="220" width="580" height="110" rx="16" fill="#fef9c3" stroke="#f59e0b" stroke-width="2.0"/>
 <text x="190" y="258" text-anchor="start" font-size="21.25" fill="#475569" font-weight="600">セル（Range） ― 例: Range("B2")、Cells(2, 2)</text>
-<text x="190" y="300" text-anchor="start" font-size="16.25" fill="#475569" font-weight="400">.Value で値、.Interior.Color で背景色</text>
+<text x="190" y="300" text-anchor="start" font-size="18.75" fill="#475569" font-weight="400">.Value で値、.Interior.Color で背景色</text>
 </svg>

@@ -15,7 +15,7 @@ def box(x, y, color, lines, mono=()):
     n_lines = len(lines)
     for i, s in enumerate(lines):
         yy = y + 42 + (i - (n_lines - 1) / 2) * 28 + 6
-        c.text(x + W / 2, yy, s, scale="caption", font="technical" if i in mono else None)
+        c.text(x + W / 2, yy, s, scale="body", font="technical" if i in mono else None)
     return n
 
 c.text(X0, 100, "Excel", scale="label", align="left")
@@ -31,7 +31,7 @@ for row in (e, s):
     c.link(row[1], row[2])
 
 op = c.sticky(cols[1], 400, W, 70, color="gray", rx=8, weight="thin", dash="dashed")
-c.text(cols[1] + W / 2, 430, "開いたとき（onOpen）に", scale="caption")
-c.text(cols[1] + W / 2, 456, "メニューを作って登録する", scale="caption")
+c.text(cols[1] + W / 2, 430, "開いたとき（onOpen）に", scale="body")
+c.text(cols[1] + W / 2, 456, "メニューを作って登録する", scale="body")
 c.link(op, s[1], primary=False)
 c.save("01-button-vs-menu.svg")

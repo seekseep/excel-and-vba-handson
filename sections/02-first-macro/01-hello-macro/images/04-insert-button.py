@@ -16,12 +16,12 @@ for k, (small, big) in enumerate(steps):
     c.text(x + 24, 48, f"{k + 1}", scale="heading")
     if small:
         lines = small.count("\n") + 1
-        c.text(x + W / 2, 162 - 36 - lines * 25 + 14, small, scale="caption")
+        c.text(x + W / 2, 162 - 36 - lines * 25 + 14, small, scale="body")
         c.text(x + W / 2, 158, big, scale="label")
     else:
         c.text(x + W / 2, 126, big, scale="label")
     if prev:
         c.link(prev, n)
     prev = n
-c.text(493, 218, "置くと「マクロの登録」が開く", scale="caption")
+c.text(493, 218, "置くと「マクロの登録」が開く", scale="body")
 c.save("04-insert-button.svg")

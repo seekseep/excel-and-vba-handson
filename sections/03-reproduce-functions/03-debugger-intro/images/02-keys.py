@@ -16,6 +16,6 @@ table(c, 40, 76, [
     ["④ 1 行進める", "F8（Mac は ⌘ + Shift + I）", "ステップ オーバー"],
     ["続きを一気に", "F5", "再開（▶）"],
     ["⑤ 止める", "■ リセット", "■ 停止"],
-], [150, 290, 380], color="blue", h=34, scale="body",
+], [150, 290, 380], color="blue", h=34, scale="label",
     fills={(0, 1): "green", (0, 2): "yellow"})
 c.save("02-keys.svg")

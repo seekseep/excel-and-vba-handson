@@ -11,9 +11,9 @@ sales = c.node(120, 180, "売上明細 30 行", emoji_cp="1f4ca", label_scale="l
 amt = c.node(400, 180, "金額", emoji_cp="1f9ee", label_scale="label")                # 🧮
 tot = c.node(690, 180, "売上合計", emoji_cp="1f4b0", label_scale="label")            # 💰
 cus = c.node(980, 180, "顧客別の合計", emoji_cp="1f465", label_scale="label")        # 👥
-c.text(400, amt.below(26), "F 列（For でくり返す）", scale="caption")
-c.text(690, tot.below(26), "J2 = 68,580（SUM）", scale="caption")
-c.text(980, cus.below(26), "J5〜J9（If で選ぶ・SUMIF）", scale="caption")
+c.text(400, amt.below(26), "F 列（For）", scale="body")
+c.text(690, tot.below(26), "J2（SUM）", scale="body")
+c.text(980, cus.below(26), "J5（If・SUMIF）", scale="body")
 c.link(sales, amt)
 c.link(amt, tot)
 c.link(tot, cus)

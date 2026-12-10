@@ -7,7 +7,7 @@
 """
 from genfig.geom import Poly, pts_rect
 from genfig.node import Node
-from genfig.text import esc
+from genfig.text import esc, font_size, text_width
 from genfig.tokens import CENTER_R, PALETTE, SCALE
 
 GRID = "#cbd5e1"
@@ -21,7 +21,7 @@ def table(c, x, y, rows, widths, color="blue", h=32, fills=None, scale="caption"
     - 文字列が "" のセルは空のまま描く
     - vmerges は [(行, 列, 行数, 文字列)]。縦に結合したセルを重ねて描く
     """
-    size, weight = SCALE[scale]
+    size, weight = font_size(scale), SCALE[scale][1]
     fills = fills or {}
     border = PALETTE[color]["border"]
     for r, row in enumerate(rows):
@@ -34,10 +34,11 @@ def table(c, x, y, rows, widths, color="blue", h=32, fills=None, scale="caption"
             c.raw(f'<rect x="{cx:g}" y="{y + r * h:g}" width="{w:g}" height="{h:g}" '
                   f'fill="{bg}" stroke="{GRID}" stroke-width="1"/>')
             if text:
-                ty = y + r * h + h / 2 + size * CENTER_R
                 fw = "700" if r == 0 else weight
+                fs = _fit(text, size, w)
+                ty = y + r * h + h / 2 + fs * CENTER_R
                 c.raw(f'<text x="{cx + w / 2:g}" y="{ty:g}" text-anchor="middle" '
-                      f'font-size="{size}" font-weight="{fw}" fill="#0f172a">{esc(text)}</text>')
+                      f'font-size="{fs:.1f}" font-weight="{fw}" fill="#0f172a">{esc(text)}</text>')
             cx += w
             k += span
     for r, k, n, text in vmerges:
@@ -48,7 +49,14 @@ def table(c, x, y, rows, widths, color="blue", h=32, fills=None, scale="caption"
     return Node(x + W / 2, y + H / 2, W, H, Poly(pts_rect(x, y, W, H)), color=color)
 
 
+def _fit(text, size, w):
+    """セルの幅に収まる字の大きさ。収まるなら size のまま、はみ出すなら縮める。"""
+    tw = text_width(text, size, bold=True)
+    return size if tw <= w - 8 else size * (w - 8) / tw
+
+
 def _cell(c, x, y, w, h, text, size, weight, bg="#ffffff"):
+    size = _fit(text, size, w)
     c.raw(f'<rect x="{x:g}" y="{y:g}" width="{w:g}" height="{h:g}" '
           f'fill="{bg}" stroke="{GRID}" stroke-width="1"/>')
     c.raw(f'<text x="{x + w / 2:g}" y="{y + h / 2 + size * CENTER_R:g}" text-anchor="middle" '

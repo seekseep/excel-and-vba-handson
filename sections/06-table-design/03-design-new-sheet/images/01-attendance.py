@@ -22,14 +22,14 @@ before = table(c, 40, 76, [
 
 def mark(x, y, n):
     c.raw(f'<circle cx="{x}" cy="{y}" r="15" fill="#ef4444"/>')
-    c.text(x, y + 7, n, scale="caption", fill="#ffffff", bold=True)
+    c.text(x, y + 7, n, scale="body", fill="#ffffff", bold=True)
 
 mark(310, 62, "1")
 mark(340, 148, "2")
 mark(180, 62, "3")
 mark(476, 236, "4")
 c.text(530, 110, "① 日付の列が増える\n② 「遅刻」の数え方が決まっていない\n③ 部署を何か所も持っている\n④ 研修ごとに表が分かれている",
-       scale="body", align="left")
+       scale="label", align="left")
 
 c.text(40, 370, "1 行に 1 件の出欠", scale="heading", align="left")
 att = table(c, 40, 396, [

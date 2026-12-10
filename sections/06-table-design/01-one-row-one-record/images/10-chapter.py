@@ -13,7 +13,7 @@ steps = [
 nodes = []
 for x, title, detail, cp in steps:
     n = c.node(x, 120, title, emoji_cp=cp, label_scale="label")
-    c.text(x, n.below(26), detail, scale="caption")
+    c.text(x, n.below(26), detail, scale="body")
     nodes.append(n)
 for a, b in zip(nodes, nodes[1:]):
     c.link(a, b)

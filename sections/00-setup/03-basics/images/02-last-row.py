@@ -33,15 +33,15 @@ right = gx + sum(widths)
 y31 = gy + h * 6.5
 ybottom = gy + h * 9.5
 c.link((right + 8, ybottom), (right + 8, y31), route="elbow", start="e", end="e", stub=40)
-c.text(right + 24, (y31 + ybottom) / 2 - 4, "End(xlUp)\nCtrl + ↑ で上へ", scale="caption", align="left")
+c.text(right + 24, (y31 + ybottom) / 2 - 4, "End(xlUp)\nCtrl + ↑ で上へ", scale="body", align="left", font="technical")
 
 tx = 430
-c.text(tx, gy + h * 1.5, "Cells(Rows.Count, 1)", scale="body", align="left", font="technical", fill="#0f172a")
-c.text(tx + 24, gy + h * 1.5 + 30, ".End(xlUp).Row", scale="body", align="left", font="technical", fill="#0f172a")
-c.text(tx, gy + h * 1.5 + 64, "GAS は sheet.getLastRow()", scale="caption", align="left")
-c.text(tx, y31 + 8, "lastRow = 31", scale="heading", align="left", fill="#b45309")
-c.text(tx, y31 + 40, "値がある最後の行で止まる", scale="caption", align="left")
-c.text(tx, ybottom + 6, "Rows.Count … いちばん下の行", scale="caption", align="left")
+c.text(tx, gy + h * 1.5, "Cells(Rows.Count, 1)", scale="label", align="left", font="technical", fill="#0f172a")
+c.text(tx + 24, gy + h * 1.5 + 30, ".End(xlUp).Row", scale="label", align="left", font="technical", fill="#0f172a")
+c.text(tx, gy + h * 1.5 + 64, "GAS は sheet.getLastRow()", scale="body", align="left", font="technical")
+c.text(tx, y31 + 8, "lastRow = 31", scale="heading", align="left", fill="#b45309", font="technical")
+c.text(tx, y31 + 40, "値がある最後の行で止まる", scale="body", align="left")
+c.text(tx, ybottom + 6, "Rows.Count … いちばん下の行", scale="body", align="left")
 c.link((tx - 12, y31), (right + 24, y31), primary=False, dash="dashed")
 c.link((tx - 12, ybottom), (right + 24, ybottom), primary=False, dash="dashed", head=False)
 c.save("02-last-row.svg")
