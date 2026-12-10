@@ -1,4 +1,4 @@
-"""5-3: Excel でシートにボタンを置く手順（SOURCE-PATH-GOAL）。"""
+"""2-1: Excel でシートにボタンを置く手順（SOURCE-PATH-GOAL）。"""
 import pathlib
 import sys
 sys.path.insert(0, str(next(p / ".claude/skills/genfig" for p in pathlib.Path(__file__).resolve().parents if (p / ".claude/skills/genfig").is_dir())))
@@ -24,4 +24,4 @@ for k, (small, big) in enumerate(steps):
         c.link(prev, n)
     prev = n
 c.text(493, 218, "置くと「マクロの登録」が開く", scale="caption")
-c.save("02-insert-button.svg")
+c.save("04-insert-button.svg")
