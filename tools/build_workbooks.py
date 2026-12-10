@@ -623,17 +623,12 @@ def main():
         ws["J2"] = sum(totals.values())
         ws["J5"] = totals[CUSTOMERS[0][0]]
 
-    def end_34(wb):
-        end_32(wb)
-        for i, (name, *_rest) in enumerate(CUSTOMERS, start=5):
-            wb["売上"].cell(row=i, column=10, value=totals[name])
-
     # ボタンは第 5 章で初めて置く。それまでのブックには置かない（「開発」→「マクロ」で実行する）
     for lecture, end_state, buttons, with_start in (
         ("01-calc-amounts", end_31, (), True),
         ("02-sum-and-sumif", end_32, (), False),
         ("03-debugger-intro", end_32, (), False),
-        ("04-debugging", end_34, (), True),
+        ("04-debugging", end_32, (), True),
     ):
         wb = Workbook()
         ws = wb.active
