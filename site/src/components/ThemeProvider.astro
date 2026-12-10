@@ -1,0 +1,14 @@
+---
+/**
+ * Starlight の ThemeProvider を差し替えて、いつもライトで表示する。
+ * この教材はダークモードを使わない（OS の設定や以前に保存したテーマにも従わない）。
+ */
+---
+
+<script is:inline>
+  document.documentElement.dataset.theme = 'light';
+  try { localStorage.removeItem('starlight-theme'); } catch (e) {}
+</script>
+<style is:global>
+  :root { color-scheme: light; }
+</style>
