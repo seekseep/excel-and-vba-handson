@@ -606,12 +606,20 @@ def main():
         for r, (_, _, _, price, quantity) in enumerate(sales, start=2):
             ws.cell(row=r, column=6, value=price * quantity)
 
+    def put_function_answers(ws):
+        # 3-1 の「まずは関数で解く」で受講者が入れる式。3-2 以降は J 列（VBA）をこの I 列と見比べる
+        ws["I2"] = "=SUM(F2:F31)"
+        for r in range(5, 10):
+            ws.cell(row=r, column=9, value=f"=SUMIF($B$2:$B$31, H{r}, $F$2:$F$31)")
+
     def end_31(wb):
         fill_amounts(wb["売上"])
+        put_function_answers(wb["売上"])
 
     def end_32(wb):
         ws = wb["売上"]
         fill_amounts(ws)
+        put_function_answers(ws)
         ws["J2"] = sum(totals.values())
         ws["J5"] = totals[CUSTOMERS[0][0]]
 
