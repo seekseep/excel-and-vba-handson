@@ -265,7 +265,7 @@ function displayText(rel, buf) {
  * 左のツリーでファイルを選ぶと、右に中身が出る。前の節と比べて足したファイルには「作成」、
  * 変えたファイルには「変更」の印が付き、変えたファイルでは足した行に色が付く。
  */
-const VBA_FILE_RE = /^example\/vba\/[^/]+\.bas$/;
+const VBA_FILE_RE = /^(?:example\/)?vba\/[^/]+\.bas$/;
 
 /**
  * Office マクロ系で、VBA のモジュールを VBE の見た目で見せる HTML（Excel を選んでいるときだけ出す）。
