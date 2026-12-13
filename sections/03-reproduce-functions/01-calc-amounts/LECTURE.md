@@ -66,6 +66,9 @@ I6:I9 <- I5 | コピーすると H5 は H6、H7…とずれますが、`$` を�
 
 I2 が **68,580**、I5（ひまわり商事）が **13,420** になれば正解です。
 
+- [SUM 関数（Microsoft サポート）](https://support.microsoft.com/ja-jp/excel/functions/sum-function)
+- [SUMIF 関数（Microsoft サポート）](https://support.microsoft.com/ja-jp/excel/functions/sumif-function)
+
 ここまでで集計は終わりました。ここからは、同じことを VBA にやらせます。
 
 ## 1 行分の金額を VBA で出す
