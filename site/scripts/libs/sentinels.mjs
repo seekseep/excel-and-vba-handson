@@ -260,7 +260,12 @@ export async function expandSentinels(body, { lectureAbsDir, sec, lec, base, whe
         sheetUrl: await spreadsheetCopyUrl(sec, lec, 'done'),
       });
       if (block) out.push(block);
-      else console.warn(`[sentinels] ::tree but no project files in ${where} (skipped)`);
+      else {
+        // 中身が無いときは、直前の見出し（「この節を終えたときのディレクトリ」など）も出さない。
+        let k = out.length - 1;
+        while (k >= 0 && !out[k].trim()) k--;
+        if (k >= 0 && /^#{1,6}\s/.test(out[k])) out.splice(k);
+      }
       continue;
     }
     const cv = line.match(CODEVIEW_RE);
