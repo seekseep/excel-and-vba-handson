@@ -80,6 +80,8 @@ I2 が **68,580**、I5（ひまわり商事）が **13,420** になれば正解�
 :::::platform
 ::::excel
 ```vb
+Option Explicit
+
 Sub CalcAmounts()
     Cells(2, 6).Value = Cells(2, 4).Value * Cells(2, 5).Value
 End Sub
@@ -135,6 +137,8 @@ VBA が書いた値は、元のデータを直しても変わりません。も�
 ::::excel
 :::code[CalcAmounts を書き換える]{filepath=Module1}
 ```vb
+Option Explicit
+
 Sub CalcAmounts()
     Dim i As Long
 

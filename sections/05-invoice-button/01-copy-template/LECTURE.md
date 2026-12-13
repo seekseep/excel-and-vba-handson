@@ -42,6 +42,8 @@ title: テンプレートをコピーして宛名を書く
 :::::platform
 ::::excel
 ```vb
+Option Explicit
+
 Sub CreateInvoices()
     Dim salesSheet As Worksheet
     Dim customerSheet As Worksheet
