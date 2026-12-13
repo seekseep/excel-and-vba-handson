@@ -265,6 +265,7 @@ export async function expandSentinels(body, { lectureAbsDir, sec, lec, base, whe
         label: tr[1] ? tr[1].trim() : '',
         // ::codeview と同じく、節を終えた状態のブックとスプレッドシートのボタンをヘッダに付ける。
         bookUrl: bookUrl(base, await doneBookOf(sec, lec)),
+        book: await doneBookOf(sec, lec),
         sheetUrl: await spreadsheetCopyUrl(sec, lec, 'done'),
       });
       if (block) out.push(block);

@@ -304,3 +304,60 @@ button.vdemo__ribbon-btn:hover {
     grid-template-columns: 1fr;
   }
 }
+
+/* ---- ::tree の VBE 表示（project-diff.mjs の vbeTreeHtml）---- */
+.editor--vbe .vtree__vbe {
+  border: 0;
+  border-radius: 0;
+  font-size: 13px;
+}
+.editor--vbe .vtree__body {
+  min-height: 18rem;
+}
+.editor--vbe .vtree__module {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  width: 100%;
+  padding: 0.05rem 0.3rem;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.editor--vbe .vtree__module:hover {
+  background: #e5f1fb;
+}
+.editor--vbe .vtree__module.is-active {
+  background: #cce4f7;
+  font-weight: 700;
+}
+.editor--vbe .vtree__window {
+  display: none;
+}
+.editor--vbe .vtree__window.is-active {
+  display: flex;
+  flex-direction: column;
+}
+.editor--vbe .vtree__window .ddemo__code {
+  flex: 1;
+  overflow-x: auto;
+}
+.editor--vbe .ddemo__line.is-added > .ddemo__text {
+  background: #e6f6e6;
+}
+.editor--vbe.is-fullscreen .vtree__vbe,
+.editor--vbe.is-fallback-fullscreen .vtree__vbe {
+  flex: 1;
+  overflow: auto;
+}
+.editor--vbe .vtree__window .ddemo__code {
+  max-height: 34rem;
+  overflow-y: auto;
+}
+.editor--vbe.is-fullscreen .vtree__window .ddemo__code,
+.editor--vbe.is-fallback-fullscreen .vtree__window .ddemo__code {
+  max-height: none;
+}

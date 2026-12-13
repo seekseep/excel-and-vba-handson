@@ -63,7 +63,7 @@ const VBA_KEYWORDS = new Set(
 );
 const VBA_TOKEN_RE = /("(?:[^"]|"")*")|('.*$)|\b([A-Za-z_]\w*)\b/g;
 
-function highlightVba(line) {
+export function highlightVba(line) {
   let out = '';
   let last = 0;
   for (const m of line.matchAll(VBA_TOKEN_RE)) {

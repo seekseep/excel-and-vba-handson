@@ -80,6 +80,16 @@ function loadBook(abs) {
   return books.get(abs);
 }
 
+/** ブックのシート名（並び順）。読めなければ空の配列。::tree の VBE 表示（project-diff.mjs）が使う。 */
+export async function bookSheetNames(abs) {
+  try {
+    const wb = await loadBook(abs);
+    return wb.worksheets.map((ws) => ws.name);
+  } catch {
+    return [];
+  }
+}
+
 // ---- マクロを実行するボタン ----
 
 // ボタンは受講者がマクロを書いた節で自分で置くので、マクロの無い .xlsx には無い。

@@ -44,6 +44,8 @@ import { lsProjectFiles } from './git.mjs';
 import { previousProjectLecture } from './lectures.mjs';
 import { isTreeHidden, zipRootFor } from './naming.mjs';
 import { ROOT } from './paths.mjs';
+import { bookSheetNames, escapeHtml } from './sheets.mjs';
+import { highlightVba } from './vbedemo.mjs';
 
 const LANG_BY_EXT = new Map([
   ['.ts', 'ts'],
@@ -263,7 +265,69 @@ function displayText(rel, buf) {
  * 左のツリーでファイルを選ぶと、右に中身が出る。前の節と比べて足したファイルには「作成」、
  * 変えたファイルには「変更」の印が付き、変えたファイルでは足した行に色が付く。
  */
-export async function buildTreeBlock({ lectureRel, sec, lec, attrs, label = '', bookUrl = null, sheetUrl = null }) {
+const VBA_FILE_RE = /^example\/vba\/[^/]+\.bas$/;
+
+/**
+ * Office マクロ系で、VBA のモジュールを VBE の見た目で見せる HTML（Excel を選んでいるときだけ出す）。
+ * 左はプロジェクト（VBAProject / Microsoft Excel オブジェクト / 標準モジュール）、右はコード ウィンドウ。
+ * モジュールの行は `.editor__file`、コード ウィンドウは `.editor__pane` なので、切り替えと全画面は editor-client.js がそのまま行う。
+ */
+function vbeTreeHtml({ title, modules, open, bookName, sheetNames, bookHref }) {
+  const name = escapeHtml(bookName || 'Book1.xlsm');
+  const sheets = (sheetNames.length ? sheetNames : ['Sheet1'])
+    .map((n, i) => `<li class="vdemo__node vdemo__node--sheet">Sheet${i + 1} (${escapeHtml(n)})</li>`)
+    .join('');
+  const badge = (st) => (st ? `<span class="file-badge file-badge--${st}">${st === 'added' ? '作成' : '変更'}</span>` : '');
+  const nodes = modules
+    .map(
+      (m) =>
+        `<li><button type="button" class="editor__file vtree__module vdemo__node vdemo__node--module${m.rel === open ? ' is-active' : ''}" data-file="${escapeHtml(m.rel)}" title="${escapeHtml(m.rel)}">` +
+        `<span class="vtree__name">${escapeHtml(m.name)}</span>${badge(m.status)}</button></li>`,
+    )
+    .join('');
+  const tree =
+    `<ul class="vdemo__tree"><li class="vdemo__node vdemo__node--project">VBAProject (${name})` +
+    `<ul><li class="vdemo__node vdemo__node--folder">Microsoft Excel オブジェクト<ul>${sheets}<li class="vdemo__node vdemo__node--sheet">ThisWorkbook</li></ul></li>` +
+    `<li class="vdemo__node vdemo__node--folder">標準モジュール<ul>${nodes}</ul></li></ul></li></ul>`;
+  const panes = modules
+    .map((m) => {
+      const added = new Set(m.marks);
+      const lines = m.text
+        .split('\n')
+        .map(
+          (l, i) =>
+            `<div class="ddemo__line${added.has(i + 1) ? ' is-added' : ''}"><span class="ddemo__gutter" aria-hidden="true"></span><span class="ddemo__text">${highlightVba(l) || ' '}</span></div>`,
+        )
+        .join('');
+      return (
+        `<div class="editor__pane ddemo__vbe-window vdemo__window vtree__window${m.rel === open ? ' is-active' : ''}" data-file="${escapeHtml(m.rel)}">` +
+        `<div class="ddemo__vbe-wintitle">${name} - ${escapeHtml(m.name)} (コード)</div>` +
+        `<div class="ddemo__vbe-procs" aria-hidden="true"><span>(General)</span><span>(Declarations)</span></div>` +
+        `<div class="ddemo__code vdemo__code" role="region" aria-label="${escapeHtml(m.name)} のコード">${lines}</div></div>`
+      );
+    })
+    .join('');
+  const menus = ['ファイル', '編集', '表示', '挿入', '書式', 'デバッグ', '実行', 'ツール', 'アドイン', 'ウィンドウ', 'ヘルプ'].map((t) => `<span>${t}</span>`).join('');
+  const download = bookHref
+    ? `<a class="download-button" href="${escapeHtml(bookHref)}" download><span class="download-button__icon" aria-hidden="true"></span><span class="download-button__label">完成ブックをダウンロード</span></a>`
+    : '';
+  const fullscreen =
+    `<button type="button" class="editor__fullscreen" aria-pressed="false" title="全画面で開く">` +
+    `<span class="editor__fullscreen-icon" aria-hidden="true"></span><span class="editor__fullscreen-label">全画面</span></button>`;
+  return (
+    `<section class="editor editor--vbe not-content">` +
+    `<div class="editor__header"><span class="editor__title">${escapeHtml(title)}</span><span class="editor__actions">${download}${fullscreen}</span></div>` +
+    `<div class="ddemo__app ddemo__vbe vtree__vbe">` +
+    `<div class="ddemo__vbe-title">Microsoft Visual Basic for Applications - ${name}</div>` +
+    `<div class="ddemo__vbe-menu">${menus}</div>` +
+    `<div class="vdemo__body vtree__body">` +
+    `<div class="vdemo__project"><div class="ddemo__panel-title">プロジェクト - VBAProject</div>${tree}</div>` +
+    `<div class="vdemo__right">${panes}</div>` +
+    `</div></div></section>`
+  );
+}
+
+export async function buildTreeBlock({ lectureRel, sec, lec, attrs, label = '', bookUrl = null, sheetUrl = null, book = null }) {
   const files = await projectFiles(lectureRel);
   if (files.length === 0) return null;
   const baseRel = baseLectureOf(lectureRel, attrs.from);
@@ -276,6 +340,7 @@ export async function buildTreeBlock({ lectureRel, sec, lec, attrs, label = '', 
 
   const blocks = [];
   const status = new Map();
+  const modules = [];
   for (const rel of rels) {
     const cur = await read(lectureRel, rel);
     const { text, lang } = displayText(rel, cur);
@@ -297,6 +362,12 @@ export async function buildTreeBlock({ lectureRel, sec, lec, attrs, label = '', 
         }
       }
     }
+    if (VBA_FILE_RE.test(rel)) {
+      const st = status.get(rel);
+      const marks = st === 'changed' ? addedLines((await read(baseRel, rel)).toString('utf8'), cur.toString('utf8')) : [];
+      modules.push({ rel, name: path.posix.basename(rel, '.bas'), text, status: baseRel ? st : undefined, marks: marks.length < text.split('\n').length ? marks : [] });
+      continue;
+    }
     const fence = fenceForText(text);
     blocks.push(`${fence}${lang} ${meta.join(' ')}`, text, fence);
   }
@@ -307,16 +378,33 @@ export async function buildTreeBlock({ lectureRel, sec, lec, attrs, label = '', 
     const base = path.posix.basename(rel);
     return base.startsWith('.') || PLACEHOLDER_NAMES.has(base) || rel.endsWith('.d.ts') ? 1 : 0;
   };
-  const open = baseRel ? rels.filter((rel) => order(rel) < 2).sort((a, b) => minor(a) - minor(b) || order(a) - order(b))[0] : undefined;
+  const pick = (list) => (baseRel ? list.filter((rel) => order(rel) < 2).sort((a, b) => minor(a) - minor(b) || order(a) - order(b))[0] : undefined);
+  const otherRels = rels.filter((rel) => !VBA_FILE_RE.test(rel));
+  const open = pick(otherRels);
 
   const title = label || zipRootFor(sec, lec);
   const buttons = `${bookUrl ? ` book="${bookUrl}"` : ''}${sheetUrl ? ` sheet="${sheetUrl}"` : ''}`;
-  const out = [`::::editor{title="${title}" tree="true"${buttons}${open ? ` open="${open}"` : ''}}`, ...blocks, '::::'];
+  const editor = blocks.length ? [`::::editor{title="${title}" tree="true"${buttons}${open ? ` open="${open}"` : ''}}`, ...blocks, '::::'] : [];
 
   const currentSet = new Set(files);
   const removed = [...baseFiles].filter((rel) => !currentSet.has(rel)).sort();
-  if (removed.length > 0) {
-    out.push('', 'この節で削除したファイル: ' + removed.map((rel) => `\`${rel}\``).join('、'));
+  if (modules.length === 0) {
+    if (removed.length > 0) editor.push('', 'この節で削除したファイル: ' + removed.map((rel) => `\`${rel}\``).join('、'));
+    return editor.join('\n');
+  }
+
+  // VBA のモジュールがあるとき: Excel を選んでいれば VBE の見た目、スプレッドシートなら残りのファイルをエディタで見せる。
+  const openModule = modules.find((m) => m.status === 'added')?.rel || modules.find((m) => m.status === 'changed')?.rel || modules[0].rel;
+  const sheetNames = book ? await bookSheetNames(path.join(ROOT, ...book.src.split('/'))) : [];
+  const vbe = vbeTreeHtml({ title, modules, open: openModule, bookName: book?.name, sheetNames, bookHref: bookUrl });
+  const out = [`<div class="platform-only--excel">${vbe}</div>`];
+  const removedVba = removed.filter((rel) => VBA_FILE_RE.test(rel)).map((rel) => `<code>${escapeHtml(path.posix.basename(rel, '.bas'))}</code>`);
+  if (removedVba.length) out.push('', `<p class="platform-only--excel">この節で削除したモジュール: ${removedVba.join('、')}</p>`);
+  if (editor.length) {
+    const removedOther = removed.filter((rel) => !VBA_FILE_RE.test(rel));
+    out.push('', '<div class="platform-only--sheets">', '', ...editor, '');
+    if (removedOther.length) out.push('この節で削除したファイル: ' + removedOther.map((rel) => `\`${rel}\``).join('、'), '');
+    out.push('</div>');
   }
   return out.join('\n');
 }
