@@ -619,18 +619,11 @@
       return;
     }
     var demo = target.closest('.sheetdemo');
-    if (demo && demo.classList.contains('fdemo')) {
-      var k = Number(demo.dataset.fstep || 0);
-      var step = target.closest('.fdemo__steps li');
-      if (target.closest('.fdemo__next')) fdemoGo(demo, k + 1);
-      else if (target.closest('.fdemo__prev')) fdemoGo(demo, k - 1);
-      else if (target.closest('.sheetdemo__reset')) fdemoGo(demo, 0);
-      else if (step) fdemoGo(demo, Number(step.dataset.fstep));
-      return;
-    }
     // 「ファイル」はバックステージ（新規など）を開き、ほかのタブはリボンを切り替える。
     var rtab = target.closest('.sheet__ribbon-tab');
-    if (rtab && !rtab.classList.contains('sheetdemo__dev-tab')) {
+    // 「開発」タブは、マクロを動かすデモ（マクロ／Visual Basic のボタンがある）では手順の案内つきで下で扱う。
+    var guided = rtab && rtab.classList.contains('sheetdemo__dev-tab') && demo && demo.querySelector('.sheetdemo__macro-open, .sheet__vb-open');
+    if (rtab && !guided) {
       if (rtab.classList.contains('sheet__file-tab')) {
         var bs = rtab.closest('.sheet').querySelector('.sheet__backstage');
         if (bs) bs.hidden = false;
@@ -646,6 +639,15 @@
       closeMenu(std.closest('.sheet__menu'));
       // 「拡張機能」→「Apps Script」は、Apps Script エディタのタブを開く。
       if (std.classList.contains('sheet__apps-script') && demo && !demo.classList.contains('vdemo')) showPane(demo, 'editor');
+      return;
+    }
+    if (demo && demo.classList.contains('fdemo')) {
+      var k = Number(demo.dataset.fstep || 0);
+      var step = target.closest('.fdemo__steps li');
+      if (target.closest('.fdemo__next')) fdemoGo(demo, k + 1);
+      else if (target.closest('.fdemo__prev')) fdemoGo(demo, k - 1);
+      else if (target.closest('.sheetdemo__reset')) fdemoGo(demo, 0);
+      else if (step) fdemoGo(demo, Number(step.dataset.fstep));
       return;
     }
     if (target.closest('.sheetdemo__dev-tab') && demo.classList.contains('vdemo')) {

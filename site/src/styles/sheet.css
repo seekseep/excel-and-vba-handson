@@ -1404,3 +1404,123 @@ button.sheet__backstage-tile:hover {
 .sheet__menu-std:hover {
   background: rgba(31, 31, 31, 0.08);
 }
+
+/* ---- スプレッドシートのツールバー・名前ボックス・シート見出し（Google スプレッドシートの雰囲気に寄せる） ---- */
+
+.sheet__gtoolbar {
+  padding: 0.2rem 0.45rem 0.35rem;
+  background: #f9fbfd;
+  border-bottom: 1px solid var(--sheet-head-border);
+  overflow: hidden;
+}
+
+.sheet__gtoolbar-pill {
+  display: flex;
+  align-items: center;
+  gap: 0.05rem;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  background: #edf2fa;
+  color: #444746;
+  font-family: 'Google Sans', Roboto, Arial, 'Hiragino Sans', 'Noto Sans JP', system-ui, sans-serif;
+  font-size: 13px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.sheet__gtool {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.1rem;
+  min-width: 1.6rem;
+  height: 1.6rem;
+  padding: 0 0.2rem;
+  border-radius: 4px;
+  flex: none;
+}
+
+.sheet__gtool--text.is-small {
+  font-size: 11px;
+}
+
+.sheet__gtool--drop .sheet__gicon {
+  width: 12px;
+  height: 12px;
+}
+
+.sheet__gtool--drop.is-wide {
+  min-width: 6.5rem;
+  justify-content: space-between;
+}
+
+.sheet__gtool--size {
+  min-width: 1.9rem;
+  height: 1.3rem;
+  border: 1px solid #747775;
+  border-radius: 4px;
+}
+
+.sheet__gsep {
+  flex: none;
+  width: 1px;
+  height: 1.1rem;
+  margin: 0 0.3rem;
+  background: #c7c7c7;
+}
+
+.sheet__gicon {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+:is(:root[data-platform='sheets'], .is-sheets) .sheet__namebox {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0.2rem 0.3rem;
+  padding: 0 0.4rem;
+  border: 0;
+  border-radius: 4px;
+  background: #fff;
+}
+
+:is(:root[data-platform='sheets'], .is-sheets) .sheet__namebox::after {
+  content: '▾';
+  margin-inline-start: 0.4rem;
+  color: #444746;
+  font-size: 10px;
+}
+
+:is(:root[data-platform='sheets'], .is-sheets) .sheet__fx {
+  border-right: 1px solid var(--sheet-head-border);
+  color: #747775;
+  font-style: italic;
+  font-family: 'Times New Roman', serif;
+}
+
+:is(:root[data-platform='sheets'], .is-sheets) .sheet__tabs {
+  align-items: center;
+  background: #f9fbfd;
+}
+
+.sheet__tabs-tools {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0 0.6rem 0 0.2rem;
+  color: #444746;
+}
+
+:is(:root[data-platform='sheets'], .is-sheets) .sheet__tab.is-active::after {
+  content: '▾';
+  margin-inline-start: 0.4rem;
+  font-size: 10px;
+}
+
+/* ブラウザ枠（gbrowser.css）の中でも線のアイコンのままにする。 */
+.sheet__gicon,
+.sheet__gicon * {
+  fill: none !important;
+}

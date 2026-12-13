@@ -255,6 +255,17 @@ function argbToCss(color) {
   return `#${argb.slice(2)}`;
 }
 
+// 罫線の種類 → CSS。色が無ければ黒（Excel の既定）。
+const BORDER_STYLES = { thin: '1px solid', hair: '1px solid', medium: '2px solid', thick: '3px solid', dashed: '1px dashed', mediumDashed: '2px dashed', dotted: '1px dotted', double: '3px double' };
+function borderColor(b) {
+  if (!b?.style) return null;
+  return argbToCss(b.color) ?? '#000';
+}
+function borderCss(b) {
+  const color = borderColor(b);
+  return color ? `${BORDER_STYLES[b.style] ?? '1px solid'} ${color}` : null;
+}
+
 // Excel の列幅（文字数）をおおよその px に。
 const colWidthPx = (w) => Math.round((w ?? 8.43) * 7 + 5);
 
@@ -316,6 +327,18 @@ function renderGrid(ws, { range, highlight, after, before, afterStyle, buttons =
       const attrs = [`data-ref="${ref}"`];
       const fill = cell.fill?.type === 'pattern' ? argbToCss(cell.fill.fgColor) : null;
       if (fill) style.push(`background-color:${fill}`);
+      // 罫線はブックどおりに描く。表は border-collapse: separate で各セルが右と下の線を持つので、
+      // 右・下は自分か隣（右のセルの左／下のセルの上）の線を使い、表示範囲の端の上・左だけ内側の影で描く。
+      const right = borderCss(cell.border?.right) ?? borderCss(ws.getCell(r, c + 1).border?.left);
+      const bottom = borderCss(cell.border?.bottom) ?? borderCss(ws.getCell(r + 1, c).border?.top);
+      if (right) style.push(`border-right:${right}`);
+      if (bottom) style.push(`border-bottom:${bottom}`);
+      const insets = [];
+      const top = r === view.top ? borderColor(cell.border?.top) : null;
+      const left = c === view.left ? borderColor(cell.border?.left) : null;
+      if (top) insets.push(`inset 0 1px 0 ${top}`);
+      if (left) insets.push(`inset 1px 0 0 ${left}`);
+      if (insets.length) style.push(`box-shadow:${insets.join(',')}`);
       if (cell.font?.bold) cls.push('is-bold');
       if (cell.font?.size && cell.font.size >= 13) style.push(`font-size:${(cell.font.size / 11).toFixed(2)}em`);
       const align = cell.alignment?.horizontal;
@@ -389,7 +412,7 @@ function renderGrid(ws, { range, highlight, after, before, afterStyle, buttons =
  *   removedTabs     … 実行で消えるシート [{ name, from }]。描き方は extraTabs と同じで、最初から見せておく
  *   afterStyle      … Map<ref, CSS>。ws のセルに実行後に足す書式
  */
-function renderSheet(wb, ws, { range, highlight, after, before, afterStyle, sheetValues = new Map(), extraTabs = [], removedTabs = [], fileName, ribbon = '', menubar = false, menu, blank = false, cellAttrs, buttonsBySheet = new Map() }) {
+function renderSheet(wb, ws, { range, highlight, after, before, afterStyle, sheetValues = new Map(), extraTabs = [], removedTabs = [], fileName, ribbon = '', menu, blank = false, cellAttrs, buttonsBySheet = new Map() }) {
   const panes = [];
   const tabs = [];
   const sheets = blank ? [ws] : wb.worksheets;
@@ -421,7 +444,7 @@ function renderSheet(wb, ws, { range, highlight, after, before, afterStyle, shee
   for (const t of extraTabs) pushTab(t, 'added');
   const file = blank
     ? `<span class="sheet__file"><span class="sheet__only--excel">Book1</span><span class="sheet__only--sheets">無題のスプレッドシート</span></span>`
-    : `<span class="sheet__file">${escapeHtml(fileName)}</span>`;
+    : `<span class="sheet__file"><span class="sheet__only--excel">${escapeHtml(fileName)}</span><span class="sheet__only--sheets">${escapeHtml(String(fileName ?? '').replace(/\.(xlsx|xlsm|xls)$/i, ''))}</span></span>`;
 
   return (
     `<div class="sheet not-content">` +
@@ -430,14 +453,68 @@ function renderSheet(wb, ws, { range, highlight, after, before, afterStyle, shee
     `<span class="sheet__app sheet__app--sheets sheet__only--sheets">スプレッドシート</span>` +
     file +
     `</div>` +
-    ribbon +
-    (menubar ? menubarHtml(menu, buttonsBySheet?.get(ws.name) ?? []) : '') +
+    // どのデモでも同じ画面の部品を出す（Excel はリボン、スプレッドシートはメニューバーとツールバー）。
+    (ribbon || excelRibbonHtml({ macro: false, devGuide: false })) +
+    menubarHtml(menu, buttonsBySheet?.get(ws.name) ?? []) +
+    sheetsToolbarHtml() +
     `<div class="sheet__formulabar">` +
     `<span class="sheet__namebox"></span><span class="sheet__fx">fx</span><span class="sheet__formula"></span>` +
     `</div>` +
     panes.join('') +
-    `<div class="sheet__tabs">${tabs.join('')}</div>` +
+    `<div class="sheet__tabs">` +
+    `<span class="sheet__tabs-tools sheet__only--sheets" aria-hidden="true">${sheetsIcon('plus')}${sheetsIcon('menu')}</span>` +
+    `${tabs.join('')}</div>` +
     `</div>`
+  );
+}
+
+const SHEETS_ICONS = {
+  'search': '<path d="m21 21-4.34-4.34"/> <circle cx="11" cy="11" r="8"/>',
+  'undo-2': '<path d="M9 14 4 9l5-5"/> <path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5 5.5 5.5 0 0 1-5.5 5.5H11"/>',
+  'redo-2': '<path d="m15 14 5-5-5-5"/> <path d="M20 9H9.5A5.5 5.5 0 0 0 4 14.5 5.5 5.5 0 0 0 9.5 20H13"/>',
+  'printer': '<path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/> <path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/> <rect x="6" y="14" width="12" height="8" rx="1"/>',
+  'paintbrush': '<path d="m14.622 17.897-10.68-2.913"/> <path d="M18.376 2.622a1 1 0 1 1 3.002 3.002L17.36 9.643a.5.5 0 0 0 0 .707l.944.944a2.41 2.41 0 0 1 0 3.408l-.944.944a.5.5 0 0 1-.707 0L8.354 7.348a.5.5 0 0 1 0-.707l.944-.944a2.41 2.41 0 0 1 3.408 0l.944.944a.5.5 0 0 0 .707 0z"/> <path d="M9 8c-1.804 2.71-3.97 3.46-6.583 3.948a.507.507 0 0 0-.302.819l7.32 8.883a1 1 0 0 0 1.185.204C12.735 20.405 16 16.792 16 15"/>',
+  'link': '<path d="m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13"/> <path d="m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11"/> <path d="m9 15 6-6"/>',
+  'message-square-plus': '<path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/> <path d="M12 8v6"/> <path d="M9 11h6"/>',
+  'chart-column': '<path d="M3 3v16a2 2 0 0 0 2 2h16"/> <path d="M18 17V9"/> <path d="M13 17V5"/> <path d="M8 17v-3"/>',
+  'funnel': '<path d="M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z"/>',
+  'sigma': '<path d="M18 7V5a1 1 0 0 0-1-1H6.5a.5.5 0 0 0-.4.8l4.5 6a2 2 0 0 1 0 2.4l-4.5 6a.5.5 0 0 0 .4.8H17a1 1 0 0 0 1-1v-2"/>',
+  'bold': '<path d="M6 12h9a4 4 0 0 1 0 8H7a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h7a4 4 0 0 1 0 8"/>',
+  'italic': '<line x1="19" x2="10" y1="4" y2="4"/> <line x1="14" x2="5" y1="20" y2="20"/> <line x1="15" x2="9" y1="4" y2="20"/>',
+  'strikethrough': '<path d="M16 4H9a3 3 0 0 0-2.83 4"/> <path d="M14 12a4 4 0 0 1 0 8H6"/> <line x1="4" x2="20" y1="12" y2="12"/>',
+  'baseline': '<path d="M4 20h16"/> <path d="m6 16 6-12 6 12"/> <path d="M8 12h8"/>',
+  'paint-bucket': '<path d="M11 7 6 2"/> <path d="M18.992 12H2.041"/> <path d="M21.145 18.38A3.34 3.34 0 0 1 20 16.5a3.3 3.3 0 0 1-1.145 1.88c-.575.46-.855 1.02-.855 1.595A2 2 0 0 0 20 22a2 2 0 0 0 2-2.025c0-.58-.285-1.13-.855-1.595"/> <path d="m8.5 4.5 2.148-2.148a1.205 1.205 0 0 1 1.704 0l7.296 7.296a1.205 1.205 0 0 1 0 1.704l-7.592 7.592a3.615 3.615 0 0 1-5.112 0l-3.888-3.888a3.615 3.615 0 0 1 0-5.112L5.67 7.33"/>',
+  'grid-2x2': '<path d="M12 3v18"/> <path d="M3 12h18"/> <rect x="3" y="3" width="18" height="18" rx="2"/>',
+  'merge': '<path d="m8 6 4-4 4 4"/> <path d="M12 2v10.3a4 4 0 0 1-1.172 2.872L4 22"/> <path d="m20 22-5-5"/>',
+  'align-left': '<path d="M21 5H3"/> <path d="M15 12H3"/> <path d="M17 19H3"/>',
+  'wrap-text': '<path d="m16 16-3 3 3 3"/> <path d="M3 12h14.5a1 1 0 0 1 0 7H13"/> <path d="M3 19h6"/> <path d="M3 5h18"/>',
+  'chevron-down': '<path d="m6 9 6 6 6-6"/>',
+  'plus': '<path d="M5 12h14"/> <path d="M12 5v14"/>',
+  'menu': '<path d="M4 5h16"/> <path d="M4 12h16"/> <path d="M4 19h16"/>',
+};
+const sheetsIcon = (name) =>
+  `<svg class="sheet__gicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SHEETS_ICONS[name]}</svg>`;
+
+/**
+ * スプレッドシートのツールバー（メニューバーの下の丸いバー）。見た目だけで、押しても何も起きない。
+ * アイコンは lucide（ISC ライセンス）の形を写したもの。
+ */
+export function sheetsToolbarHtml() {
+  const i = (name) => `<span class="sheet__gtool">${sheetsIcon(name)}</span>`;
+  const t = (text, cls = '') => `<span class="sheet__gtool sheet__gtool--text${cls}">${text}</span>`;
+  const sep = '<span class="sheet__gsep"></span>';
+  const drop = (text, cls = '') => `<span class="sheet__gtool sheet__gtool--drop${cls}">${text}${sheetsIcon('chevron-down')}</span>`;
+  return (
+    `<div class="sheet__gtoolbar sheet__only--sheets" aria-hidden="true"><div class="sheet__gtoolbar-pill">` +
+    i('search') + i('undo-2') + i('redo-2') + i('printer') + i('paintbrush') + drop('100%') + sep +
+    t('¥') + t('%') + t('.0', ' is-small') + t('.00', ' is-small') + t('123', ' is-small') + sep +
+    drop('デフォルト…', ' is-wide') + sep +
+    t('−') + `<span class="sheet__gtool sheet__gtool--size">11</span>` + t('+') + sep +
+    i('bold') + i('italic') + i('strikethrough') + i('baseline') + sep +
+    i('paint-bucket') + i('grid-2x2') + i('merge') + sep +
+    i('align-left') + i('wrap-text') + sep +
+    i('link') + i('message-square-plus') + i('chart-column') + i('funnel') + i('sigma') +
+    `</div></div>`
   );
 }
 
