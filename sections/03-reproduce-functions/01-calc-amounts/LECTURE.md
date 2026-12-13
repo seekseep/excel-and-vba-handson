@@ -160,6 +160,8 @@ F2:F31 = 1250, 2500, 1360, 1650, 1800, 6800, 360, 1200, 1250, 600, 11000, 60, 11
 ::::sheets
 ::diff[calcAmounts を書き換える（- の行を消し、+ の行を足す）]{file="example/gas/SalesSummary.gs" from="." fromFile="stages/for-31/gas/SalesSummary.gs" title="コード.gs" heading="none" context="10"}
 
+![getLastRow() は、データのある最後の 31 行目の行番号を返す](./images/91-last-row-gas.svg)
+
 `getLastRow()` は、データのある最後の行番号を返します。
 ::::
 :::::

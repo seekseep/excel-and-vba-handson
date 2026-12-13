@@ -291,7 +291,14 @@ salesSheet.getRange('A1').setValue('日付');
 
 明細の行数は月によって変わるので、最後の行を数えて使います。（3 章）
 
-![A 列のいちばん下の行（Rows.Count。1048576 行目）から End(xlUp)（Ctrl + ↑）で上へ飛ぶと、値がある最後の行の 31 行目で止まり、lastRow = 31 になる。GAS は sheet.getLastRow() で同じ 31 が返る](./images/02-last-row.svg)
+:::::platform
+::::excel
+![A 列のいちばん下の行（Rows.Count。1048576 行目）から End(xlUp)（Ctrl + ↑）で上へ飛ぶと、値がある最後の行の 31 行目で止まり、lastRow = 31 になる](./images/02-last-row.svg)
+::::
+::::sheets
+![sheet.getLastRow() は、値がある最後の行番号の 31 を返し、lastRow = 31 になる](./images/02-last-row-gas.svg)
+::::
+:::::
 
 :::::platform
 ::::excel

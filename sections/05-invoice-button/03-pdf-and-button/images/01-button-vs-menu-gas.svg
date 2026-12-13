@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="320" viewBox="0 0 960 320" font-family="'Hiragino Sans','Noto Sans JP','Yu Gothic','Segoe UI',sans-serif">
+<defs><marker id="aR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="#475569"/></marker><marker id="aRsub" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="#94a3b8"/></marker></defs>
+<rect x="0" y="0" width="960" height="320" fill="#ffffff"/>
+<text x="165" y="44" text-anchor="middle" font-size="28.0" fill="#0f172a" font-weight="700">イベント</text>
+<text x="485" y="44" text-anchor="middle" font-size="28.0" fill="#0f172a" font-weight="700">登録</text>
+<text x="805" y="44" text-anchor="middle" font-size="28.0" fill="#0f172a" font-weight="700">手順のかたまり</text>
+<rect x="30" y="70" width="270" height="110" rx="8" fill="#fef9c3" stroke="#f59e0b" stroke-width="2.0"/>
+<text x="165" y="116" text-anchor="middle" font-size="22.666666666666664" fill="#475569" font-weight="600">メニュー「請求書」の</text>
+<text x="165" y="150" text-anchor="middle" font-size="22.666666666666664" fill="#475569" font-weight="600">項目を押す</text>
+<rect x="350" y="70" width="270" height="110" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="2.0"/>
+<text x="485" y="116" text-anchor="middle" font-size="22.666666666666664" fill="#475569" font-weight="600" font-family="'SFMono-Regular','Consolas','Noto Sans Mono','Courier New',monospace">.addItem('項目名',</text>
+<text x="485" y="150" text-anchor="middle" font-size="22.666666666666664" fill="#475569" font-weight="600" font-family="'SFMono-Regular','Consolas','Noto Sans Mono','Courier New',monospace">'関数名')</text>
+<rect x="670" y="70" width="270" height="110" rx="8" fill="#dcfce7" stroke="#22c55e" stroke-width="2.0"/>
+<text x="805" y="116" text-anchor="middle" font-size="22.666666666666664" fill="#475569" font-weight="600" font-family="'SFMono-Regular','Consolas','Noto Sans Mono','Courier New',monospace">function</text>
+<text x="805" y="150" text-anchor="middle" font-size="22.666666666666664" fill="#475569" font-weight="600" font-family="'SFMono-Regular','Consolas','Noto Sans Mono','Courier New',monospace">createInvoices()</text>
+<path d="M306.00 125.00 L344.00 125.00" fill="none" stroke="#475569" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#aR)"/>
+<path d="M626.00 125.00 L664.00 125.00" fill="none" stroke="#475569" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#aR)"/>
+<rect x="350" y="220" width="270" height="80" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2.0" stroke-dasharray="7 6"/>
+<text x="485" y="254" text-anchor="middle" font-size="20.0" fill="#475569" font-weight="400">開いたとき（onOpen）に</text>
+<text x="485" y="284" text-anchor="middle" font-size="20.0" fill="#475569" font-weight="400">メニューを作って登録する</text>
+<path d="M485.00 214.00 L485.00 186.00" fill="none" stroke="#94a3b8" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#aRsub)"/>
+</svg>
