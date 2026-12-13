@@ -16,10 +16,10 @@ VBA を書く画面を開いて、メッセージを出すだけの小さなマ�
 :::::platform
 ::::excel
 1. Excel で **空白のブック** を新しく作る
-2. 「開発」タブ →「Visual Basic」（`Alt` + `F11`）で VBE を開く
+2. 「開発」タブ →「Visual Basic」で VBE を開く（Windows は `Alt` + `F11`、Mac は `Option` + `F11`）
 3. VBE の「挿入」→ **標準モジュール** を押す
 
-![Mac の Excel で開いた VBE（Microsoft Visual Basic）の画面。左上にプロジェクト（VBAProject の Sheet1・ThisWorkbook）、左下にプロパティ、右下にイミディエイトのウィンドウがある](./images/01-vbe-window.jpg)
+![Mac の Excel で開いた VBE（Windows も並びは同じ）（Microsoft Visual Basic）の画面。左上にプロジェクト（VBAProject の Sheet1・ThisWorkbook）、左下にプロパティ、右下にイミディエイトのウィンドウがある](./images/01-vbe-window.jpg)
 ::::
 ::::sheets
 1. [Google スプレッドシート](https://sheets.new) で **空白のスプレッドシート** を新しく作る

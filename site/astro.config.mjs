@@ -185,8 +185,9 @@ export default defineConfig({
           label: '準備',
           items: [
             { label: 'Excel と Google スプレッドシート', link: '/getting-started/' },
-            // 準備の章（sections/00-setup/）。節を足すと自動で並ぶ。
-            { autogenerate: { directory: '00-setup' } },
+            // 準備の章（sections/00-setup/）。03-basics（基本的な知識）は付録に置く（横山さん 2026-12-13）。
+            { label: 'Excel の準備', link: '/00-setup/01-excel/' },
+            { label: 'スプレッドシートの準備', link: '/00-setup/02-sheets/' },
           ],
         },
         // Starlight v0.39+ では autogenerate を items 配列に入れる（label と autogenerate を同階層に書けない）。
@@ -197,7 +198,13 @@ export default defineConfig({
         { label: '4. VBAだからできること', items: [{ autogenerate: { directory: '04-what-vba-can-do' } }] },
         { label: '5. ボタンひとつで請求書を作ろう', items: [{ autogenerate: { directory: '05-invoice-button' } }] },
         { label: '6. 扱いやすい表を作ろう', items: [{ autogenerate: { directory: '06-table-design' } }] },
-        { label: '付録', link: '/how-this-was-made/' },
+        {
+          label: '付録',
+          items: [
+            { label: '基本的な知識', link: '/00-setup/03-basics/' },
+            { label: 'この教材の作り方', link: '/how-this-was-made/' },
+          ],
+        },
         { label: 'ライセンス', link: '/license/' },
       ],
       editLink: {

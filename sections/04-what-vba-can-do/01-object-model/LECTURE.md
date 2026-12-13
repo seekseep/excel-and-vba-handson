@@ -41,7 +41,7 @@ VBA から見ると、Excel は「部品の中に部品が入っている」構�
 ::::excel
 ### デモ: 部品をたどってみる（`ShowObjects`）
 
-`Debug.Print` で、ブックの名前やシートの数をイミディエイト ウィンドウ（`Ctrl` + `G`）に書き出します。
+`Debug.Print` で、ブックの名前やシートの数をイミディエイト ウィンドウ（Windows は `Ctrl` + `G`、Mac は「表示」→「イミディエイト ウィンドウ」）に書き出します。
 
 ```vb
 Debug.Print "ブックの名前: " & ThisWorkbook.Name
