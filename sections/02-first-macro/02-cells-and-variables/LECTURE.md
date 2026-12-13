@@ -52,7 +52,14 @@ A2 = 税込価格
 
 セルは「行と列の番号」でも指せます。
 
-![B2 のセルは、番地なら Range("B2")（GAS は getRange('B2')）、行と列の番号なら Cells(2, 2)（GAS は getRange(2, 2)）で指す。番号は 2 行目, 2 列目の順で、行が先、列が後](./images/01-cell-address.svg)
+:::::platform
+::::excel
+![B2 のセルは、番地なら Range("B2")、行と列の番号なら Cells(2, 2) で指す。番号は 2 行目, 2 列目の順で、行が先、列が後](./images/01-cell-address.svg)
+::::
+::::sheets
+![B2 のセルは、番地なら getRange('B2')、行と列の番号なら getRange(2, 2) で指す。番号は 2 行目, 2 列目の順で、行が先、列が後](./images/01-cell-address-gas.svg)
+::::
+:::::
 
 さっきの `WriteCells` を、行と列の番号で書き換えると次のようになります。動きはまったく同じです。
 

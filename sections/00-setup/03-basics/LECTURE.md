@@ -234,7 +234,14 @@ function createInvoices() {
 
 セルは「番地」か「行と列の番号」で指します。（2・3 章）
 
-![B2 のセルは、番地なら Range("B2")（GAS は getRange('B2')）、行と列の番号なら Cells(2, 2)（GAS は getRange(2, 2)）で指す。番号は 2 行目, 2 列目の順で、行が先、列が後](./images/01-cell-address.svg)
+:::::platform
+::::excel
+![B2 のセルは、番地なら Range("B2")、行と列の番号なら Cells(2, 2) で指す。番号は 2 行目, 2 列目の順で、行が先、列が後](./images/01-cell-address.svg)
+::::
+::::sheets
+![B2 のセルは、番地なら getRange('B2')、行と列の番号なら getRange(2, 2) で指す。番号は 2 行目, 2 列目の順で、行が先、列が後](./images/01-cell-address-gas.svg)
+::::
+:::::
 
 :::::platform
 ::::excel
