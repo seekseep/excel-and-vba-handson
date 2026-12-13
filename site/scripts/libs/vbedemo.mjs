@@ -153,7 +153,10 @@ export async function buildVbeDemo({ caption, attrs, lines, lectureAbsDir, where
 
   const code =
     `<div class="ddemo__code vdemo__code" data-act="type" tabindex="0" role="region" aria-label="Module1 のコード">` +
-    codeLines.map((l) => `<div class="ddemo__line"${show(type)}><span class="ddemo__gutter" aria-hidden="true"></span><span class="ddemo__text">${highlightVba(l) || ' '}</span></div>`).join('') +
+    // 「変数の宣言を強制する」がオンなら、新しいモジュールの 1 行目に自動で入る行
+    `<div class="ddemo__line"${show(insert)}><span class="ddemo__gutter" aria-hidden="true"></span><span class="ddemo__text">${highlightVba('Option Explicit')}</span></div>` +
+    `<div class="ddemo__line"${show(insert)}><span class="ddemo__gutter" aria-hidden="true"></span><span class="ddemo__text"> </span></div>` +
+    codeLines.filter((l, i) => !(i < 2 && /^(Option Explicit)?\s*$/.test(l))).map((l) => `<div class="ddemo__line"${show(type)}><span class="ddemo__gutter" aria-hidden="true"></span><span class="ddemo__text">${highlightVba(l) || ' '}</span></div>`).join('') +
     `<div class="ddemo__line vdemo__caret"${show(0, type)}><span class="ddemo__gutter" aria-hidden="true"></span><span class="ddemo__text"> </span></div>` +
     `</div>`;
 
