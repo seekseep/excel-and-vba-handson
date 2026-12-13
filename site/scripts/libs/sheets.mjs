@@ -335,7 +335,9 @@ function renderGrid(ws, { range, highlight, after, before, afterStyle, buttons =
         if (cs > 1) attrs.push(`colspan="${cs}"`);
         if (rs > 1) attrs.push(`rowspan="${rs}"`);
       }
-      const shown = formatValue(value, cell.numFmt);
+      // 表の下に足した行（before で置いた明細など）は、書式が無ければ 1 つ上のセルの書式を借りる（Excel の表の自動拡張と同じ見え方）。
+      const numFmt = cell.numFmt || (cell.value == null && r > 1 ? ws.getCell(r - 1, c).numFmt : undefined);
+      const shown = formatValue(value, numFmt);
       const raw = rawValue(value);
       // Excel と同じく、左寄せの文字は右隣のセルが空ならそこまではみ出して見せる。
       const nextRef = `${numToCol(c + 1)}${r}`;
@@ -349,7 +351,7 @@ function renderGrid(ws, { range, highlight, after, before, afterStyle, buttons =
       if (raw !== shown) attrs.push(`data-raw="${escapeHtml(raw)}"`);
       if (after?.has(ref)) {
         const v = after.get(ref);
-        attrs.push(`data-after="${escapeHtml(formatValue(v, cell.numFmt))}"`);
+        attrs.push(`data-after="${escapeHtml(formatValue(v, numFmt))}"`);
         attrs.push(`data-after-raw="${escapeHtml(rawValue(v))}"`);
         if ((typeof v === 'number' || v instanceof Date) && !align) attrs.push('data-after-number');
       }

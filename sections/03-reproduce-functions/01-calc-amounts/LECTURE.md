@@ -74,9 +74,9 @@ I2 が **68,580**、I5（ひまわり商事）が **13,420** になれば正解�
 
 ここまでで集計は終わりました。ここからは、同じことを VBA にやらせます。
 
-## 1 行分の金額を VBA で出す
+## 小計を計算する
 
-いきなり全部ではなく、2 行目だけをやってみます。
+F 列の金額（単価 × 数量の小計）を VBA で出します。いきなり全部ではなく、2 行目だけをやってみます。
 
 :::::platform
 ::::excel
@@ -89,6 +89,8 @@ End Sub
 ```
 
 `Cells(2, 6)` は 2 行目の 6 列目、つまり F2 です。`Cells(2, 4)`（D2: 単価）と `Cells(2, 5)`（E2: 数量）を掛けて入れています。
+
+書けたら、「開発」タブ →「マクロ」で `CalcAmounts` を選んで「実行」を押します（VBE で `Sub` の中にカーソルを置いて `F5` でも同じです）。
 ::::
 ::::sheets
 ```js
@@ -100,52 +102,58 @@ function calcAmounts() {
 ```
 
 `getSheetByName('売上')` で「売上」シートを名前で取ってきます。`getRange(2, 6)` は 2 行目の 6 列目、つまり F2 です。
+
+書けたら、Apps Script エディタの関数の選択欄で `calcAmounts` を選び、「▶ 実行」を押します。
 ::::
 :::::
 
-書けたら実行してみましょう。
-
-:::::platform
-::::excel
-「開発」タブ →「マクロ」で `CalcAmounts` を選んで「実行」を押します（VBE で `Sub` の中にカーソルを置いて `F5` でも同じです）。
-::::
-::::sheets
-Apps Script エディタの関数の選択欄で `calcAmounts` を選び、「▶ 実行」を押します。
-::::
-:::::
-
-デモでは F 列を空にしてあるので、F2 にだけ金額が入り、3 行目から下は空のままなのが分かります。
-
-::::sheetdemo[1 行分の CalcAmounts を実行すると、F2 にだけ金額が入る]{stage="one-row" book="book/sales.xlsx" sheet="売上" macro="CalcAmounts"}
+::::sheetdemo[2 行目だけの CalcAmounts を実行すると、F2 にだけ金額が入る]{stage="one-row" book="book/sales.xlsx" sheet="売上" macro="CalcAmounts"}
 F2 = 1250
 ::::
 
 手元のブックで実行すると、F2 の式 `=D2*E2` が消えて、値の `1250` に置き換わります。
 
-## くり返す（For）
+## すべての小計を計算する
 
-3 行目、4 行目…と 31 行目まで同じことをしたいので、行番号を変数 `i` にして **くり返し** ます。
+3 行目から 31 行目も同じです。まずは、2 行目の行をコピーして貼り付け、行番号だけを 3、4、…、31 と書き換えてみます。
 
 :::::platform
 ::::excel
-::diff[CalcAmounts を書き換える（- の行を消し、+ の行を足す）]{file="stages/for-31/vba/SalesSummary.bas" from="." fromFile="stages/one-row/vba/SalesSummary.bas" title="Module1" heading="none" context="10"}
-
-`For i = 2 To 31` 〜 `Next i` の間が、`i` を 1 ずつ増やしながら 30 回くり返されます。
+::diff[CalcAmounts を書き換える（+ の行を足す）]{file="stages/all-rows/vba/SalesSummary.bas" from="." fromFile="stages/one-row/vba/SalesSummary.bas" title="Module1" heading="none" context="3"}
 ::::
 ::::sheets
-::diff[calcAmounts を書き換える（- の行を消し、+ の行を足す）]{file="stages/for-31/gas/SalesSummary.gs" from="." fromFile="stages/one-row/gas/SalesSummary.gs" title="コード.gs" heading="none" context="10"}
-
-`for (let i = 2; i <= 31; i++) { }` は「`i` を 2 から始め、31 以下のあいだ、1 ずつ増やしながら `{ }` の中をくり返す」です。
+::diff[calcAmounts を書き換える（- の行を消し、+ の行を足す）]{file="stages/all-rows/gas/SalesSummary.gs" from="." fromFile="stages/one-row/gas/SalesSummary.gs" title="コード.gs" heading="none" context="3"}
 ::::
 :::::
 
-F2〜F31 がすべて値で埋まり、I2 の SUM が 68,580 のままなら成功です。
-
-::::sheetdemo[For でくり返す CalcAmounts を実行すると、F2〜F31 がすべて埋まる]{stage="for-31" book="book/sales.xlsx" sheet="売上" macro="CalcAmounts"}
+::::sheetdemo[30 行並べた CalcAmounts を実行すると、F2〜F31 がすべて埋まる]{stage="all-rows" book="book/sales.xlsx" sheet="売上" macro="CalcAmounts"}
 F2:F31 = 1250, 2500, 1360, 1650, 1800, 6800, 360, 1200, 1250, 600, 11000, 60, 1100, 8160, 1800, 6800, 1100, 8160, 600, 120, 900, 360, 250, 1250, 250, 500, 2500, 3200, 500, 1200
 ::::
 
-## 最後の行を自動で探す
+全部の行に入りました。ただ、ほとんど同じ行が 30 行も並び、明細が 1 行増えるたびに 1 行書き足すことになります。
+
+## For を使って繰り返す
+
+30 行の違いは、行番号（2、3、…、31）だけです。そこで行番号を変数 `i` にして、1 行を **くり返し** 実行させます。
+
+:::::platform
+::::excel
+::diff[CalcAmounts を書き換える（- の行を消し、+ の行を足す）]{file="stages/for-31/vba/SalesSummary.bas" from="." fromFile="stages/all-rows/vba/SalesSummary.bas" title="Module1" heading="none" context="3"}
+
+`For i = 2 To 31` 〜 `Next i` の間が、`i` を 2、3、…、31 と 1 ずつ増やしながら 30 回くり返されます。コピペした 30 行と同じことを 3 行で書けました。
+::::
+::::sheets
+::diff[calcAmounts を書き換える（- の行を消し、+ の行を足す）]{file="stages/for-31/gas/SalesSummary.gs" from="." fromFile="stages/all-rows/gas/SalesSummary.gs" title="コード.gs" heading="none" context="3"}
+
+`for (let i = 2; i <= 31; i++) { }` は「`i` を 2 から始め、31 以下のあいだ、1 ずつ増やしながら `{ }` の中をくり返す」です。コピペした 30 行と同じことを短く書けました。
+::::
+:::::
+
+::::sheetdemo[For でくり返す CalcAmounts を実行すると、コピペ版と同じく F2〜F31 がすべて埋まる]{stage="for-31" book="book/sales.xlsx" sheet="売上" macro="CalcAmounts"}
+F2:F31 = 1250, 2500, 1360, 1650, 1800, 6800, 360, 1200, 1250, 600, 11000, 60, 1100, 8160, 1800, 6800, 1100, 8160, 600, 120, 900, 360, 250, 1250, 250, 500, 2500, 3200, 500, 1200
+::::
+
+## 行が増えても計算できるようにする
 
 `31` と書いてしまうと、11 月に明細が 40 行になったときに直す必要があります。データのある最後の行を探す書き方に変えましょう。
 
@@ -166,21 +174,12 @@ F2:F31 = 1250, 2500, 1360, 1650, 1800, 6800, 360, 1200, 1250, 600, 11000, 60, 11
 ::::
 :::::
 
-## 動かしてみる
+デモでは、32 行目に明細を 1 行足してあります。コードを直さなくても、32 行目まで金額が入ります。
 
-完成した `CalcAmounts` を実行すると、F 列の 2 行目から最後の行まで、上から順に金額が入ります。ブラウザ上で再現したデモで試してみましょう。
-
-:::::platform
-::::excel
-「開発」タブ →「マクロ」で `CalcAmounts` を選んで「実行」を押します。
-::::
-::::sheets
-Apps Script エディタの関数の選択欄で `calcAmounts` を選び、「▶ 実行」を押します。
-::::
-:::::
-
-::::sheetdemo[CalcAmounts を実行すると、F 列に金額が入る]{book="book/sales.xlsx" sheet="売上" macro="CalcAmounts"}
+::::sheetdemo[明細が 32 行目まであっても、F2〜F32 がすべて埋まる]{book="book/sales.xlsx" sheet="売上" range="A1:J32" macro="CalcAmounts"}
+before A32:E32 = 2026/10/31, ひまわり商事, ノート, 180, 10
 F2:F31 = 1250, 2500, 1360, 1650, 1800, 6800, 360, 1200, 1250, 600, 11000, 60, 1100, 8160, 1800, 6800, 1100, 8160, 600, 120, 900, 360, 250, 1250, 250, 500, 2500, 3200, 500, 1200
+F32 = 1800
 ::::
 
 ## この節を終えたときのディレクトリ

@@ -1,0 +1,33 @@
+function calcAmounts() {
+  const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('売上');
+  sheet.getRange(2, 6).setValue(sheet.getRange(2, 4).getValue() * sheet.getRange(2, 5).getValue());
+  sheet.getRange(3, 6).setValue(sheet.getRange(3, 4).getValue() * sheet.getRange(3, 5).getValue());
+  sheet.getRange(4, 6).setValue(sheet.getRange(4, 4).getValue() * sheet.getRange(4, 5).getValue());
+  sheet.getRange(5, 6).setValue(sheet.getRange(5, 4).getValue() * sheet.getRange(5, 5).getValue());
+  sheet.getRange(6, 6).setValue(sheet.getRange(6, 4).getValue() * sheet.getRange(6, 5).getValue());
+  sheet.getRange(7, 6).setValue(sheet.getRange(7, 4).getValue() * sheet.getRange(7, 5).getValue());
+  sheet.getRange(8, 6).setValue(sheet.getRange(8, 4).getValue() * sheet.getRange(8, 5).getValue());
+  sheet.getRange(9, 6).setValue(sheet.getRange(9, 4).getValue() * sheet.getRange(9, 5).getValue());
+  sheet.getRange(10, 6).setValue(sheet.getRange(10, 4).getValue() * sheet.getRange(10, 5).getValue());
+  sheet.getRange(11, 6).setValue(sheet.getRange(11, 4).getValue() * sheet.getRange(11, 5).getValue());
+  sheet.getRange(12, 6).setValue(sheet.getRange(12, 4).getValue() * sheet.getRange(12, 5).getValue());
+  sheet.getRange(13, 6).setValue(sheet.getRange(13, 4).getValue() * sheet.getRange(13, 5).getValue());
+  sheet.getRange(14, 6).setValue(sheet.getRange(14, 4).getValue() * sheet.getRange(14, 5).getValue());
+  sheet.getRange(15, 6).setValue(sheet.getRange(15, 4).getValue() * sheet.getRange(15, 5).getValue());
+  sheet.getRange(16, 6).setValue(sheet.getRange(16, 4).getValue() * sheet.getRange(16, 5).getValue());
+  sheet.getRange(17, 6).setValue(sheet.getRange(17, 4).getValue() * sheet.getRange(17, 5).getValue());
+  sheet.getRange(18, 6).setValue(sheet.getRange(18, 4).getValue() * sheet.getRange(18, 5).getValue());
+  sheet.getRange(19, 6).setValue(sheet.getRange(19, 4).getValue() * sheet.getRange(19, 5).getValue());
+  sheet.getRange(20, 6).setValue(sheet.getRange(20, 4).getValue() * sheet.getRange(20, 5).getValue());
+  sheet.getRange(21, 6).setValue(sheet.getRange(21, 4).getValue() * sheet.getRange(21, 5).getValue());
+  sheet.getRange(22, 6).setValue(sheet.getRange(22, 4).getValue() * sheet.getRange(22, 5).getValue());
+  sheet.getRange(23, 6).setValue(sheet.getRange(23, 4).getValue() * sheet.getRange(23, 5).getValue());
+  sheet.getRange(24, 6).setValue(sheet.getRange(24, 4).getValue() * sheet.getRange(24, 5).getValue());
+  sheet.getRange(25, 6).setValue(sheet.getRange(25, 4).getValue() * sheet.getRange(25, 5).getValue());
+  sheet.getRange(26, 6).setValue(sheet.getRange(26, 4).getValue() * sheet.getRange(26, 5).getValue());
+  sheet.getRange(27, 6).setValue(sheet.getRange(27, 4).getValue() * sheet.getRange(27, 5).getValue());
+  sheet.getRange(28, 6).setValue(sheet.getRange(28, 4).getValue() * sheet.getRange(28, 5).getValue());
+  sheet.getRange(29, 6).setValue(sheet.getRange(29, 4).getValue() * sheet.getRange(29, 5).getValue());
+  sheet.getRange(30, 6).setValue(sheet.getRange(30, 4).getValue() * sheet.getRange(30, 5).getValue());
+  sheet.getRange(31, 6).setValue(sheet.getRange(31, 4).getValue() * sheet.getRange(31, 5).getValue());
+}
