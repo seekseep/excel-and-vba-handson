@@ -19,7 +19,7 @@ VBA を書く画面を開いて、メッセージを出すだけの小さなマ�
 2. 「開発」タブ →「Visual Basic」（`Alt` + `F11`）で VBE を開く
 3. VBE の「挿入」→ **標準モジュール** を押す
 
-![Mac の Excel で開いた VBE（Microsoft Visual Basic）の画面。左上にプロジェクト（VBAProject の Sheet1・ThisWorkbook）、左下にプロパティ、右下にイミディエイトのウィンドウがある](./images/01-vbe-window.png)
+![Mac の Excel で開いた VBE（Microsoft Visual Basic）の画面。左上にプロジェクト（VBAProject の Sheet1・ThisWorkbook）、左下にプロパティ、右下にイミディエイトのウィンドウがある](./images/01-vbe-window.jpg)
 ::::
 ::::sheets
 1. [Google スプレッドシート](https://sheets.new) で **空白のスプレッドシート** を新しく作る
