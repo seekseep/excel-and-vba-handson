@@ -17,6 +17,11 @@ VBA を書く画面を開いて、メッセージを出すだけの小さなマ�
 ::::excel
 1. Excel で **空白のブック** を新しく作る
 2. 「開発」タブ →「Visual Basic」で VBE を開く（Windows は `Alt` + `F11`、Mac は `Option` + `F11`）
+
+::::vbedemo[「Visual Basic」を押すと、VBE が別のウィンドウで開く]{book="Book1"}
+open:
+  VBE は Excel とは別のウィンドウで開きます。左の「プロジェクト」に、ブックの中身（Sheet1・ThisWorkbook）が並びます。
+::::
 ::::
 ::::sheets
 1. [Google スプレッドシート](https://sheets.new) で **空白のスプレッドシート** を新しく作る
@@ -40,6 +45,11 @@ VBA を書く画面を開いて、メッセージを出すだけの小さなマ�
 左のプロジェクトの「標準モジュール」の下に **Module1** ができ、右に白いコードの画面が開きます。ここに書きます。右の画面が閉じていたら、Module1 をダブルクリックすると開きます。
 
 `Sheet1` や `ThisWorkbook` をダブルクリックしても白い画面が開きますが、そこは別の用途の場所です。書く前に、VBE のいちばん上の題名が `… - [Module1 (コード)]` になっているか確かめてください。
+
+::::vbedemo[「挿入」→「標準モジュール」で Module1 ができ、コードを書く画面が開く]{book="Book1"}
+insert:
+  左の「標準モジュール」の下に Module1 ができ、右に白いコードの画面が開きます。ここに書きます。
+::::
 ::::
 ::::sheets
 さっき開いた Apps Script エディタの `コード.gs` に書きます。
@@ -84,6 +94,11 @@ function hello() {
 **Mac:** VBE のツールバーの **▶**（Sub/ユーザーフォームの実行）を押す。
 
 Excel の画面に「こんにちは、VBA！」と出れば成功です。
+
+::::vbedemo[▶ を押すと Hello が動き、メッセージの小窓が出る]{code="FirstMacro" macro="Hello" book="Book1"}
+run: こんにちは、VBA！
+  `Sub Hello()` の中にカーソルがある状態で押します。小窓の「OK」を押すと、マクロが終わります。
+::::
 ::::
 ::::sheets
 1. `Ctrl` + `S` で保存する

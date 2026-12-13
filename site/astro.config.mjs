@@ -66,6 +66,12 @@ const debugClient = readFileSync(
   'utf8',
 );
 
+// `::::vbedemo` の VBE の画面の動き（1 手ずつ進める）の client。全ページに inline 注入。
+const vbeClient = readFileSync(
+  fileURLToPath(new URL('./src/scripts/vbe-client.js', import.meta.url)),
+  'utf8',
+);
+
 /**
  * カスタム callout（remark-callout.mjs）を Starlight 標準の asides より「前」に
  * 登録するためのインライン統合。Starlight は astro:config:setup で自身の remark
@@ -145,6 +151,7 @@ export default defineConfig({
         './src/styles/cards.css',
         './src/styles/gbrowser.css',
         './src/styles/debug.css',
+        './src/styles/vbe.css',
       ],
       // テーマ切り替えの場所に Excel ／ スプレッドシートの切り替えを置き、いつもライトで表示する。
       components: {
@@ -171,6 +178,8 @@ export default defineConfig({
         { tag: 'script', content: sheetClient },
         // `::::debugdemo` のデバッガーの操作の client。
         { tag: 'script', content: debugClient },
+        // `::::vbedemo` の VBE の画面の client。
+        { tag: 'script', content: vbeClient },
       ],
       defaultLocale: 'root',
       locales: {
