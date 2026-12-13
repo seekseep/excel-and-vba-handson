@@ -43,7 +43,7 @@ function writeCells() {
 ::::
 :::::
 
-2-1 と同じ手順で `WriteCells`（GAS は `writeCells`）を実行して、シートの A1・B1・A2 に値が入ったことを確かめてください。ブラウザ上で再現したデモでも試せます。
+2-1 と同じ手順で :excel[`WriteCells`]:sheets[`writeCells`] を実行して、シートの A1・B1・A2 に値が入ったことを確かめてください。ブラウザ上で再現したデモでも試せます。
 
 ::::sheetdemo[WriteCells を実行すると、A1・B1・A2 に値が入る]{macro="WriteCells" macros="Hello,WriteCells" stage="write-cells"}
 A1:B1 = 税抜価格, 1200
@@ -139,7 +139,7 @@ function calcTaxIncluded() {
 ::::
 :::::
 
-`CalcTaxIncluded`（GAS は `calcTaxIncluded`）を実行して、B2 に `1320` と出れば成功です。
+:excel[`CalcTaxIncluded`]:sheets[`calcTaxIncluded`] を実行して、B2 に `1320` と出れば成功です。
 
 ::::sheetdemo[CalcTaxIncluded を実行すると、B2 に税込価格が入る]{macro="CalcTaxIncluded" macros="Hello,WriteCells,CalcTaxIncluded"}
 before A1:B1 = 税抜価格, 1200
@@ -171,7 +171,7 @@ Excel ではセルそのものがデータの置き場所です。`Range("B1").V
 ## やってみよう
 
 1. 送料 500 円を足した「支払金額」を A3・B3 に出すマクロを書く
-2. `Hello` のメッセージを、B2 の税込価格を表示するように変える（ヒント: VBA は `"税込価格は " & Range("B2").Value & " 円です"`、GAS は `+` で文字列をつなぐ）
+2. :excel[`Hello`]:sheets[`hello`] のメッセージを、B2 の税込価格を表示するように変える（ヒント: :excel[`"税込価格は " & Range("B2").Value & " 円です"` のように `&` で文字列をつなぐ]:sheets[`'税込価格は ' + sheet.getRange('B2').getValue() + ' 円です'` のように `+` で文字列をつなぐ]）
 
 ## この節を終えたときのディレクトリ
 

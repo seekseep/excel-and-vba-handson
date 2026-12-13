@@ -53,7 +53,7 @@ J2 = 67330
 ①のずれ（68,580 と 67,330、差は 1,250）はもう確かめました。②からは、次のように進めます。
 
 1. `total = total + ...` の行にブレークポイントを置く
-2. `SumTotalWithBug`（GAS は `sumTotalWithBug`）を実行（GAS は **デバッグ**）して止める
+2. :excel[`SumTotalWithBug` を実行]:sheets[`sumTotalWithBug` を **デバッグ** で実行]して止める
 3. 止まったときの `i` と `total` を見て、1 行ずつ進めながら、3-3 で見た正しい `SumTotal` と比べる
 
 :::notice[ヒント]

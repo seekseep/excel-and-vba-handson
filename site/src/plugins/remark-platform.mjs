@@ -18,6 +18,11 @@
  * どちらを表示するかは、ナビゲーションバーの選択欄（src/components/ThemeSelect.astro）で決める。
  * ブロックごとの切り替えは無い。表示の出し分けは site/src/styles/platform.css。
  * 片方だけでもよい（Excel にしか無い操作は ::::excel だけ）。そのときは、どちらを選んでいても出す。
+ * 選んでいないときに隠したいなら、もう一方を空で置く（::::sheets の直後に ::::）。
+ *
+ * 文の中の短い書き分けは、テキストディレクティブ `:excel[…]` / `:sheets[…]` を使う。
+ *   例: `:excel[`CalcAmounts`]:sheets[`calcAmounts`]` を実行します。
+ * 選んでいる環境のほうだけが出る（platform.css の platform-only--*）。リストや表の中でも使える。
  */
 
 const NAME = 'platform';
@@ -62,6 +67,10 @@ function choiceNode(node) {
 export default function remarkPlatform() {
   return (tree) => {
     visit(tree, (node) => {
+      if (node.type === 'textDirective' && (node.name === 'excel' || node.name === 'sheets')) {
+        node.data = { hName: 'span', hProperties: { className: [`platform-only--${node.name}`] } };
+        return;
+      }
       if (node.type === 'leafDirective' && node.name === CHOICE) {
         choiceNode(node);
         return;
