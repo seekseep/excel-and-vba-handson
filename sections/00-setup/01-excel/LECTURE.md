@@ -37,19 +37,24 @@ VBA の入口は「開発」タブです。初期状態では隠れています�
 
 ## Visual Basic Editor（VBE）を開く
 
-VBA を書く専用の画面です。「開発」タブ →「Visual Basic」でも開けます（Mac で `Option` + `F11` が効かないときは `fn` も押します）。
+VBA を書く専用の画面です。どちらも「開発」タブ →「Visual Basic」でも開けます。
 
-![Mac の Excel で開いた VBE（Microsoft Visual Basic）の画面。左上にプロジェクト（VBAProject の Sheet1・ThisWorkbook）、左下にプロパティ、右下にイミディエイトのウィンドウがある](./images/01-vbe-window.jpg)
+**Windows:** `Alt` + `F11` を押す。
+
+**Mac:** `Option` + `F11` を押す（効かないときは `fn` も一緒に押す）。
+
+![Mac の Excel で開いた VBE（Windows も並びは同じ）（Microsoft Visual Basic）の画面。左上にプロジェクト（VBAProject の Sheet1・ThisWorkbook）、左下にプロパティ、右下にイミディエイトのウィンドウがある](./images/01-vbe-window.jpg)
 
 - [Office VBA の基礎知識 ― マクロと Visual Basic Editor（Microsoft Learn）](https://learn.microsoft.com/ja-jp/office/vba/library-reference/concepts/getting-started-with-vba-in-office#マクロと-visual-basic-editor)
 - [Excel のキーボード ショートカット（Microsoft サポート）](https://support.microsoft.com/ja-jp/office/excel-のキーボード-ショートカット-1798d9d5-842a-42b8-9c99-9b7213f0040f) … `Alt` + `F11` で VBA エディターが開くことが載っています
 
 ### 変数の宣言を強制する（おすすめ）
 
-VBE の「オプション」の「編集」タブで、**変数の宣言を強制する** にチェックを入れて「OK」を押します。オプションの開き方は Windows と Mac で違います。
+VBE の「オプション」の「編集」タブでチェックを入れます。開き方と項目名が Windows と Mac で違います。
 
-- **Windows**: VBE のメニュー「ツール」→「オプション」
-- **Mac**: VBE を前に出した状態で、画面いちばん上のメニューバーの「Excel」→「環境設定…」（`⌘` + `,`）。Mac の「ツール」メニューにはオプションがありません。項目名は **変数宣言が必要です** で、表示が途中で切れています
+**Windows:** VBE のメニュー「ツール」→「オプション」→「編集」タブで、**変数の宣言を強制する** にチェックを入れて「OK」。
+
+**Mac:** VBE を前に出した状態で、画面いちばん上のメニューバーの「Excel」→「環境設定…」（`⌘` + `,`）→「編集」タブで、**変数宣言が必要です** にチェックを入れて「OK」。Mac の「ツール」メニューにはオプションがありません。項目名は表示が途中で切れています。
 
 ![Mac の VBE のオプション画面。「編集」タブのコードの設定に「変数宣言が必要です」のチェックがある（表示は途中で切れている）](./images/02-mac-options.jpg)
 
