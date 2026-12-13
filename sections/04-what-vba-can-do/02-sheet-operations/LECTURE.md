@@ -14,7 +14,7 @@ title: シートとファイルを操作する
 [サンプルのスプレッドシートをコピー](./done-spreadsheet)
 :::
 
-デモのコードが入っているので、:excel[「開発」→「マクロ」]:sheets[Apps Script エディタ]から実行します。
+デモのコードが入っているので、:excel[VBE（:kbd[Alt+F11]）で左の一覧の `ObjectDemo` をダブルクリックし、マクロの中をクリックして **▶** で]:sheets[Apps Script エディタから]実行します。
 
 ## デモ 1: 表を飾る（`DecorateSales`）
 
@@ -57,7 +57,7 @@ for (let i = 2; i <= lastRow; i++) {
 
 :::::platform
 ::::excel
-「開発」タブ →「マクロ」で `DecorateSales` を選んで「実行」を押します。
+VBE で `DecorateSales` の中をクリックし、ツールバーの **▶**（Sub/ユーザー フォームの実行）を押します。
 ::::
 ::::sheets
 Apps Script エディタの関数の選択欄で `decorateSales` を選び、「▶ 実行」を押します。
@@ -136,7 +136,7 @@ for (let c = 5; c <= 9; c++) {
 
 :::::platform
 ::::excel
-「開発」タブ →「マクロ」で `SplitByCustomer` を選んで「実行」を押します。
+VBE で `SplitByCustomer` の中をクリックし、ツールバーの **▶**（Sub/ユーザー フォームの実行）を押します。
 ::::
 ::::sheets
 Apps Script エディタの関数の選択欄で `splitByCustomer` を選び、「▶ 実行」を押します。
@@ -220,7 +220,7 @@ for (const sheet of ss.getSheets()) {
 
 :::::platform
 ::::excel
-「開発」タブ →「マクロ」で `DeleteDemoSheets` を選んで「実行」を押します。
+VBE で `DeleteDemoSheets` の中をクリックし、ツールバーの **▶**（Sub/ユーザー フォームの実行）を押します。
 ::::
 ::::sheets
 Apps Script エディタの関数の選択欄で `deleteDemoSheets` を選び、「▶ 実行」を押します。
@@ -266,7 +266,7 @@ DriveApp.getFileById(ss.getId()).makeCopy('売上_バックアップ_' + stamp);
 
 :::::platform
 ::::excel
-「開発」タブ →「マクロ」で `SaveBackup` を選んで「実行」を押します。
+VBE で `SaveBackup` の中をクリックし、ツールバーの **▶**（Sub/ユーザー フォームの実行）を押します。
 ::::
 ::::sheets
 Apps Script エディタの関数の選択欄で `saveBackup` を選び、「▶ 実行」を押します。

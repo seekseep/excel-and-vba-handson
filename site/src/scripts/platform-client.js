@@ -78,7 +78,37 @@
     return /mac/i.test(name) ? 'mac' : 'windows';
   }
 
-  document.documentElement.dataset.os = detectOs();
+  // Windows ／ Mac は、選び直した値があればそれ、無ければ見ている人の OS（本文の書き分けとデモのキー表記に使う）。
+  var OS_KEY = 'handson-os';
+  function loadOs() {
+    try {
+      var saved = localStorage.getItem(OS_KEY);
+      if (saved === 'mac' || saved === 'windows') return saved;
+    } catch (e) {
+      // 読めなければ自動で判定する。
+    }
+    return detectOs();
+  }
+
+  function applyOs(os, save) {
+    document.documentElement.dataset.os = os;
+    if (save) {
+      try {
+        localStorage.setItem(OS_KEY, os);
+      } catch (e) {
+        // 保存できなくてもこのページ内の切り替えは効く。
+      }
+    }
+    document.querySelectorAll('handson-os-select select').forEach(function (select) {
+      select.value = os;
+    });
+    document.querySelectorAll('.os-choice__option').forEach(function (btn) {
+      btn.setAttribute('aria-pressed', btn.dataset.os === os ? 'true' : 'false');
+    });
+    document.dispatchEvent(new CustomEvent('handson:os', { detail: os }));
+  }
+
+  document.documentElement.dataset.os = loadOs();
 
   function setup() {
     // 切り替えはナビゲーションバーの選択欄（src/components/ThemeSelect.astro）と、
@@ -95,6 +125,17 @@
       });
     });
     apply(load(), false);
+    document.querySelectorAll('handson-os-select select').forEach(function (select) {
+      select.addEventListener('change', function () {
+        applyOs(select.value === 'mac' ? 'mac' : 'windows', true);
+      });
+    });
+    document.querySelectorAll('.os-choice__option').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        applyOs(btn.dataset.os === 'mac' ? 'mac' : 'windows', true);
+      });
+    });
+    applyOs(loadOs(), false);
   }
 
   if (document.readyState === 'loading') {

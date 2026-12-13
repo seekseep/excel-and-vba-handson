@@ -973,27 +973,70 @@ export function excelRibbonHtml({ vb = false, macro = true, devGuide = true, bac
   );
 }
 
-/** 「ファイル」で開くページ（バックステージ）。「空白のブック」を押すと閉じる（::::vbedemo では手順 new）。 */
+/**
+ * 「ファイル」で開くページ（バックステージ、Windows の Microsoft 365 に寄せる）。
+ * 左の緑の帯で「ホーム」「新規」「開く」「情報」「名前を付けて保存」「印刷」「エクスポート」を切り替える
+ * （sheet-client.js）。ほかの項目は並べるだけで押せない。「空白のブック」か ← で閉じる（::::vbedemo では手順 new）。
+ * Mac の Excel にはこの画面もリボンの「ファイル」タブも無いので、Mac では緑の帯を隠し、
+ * 起動したときに出るテンプレートの一覧（新規）だけを見せる（sheet.css の data-os）。
+ */
 function backstageHtml(open, attrs) {
-  const nav = ['ホーム', '新規', '開く', '情報', '保存', '名前を付けて保存', '印刷', '共有', 'エクスポート', '閉じる']
-    .map((t) => `<span class="sheet__backstage-nav-item${t === '新規' ? ' is-active' : ''}">${t}</span>`)
-    .join('');
-  const tiles = ['ようこそ Excel へ', '数式のチュートリアル', 'ピボットテーブル入門']
-    .map((t) => `<span class="sheet__backstage-tile is-disabled"><span class="sheet__backstage-thumb sheet__backstage-thumb--tpl"></span>${t}</span>`)
-    .join('');
+  const PAGES = ['ホーム', '新規', '開く', '情報', '保存', '名前を付けて保存', '印刷', 'エクスポート'];
+  const navItem = (t) =>
+    PAGES.includes(t)
+      ? `<button type="button" class="sheet__backstage-nav-item${t === 'ホーム' ? ' is-active' : ''}" data-page="${t === '保存' ? '名前を付けて保存' : t}">${t}</button>`
+      : `<span class="sheet__backstage-nav-item is-disabled">${t}</span>`;
+  const nav =
+    ['ホーム', '新規', '開く'].map(navItem).join('') +
+    `<span class="sheet__backstage-sep"></span>` +
+    ['情報', '保存', '名前を付けて保存', '印刷', '共有', 'エクスポート', '公開', '閉じる'].map(navItem).join('') +
+    `<span class="sheet__backstage-spacer"></span>` +
+    ['アカウント', 'フィードバック', 'オプション'].map(navItem).join('');
+  const tiles = (cls = '') =>
+    `<div class="sheet__backstage-tiles${cls}">` +
+    `<button type="button" class="sheet__backstage-tile sheet__blank-book" data-act="new"><span class="sheet__backstage-thumb"></span>空白のブック</button>` +
+    ['ようこそ Excel へ', '数式のチュートリアル', 'ピボットテーブル入門']
+      .map((t) => `<span class="sheet__backstage-tile is-disabled"><span class="sheet__backstage-thumb sheet__backstage-thumb--tpl"></span>${t}</span>`)
+      .join('') +
+    `</div>`;
+  const recent =
+    `<div class="sheet__backstage-list">` +
+    `<div class="sheet__backstage-row sheet__backstage-row--head"><span>名前</span><span>更新日時</span></div>` +
+    [['sales.xlsm', 'ダウンロード', '今日'], ['Book1.xlsx', 'デスクトップ', '昨日']]
+      .map(([n, w, d]) => `<div class="sheet__backstage-row"><span><span class="sheet__backstage-file"></span>${n}<small>${w}</small></span><span>${d}</span></div>`)
+      .join('') +
+    `</div>`;
+  const places = (items) =>
+    `<div class="sheet__backstage-places">${items.map((t, i) => `<span class="sheet__backstage-place${i === 0 ? ' is-active' : ''}">${t}</span>`).join('')}</div>`;
+  const page = (name, body) => `<div class="sheet__backstage-page" data-page="${name}"${name === 'ホーム' ? '' : ' hidden'}><div class="sheet__backstage-title">${name}</div>${body}</div>`;
+  const pages =
+    page('ホーム', `<div class="sheet__backstage-sub">新規</div>${tiles()}<div class="sheet__backstage-sub">最近使ったアイテム</div>${recent}`) +
+    page('新規', `<div class="sheet__backstage-search">オンライン テンプレートの検索</div>${tiles()}`) +
+    page('開く', `<div class="sheet__backstage-split">${places(['最近使ったアイテム', 'OneDrive', 'この PC', '参照'])}${recent}</div>`) +
+    page(
+      '情報',
+      `<div class="sheet__backstage-info">` +
+        [['ブックの保護', 'このブックに対してユーザーが行える変更の種類を管理します。'], ['ブックの検査', 'ファイルを公開する前に、ファイルの次の項目を確認します。'], ['バージョン履歴', '以前のバージョンを表示して復元します。']]
+          .map(([t, d]) => `<div class="sheet__backstage-info-row"><span class="sheet__backstage-info-btn">${t}</span><span>${d}</span></div>`)
+          .join('') +
+        `</div>`,
+    ) +
+    page(
+      '名前を付けて保存',
+      `<div class="sheet__backstage-split">${places(['最近使ったアイテム', 'OneDrive', 'この PC', '参照'])}` +
+        `<div class="sheet__backstage-save"><span class="sheet__backstage-field">ファイル名を入力してください</span>` +
+        `<span class="sheet__backstage-field sheet__backstage-field--select">Excel マクロ有効ブック (*.xlsm)</span>` +
+        `<span class="sheet__backstage-info-btn">保存</span></div></div>`,
+    ) +
+    page('印刷', `<div class="sheet__backstage-info"><div class="sheet__backstage-info-row"><span class="sheet__backstage-info-btn">印刷</span><span>部数: 1</span></div><div class="sheet__backstage-sub">プリンター</div><span class="sheet__backstage-field sheet__backstage-field--select">Microsoft Print to PDF</span></div>`) +
+    page('エクスポート', `<div class="sheet__backstage-info"><div class="sheet__backstage-info-row"><span class="sheet__backstage-info-btn">PDF/XPS の作成</span><span>レイアウト、書式、フォント、画像が保持され、内容は簡単には変更できません。</span></div><div class="sheet__backstage-info-row"><span class="sheet__backstage-info-btn">ファイルの種類の変更</span><span>Excel マクロ有効ブック (*.xlsm) など、ほかの形式で保存します。</span></div></div>`);
   return (
     `<div class="sheet__backstage sheet__only--excel"${open ? '' : ' hidden'}${attrs}>` +
     `<div class="sheet__backstage-nav">` +
     `<button type="button" class="sheet__backstage-back" aria-label="戻る">←</button>` +
     nav +
     `</div>` +
-    `<div class="sheet__backstage-main">` +
-    `<div class="sheet__backstage-title">新規</div>` +
-    `<div class="sheet__backstage-tiles">` +
-    `<button type="button" class="sheet__backstage-tile sheet__blank-book" data-act="new"><span class="sheet__backstage-thumb"></span>空白のブック</button>` +
-    tiles +
-    `</div>` +
-    `</div>` +
+    `<div class="sheet__backstage-main">${pages}<div class="sheet__backstage-mac"><div class="sheet__backstage-title">新規</div>${tiles()}</div></div>` +
     `</div>`
   );
 }

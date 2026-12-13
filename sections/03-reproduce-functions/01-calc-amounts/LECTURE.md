@@ -90,7 +90,7 @@ End Sub
 
 `Cells(2, 6)` は 2 行目の 6 列目、つまり F2 です。`Cells(2, 4)`（D2: 単価）と `Cells(2, 5)`（E2: 数量）を掛けて入れています。
 
-書けたら、「開発」タブ →「マクロ」で `CalcAmounts` を選んで「実行」を押します（VBE で `Sub` の中にカーソルを置いて `F5` でも同じです）。
+書けたら、VBE で `CalcAmounts` の中をクリックし、ツールバーの **▶**（Sub/ユーザー フォームの実行）を押します:win[（:kbd[F5] でも同じです）]。
 ::::
 ::::sheets
 ```js
@@ -163,7 +163,7 @@ F2:F31 = 1250, 2500, 1360, 1650, 1800, 6800, 360, 1200, 1250, 600, 11000, 60, 11
 
 ![A 列のいちばん下のセルから上へ飛ぶと、データのある最後の 31 行目で止まる](./images/91-last-row.svg)
 
-シートのいちばん下の A 列（`Cells(Rows.Count, 1)`）から `.End(xlUp)`（`Ctrl` + `↑` と同じ）で上に飛び、止まったセルの `.Row`（行番号）を `lastRow` にします。
+シートのいちばん下の A 列（`Cells(Rows.Count, 1)`）から `.End(xlUp)`（:kbd[Ctrl+↑] と同じ）で上に飛び、止まったセルの `.Row`（行番号）を `lastRow` にします。
 ::::
 ::::sheets
 ::diff[calcAmounts を書き換える（- の行を消し、+ の行を足す）]{file="example/gas/SalesSummary.gs" from="." fromFile="stages/for-31/gas/SalesSummary.gs" title="コード.gs" heading="none" context="10"}

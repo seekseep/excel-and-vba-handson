@@ -151,9 +151,20 @@ button.vdemo__ribbon-btn:hover {
 }
 
 .vdemo__project {
-  overflow-x: auto;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
   border: 1px solid #a8a8a8;
   background: #fff;
+}
+
+/* 題名の帯は動かさず、狭いときは木だけを横にスクロールする。 */
+.vdemo__project > .ddemo__panel-title {
+  flex: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .vdemo__tree,
@@ -164,7 +175,16 @@ button.vdemo__ribbon-btn:hover {
 }
 
 .vdemo__tree {
+  flex: 1;
+  min-height: 0;
   padding: 0.3rem 0.4rem;
+  overflow: auto;
+}
+
+/* 選んだ行の色が、スクロールしても文字の後ろまで続くようにする。 */
+.vdemo__tree > li {
+  width: max-content;
+  min-width: 100%;
 }
 
 .vdemo__tree ul {
@@ -319,6 +339,7 @@ button.vdemo__ribbon-btn:hover {
   align-items: center;
   gap: 0.4rem;
   width: 100%;
+  white-space: nowrap;
   padding: 0.05rem 0.3rem;
   border: 0;
   background: none;

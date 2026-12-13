@@ -74,6 +74,14 @@ const ACTIONS = {
     continue: { label: 'F5', title: 'F5 で続きを実行する（継続）' },
     stop: { label: '■', title: '■（リセット）で実行を止める' },
   },
+  // Mac の VBE（キーが Windows と違う。ブレークポイントと実行はクリックで行う）。
+  'excel-mac': {
+    break: { label: '●', title: '左の灰色の帯をクリックして、ブレークポイントを置く', off: 'もう一度クリックして、ブレークポイントを外す' },
+    run: { label: '▶', title: 'ツールバーの ▶ で実行する' },
+    step: { label: '⇧⌘I', title: 'Shift + ⌘ + I で 1 行進める（ステップ イン）' },
+    continue: { label: '▶', title: 'ツールバーの ▶ で続きを実行する（継続）' },
+    stop: { label: '■', title: '■（リセット）で実行を止める' },
+  },
   sheets: {
     break: { label: '●', title: '行番号の左をクリックして、ブレークポイントを置く', off: 'もう一度クリックして、ブレークポイントを外す' },
     run: { label: 'デバッグ', title: '「デバッグ」で実行する' },
@@ -297,11 +305,11 @@ function vbeHtml(c, attrs, hasLog) {
     `<div class="ddemo__vbe-title">Microsoft Visual Basic for Applications${book}<span class="ddemo__mode" hidden> [中断]</span></div>` +
     `<div class="ddemo__vbe-menu" aria-hidden="true">${menus}</div>` +
     `<div class="ddemo__vbe-toolbar">` +
-    `<button type="button" class="ddemo__tool" data-act="run continue" title="Sub/ユーザー フォームの実行 ／ 継続 (F5)"><span class="ddemo__icon ddemo__icon--run" aria-hidden="true">▶</span>実行 (F5)</button>` +
+    `<button type="button" class="ddemo__tool" data-act="run continue" title="Sub/ユーザー フォームの実行 ／ 継続 (F5)"><span class="ddemo__icon ddemo__icon--run" aria-hidden="true">▶</span>実行<span class="os-only--windows"> (F5)</span></button>` +
     `<span class="ddemo__tool is-disabled" aria-hidden="true"><span class="ddemo__icon" aria-hidden="true">❚❚</span>中断</span>` +
     `<button type="button" class="ddemo__tool" data-act="stop" title="リセット"><span class="ddemo__icon ddemo__icon--stop" aria-hidden="true">■</span>リセット</button>` +
     `<span class="ddemo__sep" aria-hidden="true"></span>` +
-    `<button type="button" class="ddemo__tool" data-act="step" title="ステップ イン (F8)"><span class="ddemo__icon" aria-hidden="true">⤵</span>ステップ イン (F8)</button>` +
+    `<button type="button" class="ddemo__tool" data-act="step" title="ステップ イン (F8)"><span class="ddemo__icon" aria-hidden="true">⤵</span>ステップ イン<span class="os-only--windows"> (F8)</span><span class="os-only--mac"> (⇧⌘I)</span></button>` +
     `</div>` +
     `<div class="ddemo__vbe-window">` +
     `<div class="ddemo__vbe-wintitle">${escapeHtml(c.module)} (コード)</div>` +
@@ -396,9 +404,19 @@ export async function buildDebugDemo({ caption, attrs, lines, lectureAbsDir, whe
   const plan = steps.map((s, k) => ({ act: s.action, line: { excel: at[k].excel ?? null, sheets: at[k].sheets ?? null } }));
   const hasLog = (p) => steps.some((s) => s.log[p].length);
 
-  const label = (p, s, k) => (s.action === 'break' && at[k][p + 'Off'] ? '○' : ACTIONS[p][s.action].label);
-  const title = (p, s, k) => (s.action === 'break' && at[k][p + 'Off'] ? ACTIONS[p].break.off : ACTIONS[p][s.action].title);
-  const both = (fn) => PLATFORMS.map((p) => `<span class="sheet__only--${p}">${fn(p)}</span>`).join('');
+  const atKey = (p) => (p === 'excel-mac' ? 'excel' : p);
+  const label = (p, s, k) => (s.action === 'break' && at[k][atKey(p) + 'Off'] ? '○' : ACTIONS[p][s.action].label);
+  const title = (p, s, k) => (s.action === 'break' && at[k][atKey(p) + 'Off'] ? ACTIONS[p].break.off : ACTIONS[p][s.action].title);
+  // Excel は Windows と Mac で言い方が違えば両方を描き、<html data-os> で片方だけ出す（platform.css）。
+  const both = (fn) =>
+    PLATFORMS.map((p) => {
+      let inner = fn(p);
+      if (p === 'excel') {
+        const mac = fn('excel-mac');
+        if (mac !== inner) inner = `<span class="os-only--windows">${inner}</span><span class="os-only--mac">${mac}</span>`;
+      }
+      return `<span class="sheet__only--${p}">${inner}</span>`;
+    }).join('');
 
   const bar =
     `<div class="sheetdemo__bar">` +

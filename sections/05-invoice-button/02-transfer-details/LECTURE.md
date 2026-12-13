@@ -46,7 +46,7 @@ title: 明細を書き写す
 
 :::::platform
 ::::excel
-「顧客」シートの **請求書を作る** ボタンを押します（「開発」タブ →「マクロ」で `CreateInvoices` を選んで「実行」を押しても同じです）。
+「顧客」シートの **請求書を作る** ボタンを押します。
 ::::
 ::::sheets
 Apps Script エディタの関数の選択欄で `createInvoices` を選び、「▶ 実行」を押します。
@@ -103,7 +103,7 @@ tabs = 請求書_ひまわり商事 <- 請求書テンプレート
 
 :::::platform
 ::::excel
-「顧客」シートの **請求書を作る** ボタンを押します（「開発」タブ →「マクロ」で `CreateInvoices` を選んで「実行」を押しても同じです）。
+「顧客」シートの **請求書を作る** ボタンを押します。
 ::::
 ::::sheets
 Apps Script エディタの関数の選択欄で `createInvoices` を選び、「▶ 実行」を押します。
@@ -230,7 +230,7 @@ function deleteInvoices() {
 
 :::::platform
 ::::excel
-「開発」タブ →「マクロ」で `DeleteInvoices` を選んで「実行」を押します。
+VBE で `DeleteInvoices` の中をクリックし、ツールバーの **▶**（Sub/ユーザー フォームの実行）を押します。
 ::::
 ::::sheets
 Apps Script エディタの関数の選択欄で `deleteInvoices` を選び、「▶ 実行」を押します。

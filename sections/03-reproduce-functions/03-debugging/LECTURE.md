@@ -51,7 +51,7 @@ Sub CalcAverage()
 End Sub
 ```
 
-「開発」タブ →「マクロ」で `CalcAverage` を選んで「実行」を押します。
+VBE で `CalcAverage` の中をクリックし、ツールバーの **▶**（Sub/ユーザー フォームの実行）を押します。
 ::::
 ::::sheets
 ```js
@@ -138,7 +138,7 @@ log.sheets = 6 300 5
 - **置く**：止めたい行の左の灰色の帯をクリックすると、茶色の丸が付きます
 - **実行する**：`CalcAverage` の中にカーソルを置いて `F5` を押すと、その行が黄色くなって止まります（黄色い行はまだ実行されていません）
 - **変数を見る**：「表示」→「ローカル ウィンドウ」に、その時点の値が出ます
-- **1 行進める**：`F8`（Mac は `Shift` + `⌘` + `I`）
+- **1 行進める**：:win[:kbd[F8]]:mac[:kbd[Shift+⌘+I]]
 - **止める**：ツールバーの ■（リセット）
 ::::
 ::::sheets
@@ -159,7 +159,7 @@ run: If Cells(i, 2) | if (score
   vars: lastRow = 6, i = 2, total = 0, people = 0
   vars.sheets: sheet = Sheet, score = 80
   1 人目（2 行目の青木さん、80 点）で止まりました。`total` も `people` もまだ `0` です。
-  excel: Excel では `CalcAverage` の中にカーソルを置いてから `F5` を押します。
+  excel: Excel では `CalcAverage` の中にカーソルを置いてから、ツールバーの ▶ を押します。
 step: total = total +
   点数が入っているので、足し算の行に進みます。
 step: people = people +

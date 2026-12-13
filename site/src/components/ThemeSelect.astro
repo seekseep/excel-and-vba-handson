@@ -22,6 +22,17 @@ import Select from '@astrojs/starlight/components/Select.astro';
     width="15em"
   />
 </handson-platform-select>
+<handson-os-select>
+  <Select
+    icon="laptop"
+    label="パソコンの種類"
+    options={[
+      { label: 'Windows', value: 'windows', selected: true },
+      { label: 'Mac', value: 'mac', selected: false },
+    ]}
+    width="8.5em"
+  />
+</handson-os-select>
 
 <script is:inline>
   // 描画前に保存済みの環境へ合わせ、選択欄の表示がちらつかないようにする。
@@ -30,9 +41,16 @@ import Select from '@astrojs/starlight/components/Select.astro';
     if (select) select.value = document.documentElement.dataset.platform === 'sheets' ? 'sheets' : 'excel';
   })();
 </script>
+<script is:inline>
+  (function () {
+    var select = document.currentScript.previousElementSibling.previousElementSibling.querySelector('select');
+    if (select) select.value = document.documentElement.dataset.os === 'mac' ? 'mac' : 'windows';
+  })();
+</script>
 
 <style>
-  handson-platform-select {
+  handson-platform-select,
+  handson-os-select {
     display: contents;
   }
 </style>

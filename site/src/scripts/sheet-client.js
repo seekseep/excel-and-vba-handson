@@ -709,8 +709,16 @@
     if (rtab && !guided) {
       if (rtab.classList.contains('sheet__file-tab')) {
         var bs = rtab.closest('.sheet').querySelector('.sheet__backstage');
-        if (bs) bs.hidden = false;
+        if (bs) {
+          showBackstagePage(bs, 'ホーム');
+          bs.hidden = false;
+        }
       } else showRibbonTab(rtab.closest('.sheet__ribbon'), rtab.dataset.rtab);
+      return;
+    }
+    var bsItem = target.closest('.sheet__backstage-nav-item[data-page]');
+    if (bsItem) {
+      showBackstagePage(bsItem.closest('.sheet__backstage'), bsItem.dataset.page);
       return;
     }
     if (target.closest('.sheet__backstage-back, .sheet__blank-book')) {
@@ -832,6 +840,16 @@
     demo.querySelector('.sheetdemo__macros').hidden = true;
     runMacro(demo, item.dataset.name);
   });
+  // 「ファイル」画面の左の帯の項目を押したら、そのページを出す。
+  function showBackstagePage(bs, name) {
+    bs.querySelectorAll('.sheet__backstage-nav-item[data-page]').forEach(function (b) {
+      b.classList.toggle('is-active', b.textContent === name);
+    });
+    bs.querySelectorAll('.sheet__backstage-page').forEach(function (p) {
+      p.hidden = p.dataset.page !== name;
+    });
+  }
+
   // シートの見出しを押したら、そのシートを出す（ブックの全シートは描いてあり、選んだもの以外は hidden）。
   function showSheet(sheet, name) {
     if (!sheet) return;
