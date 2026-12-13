@@ -124,8 +124,6 @@ F2 = 1250
 
 3 行目、4 行目…と 31 行目まで同じことをしたいので、行番号を変数 `i` にして **くり返し** ます。
 
-![For i = 2 To 31 で i が 2, 3, 4 … 31 と変わり、1 周ごとに i 行目の D × E を F に書く](./images/03-for-loop.svg)
-
 :::::platform
 ::::excel
 :::code[CalcAmounts を書き換える]{filepath=Module1}
