@@ -16,7 +16,7 @@ function decorateSales() {
   for (let i = 2; i <= lastRow; i++) {
     const cell = salesSheet.getRange(i, 6);
     if (cell.getValue() >= 5000) {
-      cell.setFontColor('#c00000').setFontWeight('bold');
+      cell.setFontColor('#c00000');
     }
   }
 }
@@ -38,9 +38,7 @@ function splitByCustomer() {
         outRow = outRow + 1;
       }
     }
-    customerSheet.autoResizeColumns(1, 6);
   }
-  ss.setActiveSheet(salesSheet);
 }
 
 function deleteDemoSheets() {

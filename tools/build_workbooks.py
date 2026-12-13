@@ -403,7 +403,6 @@ def save_xlsm(wb, lecture_dir, name, buttons=()):
 # 節ごとのボタン。表示する文字は本文（「◯◯」ボタンを押します）と揃える
 INVOICE_BUTTONS = {
     "CreateInvoices": Button("顧客", "F2", "請求書を作る", "CreateInvoices"),
-    "DeleteInvoices": Button("顧客", "F5", "請求書シートを消す", "DeleteInvoices"),
 }
 
 
@@ -650,12 +649,12 @@ def main():
         save(wb, SECTIONS / "04-what-vba-can-do" / lecture, "sales", buttons=buttons)
 
     # 5 章: 金額まで埋まった売上明細 + 顧客 + 請求書テンプレート
-    # 「請求書を作る」は 5-1、「請求書シートを消す」は 5-3 で受講者が置く。.xlsx は 5-1〜5-3 で同じ
+    # 「請求書を作る」は 5-1 で受講者が置く。.xlsx は 5-1〜5-3 で同じ
     create = pick(INVOICE_BUTTONS, "CreateInvoices")
     for lecture, buttons, with_start in (
         ("01-copy-template", create, True),
         ("02-transfer-details", create, False),
-        ("03-pdf-and-button", list(INVOICE_BUTTONS.values()), False),
+        ("03-pdf-and-button", create, False),
     ):
         wb = Workbook()
         ws = wb.active

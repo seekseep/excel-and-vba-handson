@@ -18,7 +18,7 @@ title: シートとファイルを操作する
 
 ## デモ 1: 表を飾る（`DecorateSales`）
 
-見出しに色を付け、表に罫線を引き、金額が 5,000 円以上のセルを赤い太字にします。
+見出しに色を付け、表に罫線を引き、金額が 5,000 円以上のセルを赤字にします。
 
 :::::platform
 ::::excel
@@ -30,7 +30,6 @@ salesSheet.Range("A1:F" & lastRow).Borders.LineStyle = xlContinuous
 For i = 2 To lastRow
     If salesSheet.Cells(i, 6).Value >= 5000 Then
         salesSheet.Cells(i, 6).Font.Color = RGB(192, 0, 0)
-        salesSheet.Cells(i, 6).Font.Bold = True
     End If
 Next i
 ```
@@ -45,7 +44,7 @@ salesSheet.getRange('A1:F' + lastRow).setBorder(true, true, true, true, true, tr
 for (let i = 2; i <= lastRow; i++) {
   const cell = salesSheet.getRange(i, 6);
   if (cell.getValue() >= 5000) {
-    cell.setFontColor('#c00000').setFontWeight('bold');
+    cell.setFontColor('#c00000');
   }
 }
 ```
@@ -65,14 +64,14 @@ Apps Script エディタの関数の選択欄で `decorateSales` を選び、「
 ::::
 :::::
 
-::::sheetdemo[DecorateSales を実行すると、見出しに色が付き、罫線が引かれ、5,000 円以上の金額が赤い太字になる]{book="book/sales.xlsx" sheet="売上" macro="DecorateSales" macros="ShowObjects,DecorateSales,SplitByCustomer,DeleteDemoSheets,SaveBackup"}
+::::sheetdemo[DecorateSales を実行すると、見出しに色が付き、罫線が引かれ、5,000 円以上の金額が赤字になる]{book="book/sales.xlsx" sheet="売上" macro="DecorateSales" macros="ShowObjects,DecorateSales,SplitByCustomer,DeleteDemoSheets,SaveBackup"}
 style A1:F1 = background #1f4e79, color #ffffff
 style A1:F31 = border
-style F7 = color #c00000, bold
-style F12 = color #c00000, bold
-style F15 = color #c00000, bold
-style F17 = color #c00000, bold
-style F19 = color #c00000, bold
+style F7 = color #c00000
+style F12 = color #c00000
+style F15 = color #c00000
+style F17 = color #c00000
+style F19 = color #c00000
 ::::
 
 :::notice[それ、条件付き書式でもできます]

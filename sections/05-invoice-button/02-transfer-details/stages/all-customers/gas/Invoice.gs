@@ -36,6 +36,5 @@ function createInvoices() {
     invoiceSheet.getRange('B9').setValue(total);
   }
 
-  ss.setActiveSheet(customerSheet);
   SpreadsheetApp.getUi().alert((lastCustomerRow - 1) + ' 件の請求書を作りました');
 }

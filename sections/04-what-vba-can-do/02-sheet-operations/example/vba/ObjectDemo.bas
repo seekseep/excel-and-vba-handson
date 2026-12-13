@@ -22,7 +22,6 @@ Sub DecorateSales()
     For i = 2 To lastRow
         If salesSheet.Cells(i, 6).Value >= 5000 Then
             salesSheet.Cells(i, 6).Font.Color = RGB(192, 0, 0)
-            salesSheet.Cells(i, 6).Font.Bold = True
         End If
     Next i
 End Sub
@@ -52,9 +51,7 @@ Sub SplitByCustomer()
                 outRow = outRow + 1
             End If
         Next i
-        customerSheet.Columns("A:F").AutoFit
     Next c
-    salesSheet.Activate
 End Sub
 
 Sub DeleteDemoSheets()

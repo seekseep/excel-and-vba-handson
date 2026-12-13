@@ -57,7 +57,6 @@ Sub CreateInvoices()
         invoiceSheet.ExportAsFixedFormat Type:=xlTypePDF, Filename:=pdfPath
     Next c
 
-    customerSheet.Activate
     MsgBox (lastCustomerRow - 1) & " 件の請求書を作りました"
 End Sub
 
