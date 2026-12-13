@@ -22,7 +22,7 @@ title: PDF にしてボタンから実行する
 
 :::::platform
 ::::excel
-::diff{file="example/vba/Invoice.bas"}
+::diff[CreateInvoices に書き足す（+ の行を足す）]{file="example/vba/Invoice.bas" title="Module1" heading="none"}
 
 実行すると、ブックと同じフォルダに 5 つの PDF ができます。
 
@@ -50,10 +50,16 @@ function savePdf_(ss, sheet) {
 
 `createInvoices` の合計を書いたあとに、次の 2 行を足します。
 
+:::code[createInvoices に書き足す（+ の行を足す）]{filepath=コード.gs offset=46 newOffset=46}
 ```js
-    SpreadsheetApp.flush();
-    savePdf_(ss, invoiceSheet);
+     invoiceSheet.getRange('B9').setValue(total);
++
++    // 書き込みを確定させてから、スプレッドシートと同じフォルダに PDF を保存する
++    SpreadsheetApp.flush();
++    savePdf_(ss, invoiceSheet);
+   }
 ```
+:::
 
 `SpreadsheetApp.flush()` は、ここまでの書き込みを確定させる命令です。これが無いと、書き込む前の空の請求書が PDF になることがあります。
 

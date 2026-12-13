@@ -16,6 +16,10 @@
  *   ::diff{file="..." by="command"}    … 本文のコマンドが作った・書き換えた結果を見せるだけの差分。
  *       見出しを「`...` が作られる／が変わる／が消える」にして、手で書く手順と見分けられるようにする。
  *   ::diff{file="..." context="5"}      … 変更の前後に何行出すか（既定 3）。
+ *   ::diff{file="stages/b/vba/X.bas" from="." fromFile="stages/a/vba/X.bas"} … 同じ節の途中の段階どうしを比べる。
+ *   ::diff{file="..." title="Module1"}  … ヘッダに出す名前（既定は file）。学習者が書く場所の名前にする。
+ *   ::diff{file="..." ignoreSpace="true"} … 字下げだけが変わった行は差分にしない（くり返しで囲んだときなど）。
+ *   ::diff{file="..." heading="none"}   … 「…を変更する」の見出しを付けない。
  *
  *   ::tree
  *     … この節を終えたときのプロジェクトのディレクトリツリー。前の節と比べて
@@ -101,6 +105,7 @@ function normalizeLectureRef(ref) {
 
 function baseLectureOf(lectureRel, from) {
   if (from === 'none') return null;
+  if (from === '.') return lectureRel;
   return from ? normalizeLectureRef(from) : previousProjectLecture(lectureRel);
 }
 
@@ -129,11 +134,28 @@ export async function buildDiffBlock({ lectureRel, attrs, label, where, headingL
   }
 
   const context = /^\d+$/.test(String(attrs.context ?? '')) ? Number(attrs.context) : 3;
-  const patch = structuredPatch(file, file, previous ?? '', current ?? '', '', '', { context });
+  const patch = structuredPatch(file, file, previous ?? '', current ?? '', '', '', { context, ignoreWhitespace: attrs.ignoreSpace === 'true' });
   const lang = langOf(file);
+  // 書く場所の名前（filepath の代わりにヘッダへ出す。Module1・コード.gs など）。
+  const title = String(attrs.title ?? file).replace(/"/g, '');
   const blocks = [];
+  // 字下げを無視して比べたときは、diff が行の前後の空白を落とすので、元のファイルの行に戻す
+  // （残る行・足す行は新しいファイル、消す行は古いファイルから取る）。
+  const oldLines = (previous ?? '').split('\n');
+  const newLines = (current ?? '').split('\n');
+  const restore = (hunk, lines) => {
+    if (attrs.ignoreSpace !== 'true') return lines;
+    let o = hunk.oldStart - 1;
+    let n = hunk.newStart - 1;
+    return lines.map((l) => {
+      if (l[0] === '-') return '-' + oldLines[o++];
+      if (l[0] === '+') return '+' + newLines[n++];
+      o++;
+      return ' ' + newLines[n++];
+    });
+  };
   patch.hunks.forEach((hunk, i) => {
-    const lines = hunk.lines.filter((l) => !l.startsWith('\\'));
+    const lines = restore(hunk, hunk.lines.filter((l) => !l.startsWith('\\')));
     const fence = fenceFor(lines);
     const note = i === 0 && label ? `[${label}]` : '';
     // 追加だけの塊は oldStart が 0 になる。行番号は 1 から数えるのでそろえる。
@@ -141,7 +163,7 @@ export async function buildDiffBlock({ lectureRel, attrs, label, where, headingL
     const newOffset = Math.max(1, hunk.newStart);
     blocks.push(
       [
-        `:::code${note}{filepath="${file}" offset=${offset} newOffset=${newOffset}}`,
+        `:::code${note}{filepath="${title}" offset=${offset} newOffset=${newOffset}}`,
         fence + lang,
         ...lines,
         fence,
@@ -156,6 +178,7 @@ export async function buildDiffBlock({ lectureRel, attrs, label, where, headingL
       : current === null
         ? byCommand ? 'が消える' : 'を削除する'
         : byCommand ? 'が変わる' : 'を変更する';
+  if (attrs.heading === 'none') return blocks.join('\n\n');
   const heading = `${'#'.repeat(headingLevel)} \`${file}\` ${action}`;
   return [heading, ...blocks].join('\n\n');
 }

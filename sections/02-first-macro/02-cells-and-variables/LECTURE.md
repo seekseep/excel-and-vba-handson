@@ -58,44 +58,37 @@ A2 = 税込価格
 
 :::::platform
 ::::excel
+:::code[WriteCells を書き換える（- の行を消し、+ の行を足す）]{filepath=Module1 offset=7 newOffset=7}
 ```vb
-' 番地で指す（さっきのコード）
-Sub WriteCells()
-    Range("A1").Value = "税抜価格"
-    Range("B1").Value = 1200
-    Range("A2").Value = "税込価格"
-End Sub
-
-' 行と列の番号で指す（書き換えたコード）
-Sub WriteCells()
-    Cells(1, 1).Value = "税抜価格"   ' A1 = 1 行目, 1 列目
-    Cells(1, 2).Value = 1200         ' B1 = 1 行目, 2 列目
-    Cells(2, 1).Value = "税込価格"   ' A2 = 2 行目, 1 列目
-End Sub
+ Sub WriteCells()
+-    Range("A1").Value = "税抜価格"
+-    Range("B1").Value = 1200
+-    Range("A2").Value = "税込価格"
++    Cells(1, 1).Value = "税抜価格"   ' A1 = 1 行目, 1 列目
++    Cells(1, 2).Value = 1200         ' B1 = 1 行目, 2 列目
++    Cells(2, 1).Value = "税込価格"   ' A2 = 2 行目, 1 列目
+ End Sub
 ```
+:::
 
-同じ名前の `Sub` は 1 つのモジュールに 2 つ置けないので、試すときはさっきのコードを書き換えてください。
+同じ名前の `Sub` は 1 つのモジュールに 2 つ置けないので、新しく足さずに、さっきのコードを書き換えてください。
 ::::
 ::::sheets
+:::code[writeCells を書き換える（- の行を消し、+ の行を足す）]{filepath=コード.gs offset=1 newOffset=1}
 ```js
-// 番地で指す（さっきのコード）
-function writeCells() {
-  const sheet = SpreadsheetApp.getActiveSheet();
-  sheet.getRange('A1').setValue('税抜価格');
-  sheet.getRange('B1').setValue(1200);
-  sheet.getRange('A2').setValue('税込価格');
-}
-
-// 行と列の番号で指す（書き換えたコード）
-function writeCells() {
-  const sheet = SpreadsheetApp.getActiveSheet();
-  sheet.getRange(1, 1).setValue('税抜価格'); // A1 = 1 行目, 1 列目
-  sheet.getRange(1, 2).setValue(1200);       // B1 = 1 行目, 2 列目
-  sheet.getRange(2, 1).setValue('税込価格'); // A2 = 2 行目, 1 列目
-}
+ function writeCells() {
+   const sheet = SpreadsheetApp.getActiveSheet();
+-  sheet.getRange('A1').setValue('税抜価格');
+-  sheet.getRange('B1').setValue(1200);
+-  sheet.getRange('A2').setValue('税込価格');
++  sheet.getRange(1, 1).setValue('税抜価格'); // A1 = 1 行目, 1 列目
++  sheet.getRange(1, 2).setValue(1200);       // B1 = 1 行目, 2 列目
++  sheet.getRange(2, 1).setValue('税込価格'); // A2 = 2 行目, 1 列目
+ }
 ```
+:::
 
-同じ名前の関数を 2 つ書くと後ろのほうだけが使われてまぎらわしいので、試すときはさっきのコードを書き換えてください。
+同じ名前の関数を 2 つ書くと後ろのほうだけが使われてまぎらわしいので、新しく足さずに、さっきのコードを書き換えてください。
 ::::
 :::::
 

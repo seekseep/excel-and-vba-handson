@@ -126,34 +126,12 @@ F2 = 1250
 
 :::::platform
 ::::excel
-:::code[CalcAmounts を書き換える]{filepath=Module1}
-```vb
-Option Explicit
-
-Sub CalcAmounts()
-    Dim i As Long
-
-    For i = 2 To 31
-        Cells(i, 6).Value = Cells(i, 4).Value * Cells(i, 5).Value
-    Next i
-End Sub
-```
-:::
+::diff[CalcAmounts を書き換える（- の行を消し、+ の行を足す）]{file="stages/for-31/vba/SalesSummary.bas" from="." fromFile="stages/one-row/vba/SalesSummary.bas" title="Module1" heading="none" context="10"}
 
 `For i = 2 To 31` 〜 `Next i` の間が、`i` を 1 ずつ増やしながら 30 回くり返されます。
 ::::
 ::::sheets
-:::code[calcAmounts を書き換える]{filepath=コード.gs}
-```js
-function calcAmounts() {
-  const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('売上');
-  for (let i = 2; i <= 31; i++) {
-    const amount = sheet.getRange(i, 4).getValue() * sheet.getRange(i, 5).getValue();
-    sheet.getRange(i, 6).setValue(amount);
-  }
-}
-```
-:::
+::diff[calcAmounts を書き換える（- の行を消し、+ の行を足す）]{file="stages/for-31/gas/SalesSummary.gs" from="." fromFile="stages/one-row/gas/SalesSummary.gs" title="コード.gs" heading="none" context="10"}
 
 `for (let i = 2; i <= 31; i++) { }` は「`i` を 2 から始め、31 以下のあいだ、1 ずつ増やしながら `{ }` の中をくり返す」です。
 ::::
@@ -171,21 +149,14 @@ F2:F31 = 1250, 2500, 1360, 1650, 1800, 6800, 360, 1200, 1250, 600, 11000, 60, 11
 
 :::::platform
 ::::excel
-```vb
-Dim lastRow As Long
-lastRow = Cells(Rows.Count, 1).End(xlUp).Row
-For i = 2 To lastRow
-```
+::diff[CalcAmounts を書き換える（- の行を消し、+ の行を足す）]{file="example/vba/SalesSummary.bas" from="." fromFile="stages/for-31/vba/SalesSummary.bas" title="Module1" heading="none" context="10"}
 
 ![A 列のいちばん下のセルから上へ飛ぶと、データのある最後の 31 行目で止まる](./images/91-last-row.svg)
 
 シートのいちばん下の A 列（`Cells(Rows.Count, 1)`）から `.End(xlUp)`（`Ctrl` + `↑` と同じ）で上に飛び、止まったセルの `.Row`（行番号）を `lastRow` にします。
 ::::
 ::::sheets
-```js
-const lastRow = sheet.getLastRow();
-for (let i = 2; i <= lastRow; i++) {
-```
+::diff[calcAmounts を書き換える（- の行を消し、+ の行を足す）]{file="example/gas/SalesSummary.gs" from="." fromFile="stages/for-31/gas/SalesSummary.gs" title="コード.gs" heading="none" context="10"}
 
 `getLastRow()` は、データのある最後の行番号を返します。
 ::::
