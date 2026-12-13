@@ -204,7 +204,7 @@ export default defineConfig({
         { label: '1. その手作業は必要？', items: [{ autogenerate: { directory: '01-why-automate' } }] },
         { label: '2. 初めてのマクロ', items: [{ autogenerate: { directory: '02-first-macro' } }] },
         { label: '3. 関数をマクロで再現', items: [{ autogenerate: { directory: '03-reproduce-functions' } }] },
-        { label: '4. VBAだからできること', items: [{ autogenerate: { directory: '04-what-vba-can-do' } }] },
+        { label: '4. マクロにしかできないこと', items: [{ autogenerate: { directory: '04-what-vba-can-do' } }] },
         { label: '5. 請求書を作ろう', items: [{ autogenerate: { directory: '05-invoice-button' } }] },
         { label: '6. 扱いやすい表', items: [{ autogenerate: { directory: '06-table-design' } }] },
         {

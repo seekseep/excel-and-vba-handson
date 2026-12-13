@@ -1,4 +1,4 @@
-# Excel は部品の入れ子
+# 表の構造
 
 本文は [LECTURE.md](./LECTURE.md)。
 
