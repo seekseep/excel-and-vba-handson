@@ -16,5 +16,5 @@ Sub CalcAverage()
         people = people + 1
         Debug.Print i, total, people
     Next i
-    Range("E2").Value = total / people
+    Range("D2").Value = total / people
 End Sub

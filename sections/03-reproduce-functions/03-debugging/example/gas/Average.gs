@@ -10,5 +10,5 @@ function calcAverage() {
     }
     people = people + 1;
   }
-  sheet.getRange('E2').setValue(total / people);
+  sheet.getRange('D2').setValue(total / people);
 }

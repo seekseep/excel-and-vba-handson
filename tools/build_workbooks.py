@@ -423,16 +423,17 @@ def build_scores_33(lecture_dir):
     for r, (name, score) in enumerate(SCORES, start=2):
         ws.cell(row=r, column=1, value=name).border = BOX
         ws.cell(row=r, column=2, value=score).border = BOX
-    label = ws["D2"]
+    label = ws["D1"]
     label.value = "平均点"
     label.font = BOLD
     label.fill = HEADER_FILL
     label.border = BOX
-    ws["E2"].border = BOX
-    ws["E2"].fill = INPUT_FILL
+    ws["D2"].border = BOX
+    ws["D2"].fill = INPUT_FILL
     ws.column_dimensions["A"].width = 10
     ws.column_dimensions["B"].width = 8
     ws.column_dimensions["C"].width = 3
+    ws.column_dimensions["D"].width = 10
     save(wb, lecture_dir, "scores")
 
 

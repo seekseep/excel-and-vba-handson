@@ -47,7 +47,7 @@ Sub CalcAverage()
         End If
         people = people + 1
     Next i
-    Range("E2").Value = total / people
+    Range("D2").Value = total / people
 End Sub
 ```
 
@@ -67,7 +67,7 @@ function calcAverage() {
     }
     people = people + 1;
   }
-  sheet.getRange('E2').setValue(total / people);
+  sheet.getRange('D2').setValue(total / people);
 }
 ```
 
@@ -75,10 +75,10 @@ function calcAverage() {
 ::::
 :::::
 
-`total` に点数を足し、`people` で人数を数えて、最後に「合計 ÷ 人数」を E2 に書くマクロです。ところが、実行すると **60 点** になります。
+`total` に点数を足し、`people` で人数を数えて、最後に「合計 ÷ 人数」を D2（「平均点」の下）に書くマクロです。ところが、実行すると **60 点** になります。
 
-::::sheetdemo[CalcAverage を実行すると、平均点が 75 ではなく 60 になる]{book="book/scores.xlsx" sheet="テスト" macro="CalcAverage"}
-E2 = 60
+::::sheetdemo[CalcAverage を実行すると、平均点が 75 ではなく 60 になる]{book="book/scores.xlsx" sheet="テスト" range="A1:E6" macro="CalcAverage"}
+D2 = 60
 ::::
 
 ## デバッガーの使い方
@@ -158,10 +158,10 @@ stop:
 ::::
 :::::
 
-もう一度実行して、E2 が 75 になれば成功です。
+もう一度実行して、D2 が 75 になれば成功です。
 
-::::sheetdemo[直した CalcAverage を実行すると、平均点が 75 になる]{stage="fixed" book="book/scores.xlsx" sheet="テスト" macro="CalcAverage"}
-E2 = 75
+::::sheetdemo[直した CalcAverage を実行すると、平均点が 75 になる]{stage="fixed" book="book/scores.xlsx" sheet="テスト" range="A1:E6" macro="CalcAverage"}
+D2 = 75
 ::::
 
 ## ログに書き出す
@@ -185,8 +185,8 @@ console.log(i, total, people);
 ::::
 :::::
 
-::::sheetdemo[ログを足した CalcAverage を実行すると、1 人ごとの途中経過が出る]{stage="with-log" book="book/scores.xlsx" sheet="テスト" macro="CalcAverage"}
-E2 = 60
+::::sheetdemo[ログを足した CalcAverage を実行すると、1 人ごとの途中経過が出る]{stage="with-log" book="book/scores.xlsx" sheet="テスト" range="A1:E6" macro="CalcAverage"}
+D2 = 60
 log = 2             80            1
 log = 3             150           2
 log = 4             150           3

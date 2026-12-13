@@ -15,5 +15,5 @@ Sub CalcAverage()
         End If
         people = people + 1
     Next i
-    Range("E2").Value = total / people
+    Range("D2").Value = total / people
 End Sub
