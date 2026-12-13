@@ -40,13 +40,13 @@
 <text x="324" y="305.814" text-anchor="middle" font-size="16.6" font-weight="400" fill="#0f172a">6</text>
 <rect x="40" y="316" width="110" height="32" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
 <rect x="150" y="316" width="90" height="32" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
-<text x="195" y="337.519" text-anchor="middle" font-size="15.8" font-weight="400" fill="#0f172a">ホッチキス</text>
+<text x="195" y="336.688" text-anchor="middle" font-size="13.4" font-weight="400" fill="#0f172a">ホッチキス</text>
 <rect x="240" y="316" width="56" height="32" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
 <text x="268" y="337.814" text-anchor="middle" font-size="16.6" font-weight="400" fill="#0f172a">1</text>
 <rect x="296" y="316" width="56" height="32" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
 <text x="324" y="337.814" text-anchor="middle" font-size="16.6" font-weight="400" fill="#0f172a">2</text>
 <rect x="40" y="156" width="110" height="64" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
-<text x="95" y="193.721" text-anchor="middle" font-size="16.346153846153847" font-weight="400" fill="#0f172a">ひまわり商事</text>
+<text x="95" y="192.908" text-anchor="middle" font-size="14.022435897435898" font-weight="400" fill="#0f172a">ひまわり商事</text>
 <rect x="40" y="284" width="110" height="64" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
 <text x="95" y="321.814" text-anchor="middle" font-size="16.61111111111111" font-weight="400" fill="#0f172a">みなと物産</text>
 <rect x="40" y="124" width="312" height="224" fill="none" stroke="#f97316" stroke-width="2"/>
@@ -62,7 +62,7 @@
 <rect x="560" y="138" width="60" height="28" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
 <text x="590" y="157.814" text-anchor="middle" font-size="16.6" font-weight="400" fill="#0f172a">10月</text>
 <rect x="620" y="138" width="120" height="28" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
-<text x="680" y="157.814" text-anchor="middle" font-size="16.6" font-weight="400" fill="#0f172a">ひまわり商事</text>
+<text x="680" y="157.409" text-anchor="middle" font-size="15.5" font-weight="400" fill="#0f172a">ひまわり商事</text>
 <rect x="740" y="138" width="90" height="28" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
 <text x="785" y="157.814" text-anchor="middle" font-size="16.6" font-weight="400" fill="#0f172a">付箋</text>
 <rect x="830" y="138" width="56" height="28" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
@@ -70,7 +70,7 @@
 <rect x="560" y="166" width="60" height="28" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
 <text x="590" y="185.814" text-anchor="middle" font-size="16.6" font-weight="400" fill="#0f172a">10月</text>
 <rect x="620" y="166" width="120" height="28" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
-<text x="680" y="185.814" text-anchor="middle" font-size="16.6" font-weight="400" fill="#0f172a">ひまわり商事</text>
+<text x="680" y="185.409" text-anchor="middle" font-size="15.5" font-weight="400" fill="#0f172a">ひまわり商事</text>
 <rect x="740" y="166" width="90" height="28" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
 <text x="785" y="185.814" text-anchor="middle" font-size="16.6" font-weight="400" fill="#0f172a">ノート</text>
 <rect x="830" y="166" width="56" height="28" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
@@ -88,13 +88,13 @@
 <rect x="620" y="222" width="120" height="28" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
 <text x="680" y="241.814" text-anchor="middle" font-size="16.6" font-weight="400" fill="#0f172a">みなと物産</text>
 <rect x="740" y="222" width="90" height="28" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
-<text x="785" y="241.519" text-anchor="middle" font-size="15.8" font-weight="400" fill="#0f172a">ホッチキス</text>
+<text x="785" y="240.688" text-anchor="middle" font-size="13.4" font-weight="400" fill="#0f172a">ホッチキス</text>
 <rect x="830" y="222" width="56" height="28" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
 <text x="858" y="241.814" text-anchor="middle" font-size="16.6" font-weight="400" fill="#0f172a">1</text>
 <rect x="560" y="250" width="60" height="28" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
 <text x="590" y="269.814" text-anchor="middle" font-size="16.6" font-weight="400" fill="#0f172a">11月</text>
 <rect x="620" y="250" width="120" height="28" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
-<text x="680" y="269.814" text-anchor="middle" font-size="16.6" font-weight="400" fill="#0f172a">ひまわり商事</text>
+<text x="680" y="269.409" text-anchor="middle" font-size="15.5" font-weight="400" fill="#0f172a">ひまわり商事</text>
 <rect x="740" y="250" width="90" height="28" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
 <text x="785" y="269.814" text-anchor="middle" font-size="16.6" font-weight="400" fill="#0f172a">付箋</text>
 <rect x="830" y="250" width="56" height="28" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
@@ -102,7 +102,7 @@
 <rect x="560" y="278" width="60" height="28" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
 <text x="590" y="297.814" text-anchor="middle" font-size="16.6" font-weight="400" fill="#0f172a">11月</text>
 <rect x="620" y="278" width="120" height="28" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
-<text x="680" y="297.814" text-anchor="middle" font-size="16.6" font-weight="400" fill="#0f172a">ひまわり商事</text>
+<text x="680" y="297.409" text-anchor="middle" font-size="15.5" font-weight="400" fill="#0f172a">ひまわり商事</text>
 <rect x="740" y="278" width="90" height="28" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
 <text x="785" y="297.814" text-anchor="middle" font-size="16.6" font-weight="400" fill="#0f172a">ノート</text>
 <rect x="830" y="278" width="56" height="28" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
@@ -120,7 +120,7 @@
 <rect x="620" y="334" width="120" height="28" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
 <text x="680" y="353.814" text-anchor="middle" font-size="16.6" font-weight="400" fill="#0f172a">みなと物産</text>
 <rect x="740" y="334" width="90" height="28" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
-<text x="785" y="353.519" text-anchor="middle" font-size="15.8" font-weight="400" fill="#0f172a">ホッチキス</text>
+<text x="785" y="352.688" text-anchor="middle" font-size="13.4" font-weight="400" fill="#0f172a">ホッチキス</text>
 <rect x="830" y="334" width="56" height="28" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
 <text x="858" y="353.814" text-anchor="middle" font-size="16.6" font-weight="400" fill="#0f172a">2</text>
 <rect x="560" y="110" width="326" height="252" fill="none" stroke="#22c55e" stroke-width="2"/>

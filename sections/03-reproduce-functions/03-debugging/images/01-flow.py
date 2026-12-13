@@ -14,7 +14,7 @@ STEPS = [
     ("green", "23ed", "④ 1 行進める", "値の変わり方\nを見る"),     # ⏭️
     ("gray", "23f9", "⑤ 止める", "編集に\n戻る"),              # ⏹️
 ]
-W, H, GAP, X0, Y = 168, 200, 46, 24, 80
+W, H, GAP, X0, Y = 180, 200, 34, 24, 80
 cards = []
 for k, (color, cp, title, body) in enumerate(STEPS):
     x = X0 + k * (W + GAP)
