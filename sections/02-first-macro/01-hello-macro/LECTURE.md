@@ -11,15 +11,13 @@ VBA を書く画面を開いて、メッセージを出すだけの小さなマ�
 
 まだ準備が済んでいない人は、先に [Excel の準備](../../00-setup/01-excel/LECTURE.md)（または [スプレッドシートの準備](../../00-setup/02-sheets/LECTURE.md)）を済ませてください。
 
-## マクロを書く場所を開く
+## VBE を起動する
 
 :::::platform
 ::::excel
 1. Excel で **空白のブック** を新しく作る
 2. 「開発」タブ →「Visual Basic」で VBE を開く（Windows は `Alt` + `F11`、Mac は `Option` + `F11`）
 3. VBE の「挿入」→ **標準モジュール** を押す
-
-![Mac の Excel で開いた VBE（Windows も並びは同じ）（Microsoft Visual Basic）の画面。左上にプロジェクト（VBAProject の Sheet1・ThisWorkbook）、左下にプロパティ、右下にイミディエイトのウィンドウがある](./images/01-vbe-window.jpg)
 ::::
 ::::sheets
 1. [Google スプレッドシート](https://sheets.new) で **空白のスプレッドシート** を新しく作る

@@ -27,6 +27,7 @@
  *       menu="請求書" を付けると、スプレッドシート表示のメニューバーの「ヘルプ」の右に独自メニュー
  *       （onOpen で足すメニュー）を出す。項目はそのシートのボタンと同じ文字で、押すとボタンと同じく動く。
  *       menu が無いときやボタンの無いシートでは、標準のメニューだけを出す。
+ *       buttons="none" を付けると、ブックにボタンがあっても出さない（ボタンを置く前の章で完成形を見せるとき）。
  *       独自メニューを出すデモは、本物と同じくスプレッドシートではメニューからだけ動かす
  *       （Apps Script エディタの「▶ 実行」や上の「▶ 実行」は出さない）。
  *
@@ -98,6 +99,8 @@ function loadButtons(lectureDir, rel) {
  * （本文のその時点で書き終えて、ボタンを置いたもの）のボタンだけを残す。どちらも無いデモには描かない。
  */
 function pickButtons(all, attrs) {
+  // buttons="none" … ブックにボタンがあっても出さない（ボタンを置く前の章で、完成形を先に見せるとき）。
+  if (attrs.buttons === 'none') return new Map();
   const names = [attrs.macro, ...String(attrs.macros || '').split(',')].map((n) => (n || '').trim()).filter(Boolean);
   const result = new Map();
   for (const [sheet, list] of all) {

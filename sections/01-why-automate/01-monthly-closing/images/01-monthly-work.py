@@ -6,9 +6,9 @@ from genfig import Canvas
 
 c = Canvas(1240, 420)
 c.sticky(24, 40, 700, 340, color="green", weight="thin", dash="dashed")
-c.text(374, 76, "Excel 関数でできる", scale="label")
+c.text(374, 76, "関数でできること", scale="label")
 c.sticky(752, 40, 464, 340, color="blue", weight="thin", dash="dashed")
-c.text(984, 76, "VBA の出番", scale="label")
+c.text(984, 76, "VBA でできること", scale="label")
 
 steps = [
     (140, "1. 金額を出す", "各行に\n単価×数量", "1f9ee"),        # 🧮
