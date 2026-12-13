@@ -51,7 +51,8 @@ import {
   extractGas,
   extractVba,
   gasNameOf,
-  highlightGas,
+  highlightGasLines,
+  browserHtml,
   inlineHtml,
   codeDirFor,
   readCode,
@@ -262,9 +263,10 @@ function buildStates(steps, code, where) {
 // ---- 描画 ----
 
 function codeLinesHtml(platform, c) {
+  const gasHtml = platform === 'sheets' ? highlightGasLines(c.lines) : null;
   return c.lines
     .map((l, i) => {
-      const text = platform === 'excel' ? highlightVba(l) : highlightGas(l);
+      const text = platform === 'excel' ? highlightVba(l) : gasHtml[i];
       const no = platform === 'sheets' ? `<span class="ddemo__no">${c.start + i}</span>` : '';
       return (
         `<div class="ddemo__line" data-line="${i}">` +
@@ -325,15 +327,27 @@ function gasHtml(c, attrs, hasLog) {
     `<div class="ddemo__gas-bar"><span class="ddemo__gas-logo" aria-hidden="true"></span><span class="ddemo__gas-name">Apps Script</span>` +
     `<span class="ddemo__gas-project">無題のプロジェクト</span></div>` +
     `<div class="ddemo__gas-toolbar">` +
+    `<span class="ddemo__gtool" aria-hidden="true">${materialIcon('undo')}</span>` +
+    `<span class="ddemo__gtool" aria-hidden="true">${materialIcon('redo')}</span>` +
+    `<span class="ddemo__sep" aria-hidden="true"></span>` +
+    `<span class="ddemo__gtool" aria-hidden="true">${materialIcon('save')}</span>` +
+    `<span class="ddemo__sep" aria-hidden="true"></span>` +
     `<span class="ddemo__gbtn is-disabled" aria-hidden="true">${materialIcon('play_arrow')}実行</span>` +
-    `<button type="button" class="ddemo__gbtn" data-act="run">デバッグ</button>` +
-    (fn ? `<span class="ddemo__gas-fn">${escapeHtml(fn)}</span>` : '') +
+    `<button type="button" class="ddemo__gbtn" data-act="run">${materialIcon('frame_reload')}デバッグ</button>` +
+    (fn ? `<span class="ddemo__gas-fn">${escapeHtml(fn)}${materialIcon('arrow_drop_down')}</span>` : '') +
+    `<span class="ddemo__gbtn is-disabled" aria-hidden="true">${materialIcon('stop')}停止</span>` +
     `<span class="ddemo__sep" aria-hidden="true"></span>` +
     `<span class="ddemo__gas-logtoggle" aria-hidden="true">実行ログ</span>` +
+    `<span class="ddemo__sep" aria-hidden="true"></span>` +
     `</div>` +
     `<div class="ddemo__gas-main">` +
+    `<div class="ddemo__gas-files" aria-hidden="true">` +
+    `<div class="ddemo__gas-files-head">ファイル<span>${materialIcon('sort_by_alpha')}${materialIcon('add')}</span></div>` +
+    `<div class="ddemo__gas-files-item is-active">コード.gs</div>` +
+    `<div class="ddemo__gas-files-head">ライブラリ<span>${materialIcon('add')}</span></div>` +
+    `<div class="ddemo__gas-files-head">サービス<span>${materialIcon('add')}</span></div>` +
+    `</div>` +
     `<div class="ddemo__gas-left">` +
-    `<div class="ddemo__gas-file">コード.gs</div>` +
     `<div class="ddemo__code" tabindex="0" role="region" aria-label="${escapeHtml(c.file)}">${codeLinesHtml('sheets', c)}</div>` +
     (hasLog ? logHtml('実行ログ') : '') +
     `</div>` +
@@ -426,7 +440,7 @@ export async function buildDebugDemo({ caption, attrs, lines, lectureAbsDir, whe
       )
       .join('') +
     `</div>`;
-  const apps = (code.excel ? vbeHtml(code.excel, attrs, hasLog('excel')) : '') + (code.sheets ? gasHtml(code.sheets, attrs, hasLog('sheets')) : '');
+  const apps = (code.excel ? vbeHtml(code.excel, attrs, hasLog('excel')) : '') + (code.sheets ? browserHtml(gasHtml(code.sheets, attrs, hasLog('sheets')), '', '', { tabs: ['editor'], active: 'editor' }) : '');
   const cap = caption ? `<figcaption class="sheetdemo__caption">${escapeHtml(caption)}</figcaption>` : '';
   const data = escapeHtml(JSON.stringify({ states, plan }));
   return (

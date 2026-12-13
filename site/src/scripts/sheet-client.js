@@ -524,7 +524,8 @@
   }
 
   function gasReset(demo) {
-    if (!demo.querySelector('.gbrowser')) return;
+    // ブラウザの枠はマクロの無いシートにも付くので、エディタがあるかで見分ける。
+    if (!demo.querySelector('.gbrowser__editor')) return;
     gasClearLog(demo);
     delete demo.dataset.gasWaiting;
     demo.querySelector('.gbrowser__log').hidden = true;
@@ -574,8 +575,8 @@
 
   // ページを開いたときの案内は、いつも「関数を選ぶ」から始める。
   function initGas() {
-    document.querySelectorAll('.sheetdemo .gbrowser').forEach(function (browser) {
-      var demo = browser.closest('.sheetdemo');
+    document.querySelectorAll('.sheetdemo .gbrowser__editor').forEach(function (editor) {
+      var demo = editor.closest('.sheetdemo');
       if (demo.dataset.gasStep) return;
       gasStep(demo, 'select');
     });

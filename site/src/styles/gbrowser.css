@@ -669,3 +669,77 @@ button.gbrowser__btn:disabled {
     padding-inline: 0.6rem;
   }
 }
+
+/* ---- Apps Script エディタを本物（Monaco）に寄せる ---- */
+.gbrowser__files-tools {
+  display: inline-flex;
+  gap: 0.5rem;
+}
+.gbrowser__file.is-active {
+  box-shadow: inset 4px 0 0 var(--g-blue);
+  background: #f0f4f9;
+  color: var(--g-text);
+}
+.gbrowser__tool {
+  color: var(--g-sub);
+}
+.gbrowser__select-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+.gbrowser .gbrowser__select-wrap .sheetdemo__gas-select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-inline-end: 1.6rem;
+}
+.gbrowser svg.gbrowser__select-arrow {
+  position: absolute;
+  right: 0.2rem;
+  pointer-events: none;
+}
+.gbrowser__code {
+  background: #f8fafd;
+}
+
+/* 文字の色（本物のエディタの明るいテーマ）と、括弧の組の色分け、インデントのガイド。
+   スプレッドシートのデモ（gbrowser）とデバッガーのデモ（ddemo）の両方で使う。 */
+.gbrowser__tok--keyword {
+  color: #0000ff;
+}
+.gbrowser__tok--string {
+  color: #a31515;
+}
+.gbrowser__tok--comment {
+  color: #008000;
+}
+.gbrowser__tok--number {
+  color: #098658;
+}
+.gbrowser__tok--global {
+  color: #e3116c;
+}
+.gbrowser__tok--bracket0 {
+  color: #0431fa;
+}
+.gbrowser__tok--bracket1 {
+  color: #319331;
+}
+.gbrowser__tok--bracket2 {
+  color: #7b3814;
+}
+.gbrowser__ind {
+  box-shadow: inset 1px 0 0 #d3d3d3;
+}
+
+/* 本物と同じく、ツールバーは 1 行に並べ、入りきらない分は右端で切る */
+.gbrowser__toolbar,
+.ddemo__gas-toolbar {
+  flex-wrap: nowrap;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.gbrowser__toolbar > *,
+.ddemo__gas-toolbar > * {
+  flex: none;
+}

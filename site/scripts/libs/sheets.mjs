@@ -1127,7 +1127,8 @@ export async function buildSheetDemo({ caption, attrs, lines, lectureAbsDir, whe
   // openTab="added" … 実行後に、増えたシートを選んだ状態にする（シートをコピーしたまま終わるマクロ）。
   const openAdded = attrs.openTab === 'added' ? ' data-open-added' : '';
   const stage = `<div class="sheetdemo__stage">${html}${picker}${dialog}</div>`;
-  const body = useBrowser ? browserHtml(gasEditor, stage, sheetTitleOf(attrs)) : stage;
+  // スプレッドシートの表示は、マクロが無くてもブラウザの枠（タブ 1 つ）に入れる。Excel 表示では枠は隠れる。
+  const body = useBrowser ? browserHtml(gasEditor, stage, sheetTitleOf(attrs)) : browserHtml('', stage, sheetTitleOf(attrs), { tabs: ['sheet'], active: 'sheet' });
   return `<figure class="sheetdemo not-content"${openAdded}>${buttons}${guide}${body}${logPanel}${cap}</figure>`;
 }
 
@@ -1466,7 +1467,7 @@ export async function buildFormulaDemo({ caption, attrs, lines, lectureAbsDir, w
     bar +
     guide +
     explain +
-    `<div class="sheetdemo__stage">${html}</div>` +
+    browserHtml('', `<div class="sheetdemo__stage">${html}</div>`, sheetTitleOf(attrs), { tabs: ['sheet'], active: 'sheet' }) +
     cap +
     `</figure>`
   );
@@ -1495,18 +1496,39 @@ export async function findGasFile(codeDir, name) {
 
 // コードの色分けは、読み比べに足りる程度の簡単なもの（キーワード・文字列・コメント・数値）。
 const GAS_TOKEN_RE =
-  /(\/\/.*$)|('(?:[^'\\]|\\.)*'|"(?:[^"\\]|\\.)*"|`(?:[^`\\]|\\.)*`)|\b(function|const|let|var|for|if|else|return|new|true|false|null|of|in|while)\b|\b(\d+(?:\.\d+)?)\b/g;
+  /(\/\/.*$)|('(?:[^'\\]|\\.)*'|"(?:[^"\\]|\\.)*"|`(?:[^`\\]|\\.)*`)|\b(function|const|let|var|for|if|else|return|new|true|false|null|of|in|while|break|continue)\b|\b(\d+(?:\.\d+)?)\b|\b(SpreadsheetApp|DriveApp|Utilities|Session|UrlFetchApp|ScriptApp|Logger|MailApp|HtmlService)\b|([()[\]{}])/g;
+
+/**
+ * Apps Script エディタ（Monaco）に寄せた色分け。行をまたいで括弧の深さを数え、括弧の色を深さで変える
+ * （本物の「括弧の組の色分け」と同じく、青 → 緑 → 茶の順）。先頭の字下げには縦の線（インデントのガイド）を引く。
+ * 戻り値は行ごとの HTML。
+ */
+export function highlightGasLines(lines) {
+  let depth = 0;
+  return lines.map((line) => {
+    const lead = line.match(/^ */)[0].length;
+    const guides = Math.floor(lead / 2);
+    let out = '<span class="gbrowser__ind">  </span>'.repeat(guides) + escapeHtml(' '.repeat(lead - guides * 2));
+    let last = lead;
+    for (const m of line.matchAll(GAS_TOKEN_RE)) {
+      if (m.index < lead) continue;
+      out += escapeHtml(line.slice(last, m.index));
+      let cls;
+      if (m[6]) {
+        const open = '([{'.includes(m[6]);
+        if (!open) depth = Math.max(0, depth - 1);
+        cls = `bracket${depth % 3}`;
+        if (open) depth++;
+      } else cls = m[1] ? 'comment' : m[2] ? 'string' : m[3] ? 'keyword' : m[4] ? 'number' : 'global';
+      out += `<span class="gbrowser__tok--${cls}">${escapeHtml(m[0])}</span>`;
+      last = m.index + m[0].length;
+    }
+    return out + escapeHtml(line.slice(last));
+  });
+}
 
 export function highlightGas(line) {
-  let out = '';
-  let last = 0;
-  for (const m of line.matchAll(GAS_TOKEN_RE)) {
-    out += escapeHtml(line.slice(last, m.index));
-    const cls = m[1] ? 'comment' : m[2] ? 'string' : m[3] ? 'keyword' : 'number';
-    out += `<span class="gbrowser__tok--${cls}">${escapeHtml(m[0])}</span>`;
-    last = m.index + m[0].length;
-  }
-  return out + escapeHtml(line.slice(last));
+  return highlightGasLines([line])[0];
 }
 
 // Material Symbols 風の線画（塗りは currentColor）。
@@ -1539,14 +1561,15 @@ const G_ICONS = {
 export function gasEditorHtml(gas, names, log) {
   const fns = gas ? [...gas.src.matchAll(/^function (\w+)\s*\(/gm)].map((m) => m[1]) : names.map(gasNameOf);
   const options = fns.map((n) => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join('');
+  const srcLines = gas ? gas.src.split('\n') : [];
+  const html = highlightGasLines(srcLines);
   const code = gas
-    ? gas.src
-        .split('\n')
+    ? srcLines
         .map((l, i) => {
           const fn = l.match(/^function (\w+)\s*\(/)?.[1];
           return (
             `<div class="gbrowser__code-line"${fn ? ` data-function="${escapeHtml(fn)}"` : ''}>` +
-            `<span class="gbrowser__code-no">${i + 1}</span><span class="gbrowser__code-text">${highlightGas(l) || ' '}</span></div>`
+            `<span class="gbrowser__code-no">${i + 1}</span><span class="gbrowser__code-text">${html[i] || ' '}</span></div>`
           );
         })
         .join('')
@@ -1572,7 +1595,7 @@ export function gasEditorHtml(gas, names, log) {
     `<div class="gbrowser__workspace">` +
     `<div class="gbrowser__rail" aria-hidden="true">${rail}</div>` +
     `<div class="gbrowser__files" aria-hidden="true">` +
-    `<div class="gbrowser__files-head">ファイル<span>${materialIcon('add')}</span></div>` +
+    `<div class="gbrowser__files-head">ファイル<span class="gbrowser__files-tools">${materialIcon('sort_by_alpha')}${materialIcon('add')}</span></div>` +
     `<div class="gbrowser__file is-active">${escapeHtml(file)}</div>` +
     `<div class="gbrowser__files-head">ライブラリ<span>${materialIcon('add')}</span></div>` +
     `<div class="gbrowser__files-head">サービス<span>${materialIcon('add')}</span></div>` +
@@ -1582,11 +1605,15 @@ export function gasEditorHtml(gas, names, log) {
     `<span class="gbrowser__tool" aria-hidden="true">${gIconOf('undo')}</span>` +
     `<span class="gbrowser__tool" aria-hidden="true">${gIconOf('redo')}</span>` +
     `<span class="gbrowser__tool-sep" aria-hidden="true"></span>` +
+    `<span class="gbrowser__tool" aria-hidden="true">${materialIcon('save')}</span>` +
+    `<span class="gbrowser__tool-sep" aria-hidden="true"></span>` +
     `<button type="button" class="sheetdemo__gas-run gbrowser__btn">${gIconOf('play')}実行</button>` +
-    `<span class="gbrowser__btn is-disabled" aria-hidden="true">${gIconOf('debug')}デバッグ</span>` +
-    `<select class="sheetdemo__gas-select" aria-label="実行する関数">${options}</select>` +
+    `<span class="gbrowser__btn is-disabled" aria-hidden="true">${materialIcon('frame_reload')}デバッグ</span>` +
+    `<span class="gbrowser__select-wrap"><select class="sheetdemo__gas-select" aria-label="実行する関数">${options}</select>${materialIcon('arrow_drop_down', 'gbrowser__select-arrow')}</span>` +
+    `<span class="gbrowser__btn is-disabled" aria-hidden="true">${materialIcon('stop')}停止</span>` +
     `<span class="gbrowser__tool-sep" aria-hidden="true"></span>` +
     `<span class="gbrowser__log-toggle" aria-hidden="true">実行ログ</span>` +
+    `<span class="gbrowser__tool-sep" aria-hidden="true"></span>` +
     `</div>` +
     `<div class="gbrowser__code" tabindex="0" role="region" aria-label="${escapeHtml(file)}">${code}</div>` +
     `<div class="gbrowser__log" hidden>` +
@@ -1611,7 +1638,7 @@ export function sheetTitleOf(attrs) {
  * どちらのタブを出すかは .gbrowser の data-pane（sheet-client.js が切り替える）。
  * 左の信号機（macOS）と右のウィンドウボタン（Windows）は両方描き、<html data-os> で片方だけ出す（gbrowser.css）。
  */
-export function browserHtml(editor, stage, sheetTitle) {
+export function browserHtml(editor, stage, sheetTitle, { tabs = ['sheet', 'editor'], active = 'editor' } = {}) {
   const tab = (pane, cls, title, active) =>
     `<button type="button" class="gbrowser__tab${active ? ' is-active' : ''}" data-pane="${pane}" aria-pressed="${active}" title="${escapeHtml(title)}">` +
     `<span class="gbrowser__favicon gbrowser__favicon--${cls}" aria-hidden="true"></span>` +
@@ -1619,13 +1646,13 @@ export function browserHtml(editor, stage, sheetTitle) {
     `<span class="gbrowser__tab-close" aria-hidden="true">×</span>` +
     `</button>`;
   return (
-    `<div class="gbrowser" data-pane="editor">` +
+    `<div class="gbrowser" data-pane="${active}">` +
     `<div class="gbrowser__chrome sheet__only--sheets">` +
     `<div class="gbrowser__tabbar">` +
     `<span class="gbrowser__lights" aria-hidden="true"><i></i><i></i><i></i></span>` +
     `<div class="gbrowser__tabs" role="group" aria-label="ブラウザのタブ">` +
-    tab('sheet', 'sheets', `${sheetTitle} - Google スプレッドシート`, false) +
-    tab('editor', 'gas', '無題のプロジェクト - プロジェクト エディタ - Apps Script', true) +
+    (tabs.includes('sheet') ? tab('sheet', 'sheets', `${sheetTitle} - Google スプレッドシート`, active === 'sheet') : '') +
+    (tabs.includes('editor') ? tab('editor', 'gas', '無題のプロジェクト - プロジェクト エディタ - Apps Script', active === 'editor') : '') +
     `<span class="gbrowser__newtab" aria-hidden="true">${materialIcon('add')}</span>` +
     `</div>` +
     `<span class="gbrowser__winctrl" aria-hidden="true"><i class="gbrowser__winctrl-min"></i><i class="gbrowser__winctrl-max"></i><i class="gbrowser__winctrl-close"></i></span>` +
