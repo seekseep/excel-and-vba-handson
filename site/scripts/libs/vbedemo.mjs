@@ -32,17 +32,27 @@
  */
 
 import path from 'node:path';
-import { escapeHtml, extractVba, inlineHtml, codeDirFor, readCode } from './sheets.mjs';
+import {
+  escapeHtml, extractVba, extractGas, inlineHtml, codeDirFor, readCode, sheetHtml, excelRibbonHtml,
+  browserHtml, gasEditorHtml, findGasFile, dialogHtml, gasNameOf,
+} from './sheets.mjs';
 
-export const VBEDEMO_OPEN_RE = /^::::vbedemo(?:\[([^\]]*)\])?(?:\{([^}]*)\})?\s*$/;
+export const VBEDEMO_OPEN_RE = /^::::(vbedemo|gasdemo)(?:\[([^\]]*)\])?(?:\{([^}]*)\})?\s*$/;
 const CLOSE_RE = /^::::\s*$/;
-const ACTION_RE = /^(open|insert|type|run)\s*:\s*(.*)$/;
+const ACTION_RE = /^(new|dev|open|insert|type|run)\s*:\s*(.*)$/;
 
 const ACTIONS = {
-  open: { label: 'VBE を開く', title: '「開発」→「Visual Basic」で VBE を開く（Windows は Alt + F11、Mac は Option + F11）' },
+  new: { label: '空白のブック', title: '「ファイル」→「新規」→「空白のブック」で新しいブックを作る' },
+  dev: { label: '「開発」タブ', title: 'リボンの「開発」タブを押す' },
+  open: { label: 'Visual Basic', title: '「Visual Basic」で VBE を開く（Windows は Alt + F11、Mac は Option + F11 でも開く）' },
   insert: { label: '標準モジュール', title: '「挿入」→「標準モジュール」で Module1 を作る（Mac は画面いちばん上のメニューバーの「挿入」）' },
   type: { label: 'コードを書く', title: 'Module1 のコードの画面に書く' },
   run: { label: '▶ 実行', title: 'ツールバーの ▶ で実行する（Windows は F5 でも同じ）' },
+};
+const GAS_ACTIONS = {
+  open: { label: 'Apps Script', title: 'メニューの「拡張機能」→「Apps Script」で、エディタを新しいタブで開く' },
+  type: { label: 'コードを書く', title: '「コード.gs」の function myFunction() { } を消して、コードを書く' },
+  run: { label: '▶ 実行', title: '関数を選んで「▶ 実行」。結果（小窓）はスプレッドシートのタブに出る' },
 };
 
 const VBA_KEYWORDS = new Set(
@@ -87,18 +97,64 @@ function parseSteps(lines, where) {
   return steps;
 }
 
+/** 手順の番号を引く関数を作る。書かなかった手順は、後の手順が書いてあれば 0（済んでいる）、無ければ 9999（起きない）。 */
+function stepIndex(steps, order) {
+  const listed = (a) => steps.some((s) => s.action === a);
+  return (a) => {
+    const i = steps.findIndex((s) => s.action === a);
+    if (i !== -1) return i + 1;
+    return order.slice(order.indexOf(a) + 1).some(listed) ? 0 : 9999;
+  };
+}
+
+const show = (from, until) => (from ? ` data-vfrom="${from}"` : '') + (until !== undefined ? ` data-vuntil="${until}"` : '');
+
+/** 手順の案内・説明・操作ボタンと、外側の figure（::::vbedemo と ::::gasdemo で共通）。 */
+function frame({ steps, actions, stage, caption, data, sheets = false }) {
+  const plan = steps.map((s) => s.action);
+  const guide =
+    `<ol class="sheetdemo__guide fdemo__steps vdemo__steps" aria-label="手順">` +
+    steps.map((s, k) => `<li data-vstep="${k + 1}"><button type="button" class="fdemo__goto" title="${escapeHtml(actions[s.action].title)}">${escapeHtml(actions[s.action].label)}</button></li>`).join('') +
+    `</ol>`;
+  const explain =
+    `<div class="fdemo__explain" aria-live="polite">` +
+    `<div class="vdemo__say" data-vstep="0"><p class="fdemo__say-title">「次へ ▶」か、光っているところを押して進めます</p></div>` +
+    steps
+      .map(
+        (s, k) =>
+          `<div class="vdemo__say" data-vstep="${k + 1}" hidden><p class="fdemo__say-title">${escapeHtml(actions[s.action].title)}</p>` +
+          s.notes.map((n) => `<p class="fdemo__say-note">${inlineHtml(n)}</p>`).join('') +
+          `</div>`,
+      )
+      .join('') +
+    `</div>`;
+  const bar =
+    `<div class="sheetdemo__bar">` +
+    `<button type="button" class="fdemo__prev vdemo__prev" disabled>◀ 前へ</button>` +
+    `<button type="button" class="fdemo__next vdemo__next">次へ ▶</button>` +
+    `<button type="button" class="vdemo__reset">↺ 最初から</button>` +
+    `<span class="sheetdemo__note">ブラウザ上での再現です</span>` +
+    `<button type="button" class="sheetdemo__fullscreen" aria-pressed="false">⛶ 全画面</button>` +
+    `</div>`;
+  const cap = caption ? `<figcaption class="sheetdemo__caption">${escapeHtml(caption)}</figcaption>` : '';
+  const extra = Object.entries(data).map(([k, v]) => ` data-${k}="${escapeHtml(String(v))}"`).join('');
+  return (
+    `<figure class="sheetdemo vdemo${sheets ? ' is-sheets' : ''} not-content" data-vsteps="${steps.length}" data-vstep="0" data-vplan="${escapeHtml(JSON.stringify(plan))}"${extra}>` +
+    bar +
+    guide +
+    explain +
+    `<div class="vdemo__stage">${stage}</div>` +
+    cap +
+    `</figure>`
+  );
+}
+
 export async function buildVbeDemo({ caption, attrs, lines, lectureAbsDir, where }) {
   const steps = parseSteps(lines, where);
   if (!steps.length) return null;
-  // 手順の番号（1 始まり）。書かなかった手順は 0（最初から済んでいる）。run だけは書かなければ起きない。
-  // 書かなかった手順は、それより後の手順が書いてあれば「もう済んでいる」（0）、無ければ「まだ起きない」（9999）。
-  const ORDER = ['open', 'insert', 'type', 'run'];
-  const listed = (a) => steps.some((s) => s.action === a);
-  const at = (a) => {
-    const i = steps.findIndex((s) => s.action === a);
-    if (i !== -1) return i + 1;
-    return ORDER.slice(ORDER.indexOf(a) + 1).some(listed) ? 0 : 9999;
-  };
+  const at = stepIndex(steps, ['new', 'dev', 'open', 'insert', 'type', 'run']);
+  const nw = at('new');
+  const dev = at('dev');
   const open = at('open');
   const insert = at('insert');
   const type = at('type');
@@ -115,23 +171,14 @@ export async function buildVbeDemo({ caption, attrs, lines, lectureAbsDir, where
   }
   const msg = steps.find((s) => s.action === 'run')?.arg || '';
 
-  const show = (from, until) => (from ? ` data-vfrom="${from}"` : '') + (until !== undefined ? ` data-vuntil="${until}"` : '');
-
-  // Excel の画面（VBE を開く前）。
-  const tabs = ['ファイル', 'ホーム', '挿入', '描画', 'ページ レイアウト', '数式', 'データ', '校閲', '表示', '開発', 'ヘルプ']
-    .map((t) => `<span class="${t === '開発' ? 'is-active' : ''}">${t}</span>`)
-    .join('');
-  const excel = open
-    ? `<div class="vdemo__excel"${show(0, open)}>` +
-      `<div class="vdemo__excel-title"><b>Excel</b> ${book}</div>` +
-      `<div class="vdemo__excel-tabs" aria-hidden="true">${tabs}</div>` +
-      `<div class="vdemo__excel-ribbon">` +
-      `<button type="button" class="vdemo__ribbon-btn" data-act="open"><span class="vdemo__ribbon-icon" aria-hidden="true">&lt;/&gt;</span>Visual Basic</button>` +
-      `<span class="vdemo__ribbon-btn is-disabled" aria-hidden="true"><span class="vdemo__ribbon-icon">▤</span>マクロ</span>` +
-      `</div>` +
-      `<div class="vdemo__excel-grid" aria-hidden="true"></div>` +
-      `</div>`
-    : '';
+  // Excel の画面（VBE を開く前）。::::sheetdemo と同じ部品（リボン・数式バー・列と行の見出し・シートの見出し）で描く。
+  let excel = '';
+  if (open) {
+    const ribbon = excelRibbonHtml({ vb: true, macro: false, devGuide: false, backstage: nw > 0, backstageAttrs: nw > 0 ? show(0, nw) : '' });
+    const { html, error } = await sheetHtml({ range: 'A1:H10' }, lectureAbsDir, new Map(), { allowBlank: true, ribbon });
+    if (error) console.warn(`[vbedemo] ${error} (${where})`);
+    excel = `<div class="vdemo__excel"${show(0, open)}>${html || ''}</div>`;
+  }
 
   const menus = ['ファイル', '編集', '表示', '挿入', '書式', 'デバッグ', '実行', 'ツール', 'アドイン', 'ウィンドウ', 'ヘルプ']
     .map((t) =>
@@ -151,12 +198,16 @@ export async function buildVbeDemo({ caption, attrs, lines, lectureAbsDir, where
     `<ul><li class="vdemo__node vdemo__node--module is-selected">Module1</li></ul></li>` +
     `</ul></li></ul>`;
 
+  const line = (attr, html) => `<div class="ddemo__line"${attr}><span class="ddemo__gutter" aria-hidden="true"></span><span class="ddemo__text">${html || ' '}</span></div>`;
   const code =
     `<div class="ddemo__code vdemo__code" data-act="type" tabindex="0" role="region" aria-label="Module1 のコード">` +
     // 「変数の宣言を強制する」がオンなら、新しいモジュールの 1 行目に自動で入る行
-    `<div class="ddemo__line"${show(insert)}><span class="ddemo__gutter" aria-hidden="true"></span><span class="ddemo__text">${highlightVba('Option Explicit')}</span></div>` +
-    `<div class="ddemo__line"${show(insert)}><span class="ddemo__gutter" aria-hidden="true"></span><span class="ddemo__text"> </span></div>` +
-    codeLines.filter((l, i) => !(i < 2 && /^(Option Explicit)?\s*$/.test(l))).map((l) => `<div class="ddemo__line"${show(type)}><span class="ddemo__gutter" aria-hidden="true"></span><span class="ddemo__text">${highlightVba(l) || ' '}</span></div>`).join('') +
+    line(show(insert), highlightVba('Option Explicit')) +
+    line(show(insert), '') +
+    codeLines
+      .filter((l, i) => !(i < 2 && /^(Option Explicit)?\s*$/.test(l)))
+      .map((l) => line(show(type), highlightVba(l)))
+      .join('') +
     `<div class="ddemo__line vdemo__caret"${show(0, type)}><span class="ddemo__gutter" aria-hidden="true"></span><span class="ddemo__text"> </span></div>` +
     `</div>`;
 
@@ -187,46 +238,61 @@ export async function buildVbeDemo({ caption, attrs, lines, lectureAbsDir, where
     msgbox +
     `</div>`;
 
-  const plan = steps.map((s) => s.action);
-  const guide =
-    `<ol class="sheetdemo__guide fdemo__steps vdemo__steps" aria-label="手順">` +
-    steps.map((s, k) => `<li data-vstep="${k + 1}"><button type="button" class="fdemo__goto" title="${escapeHtml(ACTIONS[s.action].title)}">${escapeHtml(ACTIONS[s.action].label)}</button></li>`).join('') +
-    `</ol>`;
-  const explain =
-    `<div class="fdemo__explain" aria-live="polite">` +
-    `<div class="vdemo__say" data-vstep="0"><p class="fdemo__say-title">「次へ ▶」か、光っているところを押して進めます</p></div>` +
-    steps
-      .map(
-        (s, k) =>
-          `<div class="vdemo__say" data-vstep="${k + 1}" hidden><p class="fdemo__say-title">${escapeHtml(ACTIONS[s.action].title)}</p>` +
-          s.notes.map((n) => `<p class="fdemo__say-note">${inlineHtml(n)}</p>`).join('') +
-          `</div>`,
-      )
-      .join('') +
-    `</div>`;
-  const bar =
-    `<div class="sheetdemo__bar">` +
-    `<button type="button" class="fdemo__prev vdemo__prev" disabled>◀ 前へ</button>` +
-    `<button type="button" class="fdemo__next vdemo__next">次へ ▶</button>` +
-    `<button type="button" class="vdemo__reset">↺ 最初から</button>` +
-    `<span class="sheetdemo__note">ブラウザ上での再現です</span>` +
-    `<button type="button" class="sheetdemo__fullscreen" aria-pressed="false">⛶ 全画面</button>` +
-    `</div>`;
-  const cap = caption ? `<figcaption class="sheetdemo__caption">${escapeHtml(caption)}</figcaption>` : '';
-  return (
-    `<figure class="sheetdemo vdemo not-content" data-vsteps="${steps.length}" data-vstep="0" data-vplan="${escapeHtml(JSON.stringify(plan))}">` +
-    bar +
-    guide +
-    explain +
-    `<div class="vdemo__stage">${excel}${vbe}</div>` +
-    cap +
-    `</figure>`
-  );
+  return frame({ steps, actions: ACTIONS, stage: excel + vbe, caption, data: { vdev: dev } });
+}
+
+/**
+ * `::::gasdemo` … スプレッドシートの「拡張機能」→「Apps Script」から、エディタで書いて実行するまで。
+ * ::::sheetdemo と同じ部品（メニューバー・シート・ブラウザの 2 つのタブ・Apps Script エディタ）で描く。
+ *   ::::gasdemo[キャプション]{code="FirstMacro" macro="Hello"}
+ *   open:
+ *   type:
+ *   run: こんにちは、Apps Script！
+ *   ::::
+ */
+export async function buildGasDemo({ caption, attrs, lines, lectureAbsDir, where }) {
+  const steps = parseSteps(lines, where).filter((s) => {
+    if (GAS_ACTIONS[s.action]) return true;
+    console.warn(`[gasdemo] "${s.action}:" is not a gasdemo step (${where})`);
+    return false;
+  });
+  if (!steps.length) return null;
+  const at = stepIndex(steps, ['open', 'type', 'run']);
+  const open = at('open');
+  const type = at('type');
+  const run = at('run');
+  const msg = steps.find((s) => s.action === 'run')?.arg || '';
+
+  let gas = null;
+  if (attrs.code || attrs.macro) {
+    const fn = gasNameOf(attrs.macro || '');
+    const found = await findGasFile(codeDirFor(attrs, lectureAbsDir), fn);
+    const body = found ? extractGas(found.src, fn) : null;
+    if (body == null) console.warn(`[gasdemo] function ${fn} not found (${where})`);
+    else gas = { file: 'コード.gs', src: body.replace(/\s+$/, '') };
+  }
+  let editor = gasEditorHtml(gas ?? { file: 'コード.gs', src: '' }, [], { excel: [], sheets: [] });
+  // 書く前は、新しいプロジェクトに最初から入っている myFunction を出しておく。
+  editor = editor.replace(/<div class="gbrowser__code-line"/g, `<div class="gbrowser__code-line"${show(type)}`);
+  const first = ['function myFunction() {', '  ', '}']
+    .map((l, i) => `<div class="gbrowser__code-line"${show(0, type)}><span class="gbrowser__code-no">${i + 1}</span><span class="gbrowser__code-text">${escapeHtml(l)}</span></div>`)
+    .join('');
+  editor = editor.replace(/(<div class="gbrowser__code"[^>]*>)/, `$1${first}`);
+  editor = editor.replace('class="sheetdemo__gas-run gbrowser__btn"', 'class="sheetdemo__gas-run gbrowser__btn" data-act="run"');
+
+  const { html, error } = await sheetHtml({ range: 'A1:H10' }, lectureAbsDir, new Map(), { allowBlank: true, menubar: true });
+  if (error) console.warn(`[gasdemo] ${error} (${where})`);
+  const dialog = msg ? dialogHtml({ sheets: msg }).replace('<div class="sheetdemo__dialog" hidden>', `<div class="sheetdemo__dialog"${show(run)}>`) : '';
+  const stage = `<div class="sheetdemo__stage">${html || ''}${dialog}</div>`;
+  let browser = browserHtml(editor, stage, '無題のスプレッドシート');
+  // エディタのタブは、開くまでは無い。
+  browser = browser.replace(/(<button type="button" class="gbrowser__tab[^"]*" data-pane="editor")/, `$1${show(open)}`);
+  return frame({ steps, actions: GAS_ACTIONS, stage: `<div class="vdemo__gas">${browser}</div>`, caption, data: { vopen: open, vrun: run }, sheets: true });
 }
 
 /** 本文中の `::::vbedemo` 〜 `::::` を展開する。 */
 export async function expandVbeSentinels(body, { lectureAbsDir, where, parseAttrs }) {
-  if (!/^::::vbedemo\b/m.test(body)) return body;
+  if (!/^::::(vbedemo|gasdemo)\b/m.test(body)) return body;
   const lines = body.split('\n');
   const out = [];
   for (let i = 0; i < lines.length; i++) {
@@ -239,7 +305,8 @@ export async function expandVbeSentinels(body, { lectureAbsDir, where, parseAttr
     let j = i + 1;
     while (j < lines.length && !CLOSE_RE.test(lines[j])) inner.push(lines[j++]);
     i = j;
-    const block = await buildVbeDemo({ caption: m[1]?.trim(), attrs: parseAttrs(m[2]), lines: inner, lectureAbsDir, where });
+    const build = m[1] === 'gasdemo' ? buildGasDemo : buildVbeDemo;
+    const block = await build({ caption: m[2]?.trim(), attrs: parseAttrs(m[3]), lines: inner, lectureAbsDir, where });
     if (block) out.push(block);
   }
   return out.join('\n');

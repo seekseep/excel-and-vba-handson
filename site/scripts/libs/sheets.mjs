@@ -442,9 +442,46 @@ function renderSheet(wb, ws, { range, highlight, after, before, afterStyle, shee
 // スプレッドシートのメニューバー。独自メニュー（onOpen で足すもの）は本物と同じく「ヘルプ」の右に出し、
 // 項目はシートのボタンと同じ文字にする（GAS の例はボタンの代わりにこのメニューから実行する）。
 const SHEETS_MENUS = ['ファイル', '編集', '表示', '挿入', '表示形式', 'データ', 'ツール', '拡張機能', 'ヘルプ'];
+// 標準のメニューを開いたときの項目（このデモでは「Apps Script」以外は押しても閉じるだけ）。
+const SHEETS_MENU_ITEMS = {
+  ファイル: ['新規作成', '開く', 'コピーを作成', '共有', 'ダウンロード', '変更履歴'],
+  編集: ['元に戻す', 'やり直し', '切り取り', 'コピー', '貼り付け', '削除'],
+  表示: ['表示', '固定', 'グループ化', 'ズーム'],
+  挿入: ['セル', '行', '列', 'シート', 'グラフ', '関数'],
+  表示形式: ['テーマ', '数字', 'テキスト', '配置', '条件付き書式'],
+  データ: ['範囲を並べ替え', 'フィルタを作成', 'データの入力規則', 'データ クリーンアップ'],
+  ツール: ['スペルチェック', '通知設定', 'ユーザー補助'],
+  拡張機能: ['アドオン', 'マクロ', 'Apps Script', 'AppSheet'],
+  ヘルプ: ['ヘルプ', 'トレーニング', '更新情報'],
+};
 
-function menubarHtml(menu, buttons) {
-  const std = SHEETS_MENUS.map((t) => `<span class="sheet__menubar-item">${t}</span>`).join('');
+function menuHtml(title, itemsHtml, extra = '') {
+  return (
+    `<div class="sheet__menu"${extra}>` +
+    `<button type="button" class="sheet__menubar-item sheet__menu-open" aria-haspopup="menu" aria-expanded="false">${escapeHtml(title)}</button>` +
+    `<ul class="sheet__menu-list" role="menu" aria-label="${escapeHtml(title)}" hidden>${itemsHtml}</ul>` +
+    `</div>`
+  );
+}
+
+/**
+ * スプレッドシートのメニューバー（::::sheetdemo と ::::gasdemo で共通）。
+ * 標準のメニューも本物と同じ項目で開く。「拡張機能」→「Apps Script」は、ブラウザの枠があれば
+ * Apps Script エディタのタブに切り替える（sheet-client.js）。::::gasdemo では data-act="open" で手順になる。
+ */
+export function menubarHtml(menu, buttons = []) {
+  const std = SHEETS_MENUS.map((t) => {
+    const items = SHEETS_MENU_ITEMS[t]
+      .map((it) => {
+        const gas = it === 'Apps Script';
+        return (
+          `<li role="none"><button type="button" role="menuitem" class="sheet__menu-std${gas ? ' sheet__apps-script' : ''}"` +
+          `${gas ? ' data-act="open"' : ''}>${escapeHtml(it)}</button></li>`
+        );
+      })
+      .join('');
+    return menuHtml(t, items, t === '拡張機能' ? ' data-menu="extensions"' : '');
+  }).join('');
   let custom = '';
   if (menu && buttons.length) {
     const items = buttons
@@ -454,11 +491,7 @@ function menubarHtml(menu, buttons) {
           ` data-macro="${escapeHtml(b.macro)}" data-function="${escapeHtml(gasNameOf(b.macro))}">${escapeHtml(b.text)}</button></li>`,
       )
       .join('');
-    custom =
-      `<div class="sheet__menu">` +
-      `<button type="button" class="sheet__menubar-item sheet__menu-open" aria-haspopup="menu" aria-expanded="false">${escapeHtml(menu)}</button>` +
-      `<ul class="sheet__menu-list" role="menu" aria-label="${escapeHtml(menu)}" hidden>${items}</ul>` +
-      `</div>`;
+    custom = menuHtml(menu, items);
   }
   return `<div class="sheet__menubar sheet__only--sheets">${std}${custom}</div>`;
 }
@@ -539,7 +572,7 @@ function safeRel(rel) {
   return s;
 }
 
-async function sheetHtml(attrs, lectureAbsDir, after, { allowBlank = false, ribbon = '', menubar = false, before, afterStyle, sheetValues, extraTabs, removedTabs, cellAttrs } = {}) {
+export async function sheetHtml(attrs, lectureAbsDir, after, { allowBlank = false, ribbon = '', menubar = false, before, afterStyle, sheetValues, extraTabs, removedTabs, cellAttrs } = {}) {
   const common = { highlight: attrs.highlight, after, ribbon, menubar, menu: attrs.menu, before, afterStyle, sheetValues, extraTabs, removedTabs, cellAttrs };
   // book を指定しないときは空白のブック。シート名は sheet 属性（既定 Sheet1）。
   if (allowBlank && !attrs.book) {
@@ -661,7 +694,7 @@ function logHtml(log, { excelOnly = false } = {}) {
 }
 
 /** 「▶ 実行」で出すメッセージの小窓。Excel（MsgBox）とスプレッドシート（alert）の 2 通りを持つ。 */
-function dialogHtml(msg) {
+export function dialogHtml(msg) {
   const excel = msg.excel ?? msg.sheets;
   const sheets = msg.sheets ?? msg.excel;
   return (
@@ -738,6 +771,108 @@ function ribbonGroup(name, body) {
   return `<span class="sheet__ribbon-group"><span class="sheet__ribbon-group-body">${body}</span><span class="sheet__ribbon-group-name">${escapeHtml(name)}</span></span>`;
 }
 
+// リボンのタブと、開いたときに出すグループ。ここに足したものは ::::sheetdemo と ::::vbedemo の両方に出る。
+// 「開発」の「Visual Basic」と「マクロ」だけは、デモごとに押せるかどうかを変える（excelRibbonHtml の引数）。
+const RIBBON_TABS = ['ファイル', 'ホーム', '挿入', '描画', 'ページ レイアウト', '数式', 'データ', '校閲', '表示', '開発', 'ヘルプ'];
+const RIBBON_BODIES = {
+  ホーム: () =>
+    ribbonGroup('クリップボード', ribbonBig('paste', '貼り付け')) +
+    ribbonGroup('フォント', ribbonSmall(['游ゴシック', 'B I U'])) +
+    ribbonGroup('配置', ribbonSmall(['左揃え', '中央揃え'])) +
+    ribbonGroup('数値', ribbonSmall(['標準', '% ,'])) +
+    ribbonGroup('スタイル', ribbonBig('style', 'セルのスタイル')),
+  挿入: () =>
+    ribbonGroup('テーブル', ribbonBig('style', 'テーブル') + ribbonSmall(['ピボットテーブル'])) +
+    ribbonGroup('図', ribbonSmall(['画像', '図形', 'アイコン'])) +
+    ribbonGroup('グラフ', ribbonSmall(['おすすめグラフ', '縦棒', '折れ線'])),
+  描画: () => ribbonGroup('ペン', ribbonSmall(['ペン', '蛍光ペン', '消しゴム'])),
+  'ページ レイアウト': () =>
+    ribbonGroup('ページ設定', ribbonSmall(['余白', '印刷の向き', 'サイズ'])) +
+    ribbonGroup('拡大縮小印刷', ribbonSmall(['横', '縦'])),
+  数式: () =>
+    ribbonGroup('関数ライブラリ', ribbonSmall(['関数の挿入', 'オート SUM', '最近使用した関数'])) +
+    ribbonGroup('定義された名前', ribbonSmall(['名前の管理', '名前の定義'])),
+  データ: () =>
+    ribbonGroup('並べ替えとフィルター', ribbonSmall(['並べ替え', 'フィルター'])) +
+    ribbonGroup('データ ツール', ribbonSmall(['区切り位置', '重複の削除'])),
+  校閲: () => ribbonGroup('文章校正', ribbonSmall(['スペル チェック'])) + ribbonGroup('保護', ribbonSmall(['シートの保護', 'ブックの保護'])),
+  表示: () =>
+    ribbonGroup('ブックの表示', ribbonSmall(['標準', '改ページ プレビュー'])) +
+    ribbonGroup('ウィンドウ', ribbonSmall(['ウィンドウ枠の固定', '新しいウィンドウ'])),
+  ヘルプ: () => ribbonGroup('ヘルプ', ribbonSmall(['ヘルプ', 'フィードバック'])),
+};
+
+/**
+ * Excel のリボン（::::sheetdemo と ::::vbedemo で共通）。どのタブも押すと切り替わる（sheet-client.js）。
+ * 「ファイル」は本物と同じく、画面全体に「新規」などのページ（バックステージ）を開く。
+ *   vb    … 「Visual Basic」を押せるボタンにする（::::vbedemo の手順 open）
+ *   macro … 「マクロ」を押せるボタンにする（::::sheetdemo のマクロ実行）
+ *   devGuide … 最初から「開発」を光らせる（::::sheetdemo の最初の手順）
+ *   backstage … 最初からバックステージを開いておく（Excel を起動した直後の画面）
+ */
+export function excelRibbonHtml({ vb = false, macro = true, devGuide = true, backstage = false, backstageAttrs = '' } = {}) {
+  const tabs = RIBBON_TABS.map((t) => {
+    const cls = ['sheet__ribbon-tab'];
+    let act = '';
+    if (t === 'ホーム') cls.push('is-active', 'sheetdemo__home-tab');
+    if (t === '開発') {
+      cls.push('sheetdemo__dev-tab');
+      if (devGuide) cls.push('is-guide');
+      act = ' data-act="dev"';
+    }
+    if (t === 'ファイル') cls.push('sheet__file-tab');
+    return `<button type="button" class="${cls.join(' ')}" data-rtab="${t}"${act}>${t}</button>`;
+  }).join('');
+  const bodies = Object.entries(RIBBON_BODIES)
+    .map(([t, f]) => `<div class="sheet__ribbon-body${t === 'ホーム' ? ' sheetdemo__home-body' : ''}" data-rtab="${t}"${t === 'ホーム' ? '' : ' hidden'}>${f()}</div>`)
+    .join('');
+  const vbBtn = vb
+    ? `<button type="button" class="sheet__ribbon-big sheet__vb-open" data-act="open">${RIBBON_ICONS.vb}<span>Visual Basic</span></button>`
+    : ribbonBig('vb', 'Visual Basic');
+  const macroBtn = macro
+    ? `<button type="button" class="sheet__ribbon-big sheetdemo__macro-open">${RIBBON_ICONS.macro}<span>マクロ</span></button>`
+    : ribbonBig('macro', 'マクロ');
+  const dev =
+    `<div class="sheet__ribbon-body sheetdemo__dev-body" data-rtab="開発" hidden>` +
+    ribbonGroup('コード', vbBtn + macroBtn + ribbonSmall(['マクロの記録', '相対参照で記録', 'マクロのセキュリティ'])) +
+    ribbonGroup('アドイン', ribbonBig('addin', 'アドイン') + ribbonBig('addin', 'Excel アドイン')) +
+    ribbonGroup('コントロール', ribbonBig('insert', '挿入') + ribbonBig('design', 'デザイン モード') + ribbonSmall(['プロパティ', 'コードの表示'])) +
+    `</div>`;
+  return (
+    `<div class="sheet__ribbon sheet__only--excel">` +
+    `<div class="sheet__ribbon-tabs">${tabs}</div>` +
+    bodies +
+    dev +
+    `</div>` +
+    backstageHtml(backstage, backstageAttrs)
+  );
+}
+
+/** 「ファイル」で開くページ（バックステージ）。「空白のブック」を押すと閉じる（::::vbedemo では手順 new）。 */
+function backstageHtml(open, attrs) {
+  const nav = ['ホーム', '新規', '開く', '情報', '保存', '名前を付けて保存', '印刷', '共有', 'エクスポート', '閉じる']
+    .map((t) => `<span class="sheet__backstage-nav-item${t === '新規' ? ' is-active' : ''}">${t}</span>`)
+    .join('');
+  const tiles = ['ようこそ Excel へ', '数式のチュートリアル', 'ピボットテーブル入門']
+    .map((t) => `<span class="sheet__backstage-tile is-disabled"><span class="sheet__backstage-thumb sheet__backstage-thumb--tpl"></span>${t}</span>`)
+    .join('');
+  return (
+    `<div class="sheet__backstage sheet__only--excel"${open ? '' : ' hidden'}${attrs}>` +
+    `<div class="sheet__backstage-nav">` +
+    `<button type="button" class="sheet__backstage-back" aria-label="戻る">←</button>` +
+    nav +
+    `</div>` +
+    `<div class="sheet__backstage-main">` +
+    `<div class="sheet__backstage-title">新規</div>` +
+    `<div class="sheet__backstage-tiles">` +
+    `<button type="button" class="sheet__backstage-tile sheet__blank-book" data-act="new"><span class="sheet__backstage-thumb"></span>空白のブック</button>` +
+    tiles +
+    `</div>` +
+    `</div>` +
+    `</div>`
+  );
+}
+
 export async function buildSheetDemo({ caption, attrs, lines, lectureAbsDir, where }) {
   const after = new Map();
   const before = new Map();
@@ -811,34 +946,7 @@ export async function buildSheetDemo({ caption, attrs, lines, lectureAbsDir, whe
     : [];
   // Excel: 本文の手順（「開発」タブ →「マクロ」→ 選んで「実行」）をなぞれるよう、Excel の画面の中にリボンを描く。
   // 最初は「ホーム」を開いておき、「開発」を押すと「マクロ」が出る。次に押すところは sheet-client.js が光らせる。
-  const ribbon = useMacro
-    ? `<div class="sheet__ribbon sheet__only--excel">` +
-      `<div class="sheet__ribbon-tabs">` +
-      ['ファイル', 'ホーム', '挿入', '描画', 'ページ レイアウト', '数式', 'データ', '校閲', '表示']
-        .map((t) => `<span${t === 'ホーム' ? ' class="is-active sheetdemo__home-tab"' : ''}>${t}</span>`)
-        .join('') +
-      `<button type="button" class="sheetdemo__dev-tab is-guide">開発</button>` +
-      `<span>ヘルプ</span>` +
-      `</div>` +
-      `<div class="sheet__ribbon-body sheetdemo__home-body">` +
-      ribbonGroup('クリップボード', ribbonBig('paste', '貼り付け')) +
-      ribbonGroup('フォント', ribbonSmall(['游ゴシック', 'B I U'])) +
-      ribbonGroup('配置', ribbonSmall(['左揃え', '中央揃え'])) +
-      ribbonGroup('数値', ribbonSmall(['標準', '% ,'])) +
-      ribbonGroup('スタイル', ribbonBig('style', 'セルのスタイル')) +
-      `</div>` +
-      `<div class="sheet__ribbon-body sheetdemo__dev-body" hidden>` +
-      ribbonGroup(
-        'コード',
-        ribbonBig('vb', 'Visual Basic') +
-          `<button type="button" class="sheet__ribbon-big sheetdemo__macro-open">${RIBBON_ICONS.macro}<span>マクロ</span></button>` +
-          ribbonSmall(['マクロの記録', '相対参照で記録', 'マクロのセキュリティ']),
-      ) +
-      ribbonGroup('アドイン', ribbonBig('addin', 'アドイン') + ribbonBig('addin', 'Excel アドイン')) +
-      ribbonGroup('コントロール', ribbonBig('insert', '挿入') + ribbonBig('design', 'デザイン モード') + ribbonSmall(['プロパティ', 'コードの表示'])) +
-      `</div>` +
-      `</div>`
-    : '';
+  const ribbon = useMacro ? excelRibbonHtml() : '';
   const { html, error, hasMenu, hasButtons } = await sheetHtml(attrs, lectureAbsDir, after, { allowBlank: true, ribbon, menubar: true, before, afterStyle, sheetValues, extraTabs, removedTabs });
   if (error) {
     console.warn(`[sheets] ::::sheetdemo ${error} in ${where} (skipped)`);
@@ -1277,7 +1385,7 @@ export async function buildFormulaDemo({ caption, attrs, lines, lectureAbsDir, w
 // ---- スプレッドシート表示のブラウザ枠（::::sheetdemo{macro=...}） ----
 
 /** <codeDir>/gas/*.gs から `function <name>(` を含むファイルを探す。{ file, src } か null。 */
-async function findGasFile(codeDir, name) {
+export async function findGasFile(codeDir, name) {
   if (!codeDir) return null;
   const gasDir = path.join(codeDir, 'gas');
   let files;
@@ -1335,7 +1443,7 @@ const G_ICONS = {
  * 先頭の関数を選んだ状態で始める（デモの関数を自分で選ぶ手順を残すため）。
  * `log.sheets`（無ければ log）は実行ログの「情報」の行として埋めておき、実行すると出す。
  */
-function gasEditorHtml(gas, names, log) {
+export function gasEditorHtml(gas, names, log) {
   const fns = gas ? [...gas.src.matchAll(/^function (\w+)\s*\(/gm)].map((m) => m[1]) : names.map(gasNameOf);
   const options = fns.map((n) => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join('');
   const code = gas
@@ -1399,7 +1507,7 @@ function gasEditorHtml(gas, names, log) {
 }
 
 /** ブラウザのタブに出すスプレッドシートの名前（ブックは拡張子なし、空白のブックは「無題のスプレッドシート」）。 */
-function sheetTitleOf(attrs) {
+export function sheetTitleOf(attrs) {
   if (!attrs.book) return '無題のスプレッドシート';
   return path.basename(String(attrs.book)).replace(/\.[^.]+$/, '');
 }
@@ -1409,7 +1517,7 @@ function sheetTitleOf(attrs) {
  * どちらのタブを出すかは .gbrowser の data-pane（sheet-client.js が切り替える）。
  * 左の信号機（macOS）と右のウィンドウボタン（Windows）は両方描き、<html data-os> で片方だけ出す（gbrowser.css）。
  */
-function browserHtml(editor, stage, sheetTitle) {
+export function browserHtml(editor, stage, sheetTitle) {
   const tab = (pane, cls, title, active) =>
     `<button type="button" class="gbrowser__tab${active ? ' is-active' : ''}" data-pane="${pane}" aria-pressed="${active}" title="${escapeHtml(title)}">` +
     `<span class="gbrowser__favicon gbrowser__favicon--${cls}" aria-hidden="true"></span>` +

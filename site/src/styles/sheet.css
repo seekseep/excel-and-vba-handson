@@ -4,8 +4,9 @@
 
 /* 環境で出し分ける部品（アプリ名、空白のブックの名前、小窓、リボン ／ Apps Script エディタ）。
    既定（未選択含む）は Excel。 */
-:root:not([data-platform='sheets']) .sheet__only--sheets,
-:root[data-platform='sheets'] .sheet__only--excel {
+:root:not([data-platform='sheets']) .sheet__only--sheets:not(.is-sheets .sheet__only--sheets),
+:is(:root[data-platform='sheets'], .is-sheets) .sheet__only--excel,
+.is-sheets .sheet__only--excel {
   display: none !important;
 }
 
@@ -29,7 +30,7 @@
   line-height: 1.4;
 }
 
-:root[data-platform='sheets'] .sheet {
+:is(:root[data-platform='sheets'], .is-sheets) .sheet {
   --sheet-accent: #188038;
   --sheet-grid: #e2e3e3;
   --sheet-head-bg: #f8f9fa;
@@ -52,7 +53,7 @@
   font-size: 12px;
 }
 
-:root[data-platform='sheets'] .sheet__titlebar {
+:is(:root[data-platform='sheets'], .is-sheets) .sheet__titlebar {
   background: #f9fbfd;
   color: #1f1f1f;
   border-bottom: 1px solid var(--sheet-head-border);
@@ -221,7 +222,7 @@
   border-bottom: 2px solid var(--sheet-accent);
 }
 
-:root[data-platform='sheets'] .sheet__tab.is-active {
+:is(:root[data-platform='sheets'], .is-sheets) .sheet__tab.is-active {
   background: #e1e9f7;
   color: #0b57d0;
   border-bottom: 0;
@@ -260,7 +261,7 @@
   color: #fff;
 }
 
-:root[data-platform='sheets'] .sheetdemo__bar .sheetdemo__run:not(:disabled) {
+:is(:root[data-platform='sheets'], .is-sheets) .sheetdemo__bar .sheetdemo__run:not(:disabled) {
   border-color: #1a73e8;
   background: #1a73e8;
 }
@@ -763,6 +764,7 @@ button.sheet__ribbon-big:disabled {
 }
 
 /* リボンの「開発」タブ（押すと「マクロ」が出る）。 */
+.sheet__ribbon-tab,
 .sheetdemo__dev-tab {
   padding: 0.2rem 0.55rem;
   border: 0;
@@ -773,10 +775,12 @@ button.sheet__ribbon-big:disabled {
   cursor: pointer;
 }
 
+.sheet__ribbon-tab:hover,
 .sheetdemo__dev-tab:hover {
   background: #e6e6e6;
 }
 
+.sheet__ribbon-tab.is-active,
 .sheetdemo__dev-tab.is-active {
   border-bottom-color: #217346;
   color: #217346;
@@ -1231,7 +1235,7 @@ button.sheet__menubar-item:focus-visible,
   color: #fff;
 }
 
-:root[data-platform='sheets'] .sheetdemo__bar .fdemo__next:not(:disabled) {
+:is(:root[data-platform='sheets'], .is-sheets) .sheetdemo__bar .fdemo__next:not(:disabled) {
   border-color: #1a73e8;
   background: #1a73e8;
 }
@@ -1276,4 +1280,127 @@ button.sheet__menubar-item:focus-visible,
 .fdemo__say-note {
   margin-top: 0.2rem !important;
   color: var(--sl-color-gray-2);
+}
+
+/* ---- 「ファイル」で開くページ（バックステージ）。シートの上に重ねる（::::sheetdemo と ::::vbedemo で共通） ---- */
+.sheet {
+  position: relative;
+}
+
+.sheet__backstage {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: grid;
+  grid-template-columns: minmax(9rem, 1fr) 4fr;
+  background: #fff;
+  color: #1f1f1f;
+  font-size: 0.85rem;
+}
+
+.sheet__backstage[hidden] {
+  display: none;
+}
+
+.sheet__backstage-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  padding: 0.5rem 0;
+  background: #217346;
+  color: #fff;
+}
+
+.sheet__backstage-back {
+  align-self: flex-start;
+  margin: 0 0 0.4rem 0.5rem;
+  padding: 0.1rem 0.6rem;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 50%;
+  background: none;
+  color: #fff;
+  font: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.sheet__backstage-nav-item {
+  padding: 0.3rem 1rem;
+}
+
+.sheet__backstage-nav-item.is-active {
+  background: #0e5c2f;
+  font-weight: 700;
+}
+
+.sheet__backstage-main {
+  padding: 1rem 1.25rem;
+  overflow: auto;
+}
+
+.sheet__backstage-title {
+  margin-bottom: 0.8rem;
+  font-size: 1.4rem;
+}
+
+.sheet__backstage-tiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.sheet__backstage-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem;
+  border: 2px solid transparent;
+  border-radius: 4px;
+  background: none;
+  color: inherit;
+  font: inherit;
+}
+
+button.sheet__backstage-tile {
+  cursor: pointer;
+}
+
+button.sheet__backstage-tile:hover {
+  background: #e9f3ee;
+}
+
+.sheet__backstage-tile.is-disabled {
+  color: #888;
+}
+
+.sheet__backstage-thumb {
+  width: 7.5rem;
+  height: 5.5rem;
+  border: 1px solid #c6c6c6;
+  background:
+    linear-gradient(#e2e2e2 1px, transparent 1px) 0 0 / 100% 0.9rem,
+    linear-gradient(90deg, #e2e2e2 1px, transparent 1px) 0 0 / 1.8rem 100%,
+    #fff;
+}
+
+.sheet__backstage-thumb--tpl {
+  background: linear-gradient(135deg, #e9f3ee, #cfe6d8);
+}
+
+/* 標準メニューの項目（押しても閉じるだけ。「Apps Script」はエディタのタブを開く） */
+.sheet__menu-std {
+  display: block;
+  width: 100%;
+  padding: 0.35rem 1rem;
+  border: 0;
+  background: none;
+  color: #1f1f1f;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.sheet__menu-std:hover {
+  background: rgba(31, 31, 31, 0.08);
 }

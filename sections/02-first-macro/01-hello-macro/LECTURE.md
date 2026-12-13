@@ -18,7 +18,11 @@ VBA を書く画面を開いて、メッセージを出すだけの小さなマ�
 1. Excel で **空白のブック** を新しく作る
 2. 「開発」タブ →「Visual Basic」で VBE を開く（Windows は `Alt` + `F11`、Mac は `Option` + `F11`）
 
-::::vbedemo[「Visual Basic」を押すと、VBE が別のウィンドウで開く]{book="Book1"}
+::::vbedemo[空白のブックを作り、「開発」→「Visual Basic」で VBE を開く]
+new:
+  Excel を起動した直後の画面です。「空白のブック」を押すと、Book1 ができます。
+dev:
+  リボンの「開発」タブに、マクロに使うボタンが並んでいます。
 open:
   VBE は Excel とは別のウィンドウで開きます。左の「プロジェクト」に、ブックの中身（Sheet1・ThisWorkbook）が並びます。
 ::::
@@ -29,6 +33,11 @@ open:
 3. 新しいタブで開いたエディタの `コード.gs` の中身（`function myFunction() { }`）を消す
 
 ここにマクロ（関数）を書きます。
+
+::::gasdemo[「拡張機能」→「Apps Script」で、エディタが新しいタブで開く]
+open:
+  エディタは、スプレッドシートとは別のタブで開きます。`コード.gs` には、最初から `function myFunction() { }` が入っています。
+::::
 ::::
 :::::
 
@@ -46,7 +55,7 @@ open:
 
 `Sheet1` や `ThisWorkbook` をダブルクリックしても白い画面が開きますが、そこは別の用途の場所です。書く前に、VBE のいちばん上の題名が `… - [Module1 (コード)]` になっているか確かめてください。
 
-::::vbedemo[「挿入」→「標準モジュール」で Module1 ができ、コードを書く画面が開く]{book="Book1"}
+::::vbedemo[「挿入」→「標準モジュール」で Module1 ができ、コードを書く画面が開く]
 insert:
   左の「標準モジュール」の下に Module1 ができ、右に白いコードの画面が開きます。ここに書きます。
 ::::
@@ -98,7 +107,7 @@ function hello() {
 
 Excel の画面に「こんにちは、VBA！」と出れば成功です。
 
-::::vbedemo[▶ を押すと Hello が動き、メッセージの小窓が出る]{code="FirstMacro" macro="Hello" book="Book1"}
+::::vbedemo[▶ を押すと Hello が動き、メッセージの小窓が出る]{code="FirstMacro" macro="Hello"}
 run: こんにちは、VBA！
   `Sub Hello()` の中にカーソルがある状態で押します。小窓の「OK」を押すと、マクロが終わります。
 ::::
@@ -108,7 +117,10 @@ run: こんにちは、VBA！
 2. 上部の関数の選択欄で `hello` を選び、**実行** を押す
 3. 初回は「承認が必要です」と出るので、[初回の承認](../../00-setup/02-sheets/LECTURE.md#初回の承認) の手順で許可する
 
-![スプレッドシートのタブで「拡張機能」→「Apps Script」を押すと、Apps Script エディタが新しいタブで開く。エディタでコードを書き、関数を選んで ▶ 実行すると、結果（小窓やセルの値）はスプレッドシートのタブに出る](./images/03-two-tabs.svg)
+::::gasdemo[関数を選んで ▶ 実行すると、スプレッドシートのタブに小窓が出る]{code="FirstMacro" macro="Hello"}
+run: こんにちは、Apps Script！
+  実物では、結果を見るには自分でスプレッドシートのタブに切り替えます。
+::::
 
 スプレッドシートのタブに戻ると「こんにちは、Apps Script！」と出ています。
 ::::

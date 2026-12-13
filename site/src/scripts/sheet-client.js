@@ -226,13 +226,20 @@
 
   // リボンのタブを切り替える（「開発」を開くと「マクロ」が出る）。
   function showDevTab(demo, on) {
-    var dev = demo.querySelector('.sheetdemo__dev-tab');
-    if (!dev) return;
-    dev.classList.toggle('is-active', on);
-    demo.querySelector('.sheetdemo__home-tab').classList.toggle('is-active', !on);
-    demo.querySelector('.sheetdemo__home-body').hidden = on;
-    demo.querySelector('.sheetdemo__dev-body').hidden = !on;
+    var ribbon = demo.querySelector('.sheet__ribbon');
+    if (ribbon) showRibbonTab(ribbon, on ? '開発' : 'ホーム');
   }
+
+  // リボンのどのタブも、押すとそのタブのグループに切り替える（::::vbedemo からも使う）。
+  function showRibbonTab(ribbon, name) {
+    ribbon.querySelectorAll('.sheet__ribbon-tab').forEach(function (t) {
+      t.classList.toggle('is-active', t.dataset.rtab === name);
+    });
+    ribbon.querySelectorAll('.sheet__ribbon-body').forEach(function (b) {
+      b.hidden = b.dataset.rtab !== name;
+    });
+  }
+  window.handsonShowRibbonTab = showRibbonTab;
 
   // Excel と同じく、開いた時点で一覧の先頭（名前順）を選び、「マクロ名」の欄にも入れておく。
   function openMacros(demo) {
@@ -621,6 +628,30 @@
       else if (step) fdemoGo(demo, Number(step.dataset.fstep));
       return;
     }
+    // 「ファイル」はバックステージ（新規など）を開き、ほかのタブはリボンを切り替える。
+    var rtab = target.closest('.sheet__ribbon-tab');
+    if (rtab && !rtab.classList.contains('sheetdemo__dev-tab')) {
+      if (rtab.classList.contains('sheet__file-tab')) {
+        var bs = rtab.closest('.sheet').querySelector('.sheet__backstage');
+        if (bs) bs.hidden = false;
+      } else showRibbonTab(rtab.closest('.sheet__ribbon'), rtab.dataset.rtab);
+      return;
+    }
+    if (target.closest('.sheet__backstage-back, .sheet__blank-book')) {
+      target.closest('.sheet__backstage').hidden = true;
+      return;
+    }
+    var std = target.closest('.sheet__menu-std');
+    if (std) {
+      closeMenu(std.closest('.sheet__menu'));
+      // 「拡張機能」→「Apps Script」は、Apps Script エディタのタブを開く。
+      if (std.classList.contains('sheet__apps-script') && demo && !demo.classList.contains('vdemo')) showPane(demo, 'editor');
+      return;
+    }
+    if (target.closest('.sheetdemo__dev-tab') && demo.classList.contains('vdemo')) {
+      showDevTab(demo, true);
+      return;
+    }
     if (target.closest('.sheetdemo__dev-tab')) {
       showDevTab(demo, true);
       if (!('ran' in demo.dataset)) guideStep(demo, 'macro');
@@ -645,7 +676,7 @@
       runSelectedMacro(demo);
       return;
     }
-    if (target.closest('.sheetdemo__gas-run')) {
+    if (target.closest('.sheetdemo__gas-run') && !demo.classList.contains('vdemo')) {
       gasRun(demo);
       return;
     }

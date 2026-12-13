@@ -4,7 +4,7 @@
    Excel 表示では枠もエディタも隠れ（sheet__only--sheets）、中のシートだけが今までどおり出る。
    本物の画面に合わせ、ダークモードでも中身は明るい色のままにする。 */
 
-:root[data-platform='sheets'] .gbrowser {
+:is(:root[data-platform='sheets'], .is-sheets) .gbrowser {
   --g-blue: #0b57d0;
   --g-text: #1f1f1f;
   --g-sub: #444746;
@@ -26,13 +26,13 @@
 }
 
 /* エディタのタブを開いているときはシートを隠し、シートのタブではエディタを隠す。 */
-:root[data-platform='sheets'] .gbrowser[data-pane='editor'] > .sheetdemo__stage,
+:is(:root[data-platform='sheets'], .is-sheets) .gbrowser[data-pane='editor'] > .sheetdemo__stage,
 .gbrowser[data-pane='sheet'] > .gbrowser__editor {
   display: none;
 }
 
 /* 枠の中のシートは、枠と二重にならないよう縁を消す。 */
-:root[data-platform='sheets'] .gbrowser .sheet {
+:is(:root[data-platform='sheets'], .is-sheets) .gbrowser .sheet {
   border: 0;
   border-radius: 0;
 }
@@ -555,11 +555,11 @@ button.gbrowser__btn:disabled {
 /* ---- スプレッドシートの alert（Material 3 のダイアログ） ----
    sheet.css の .sheetdemo__dialog-box--sheets を上書きする。メニューから動かすデモ（5-3）にも効く。 */
 
-:root[data-platform='sheets'] .sheetdemo__dialog {
+:is(:root[data-platform='sheets'], .is-sheets) .sheetdemo__dialog {
   background: rgb(60 64 67 / 0.45);
 }
 
-:root[data-platform='sheets'] .sheetdemo__dialog-box--sheets {
+:is(:root[data-platform='sheets'], .is-sheets) .sheetdemo__dialog-box--sheets {
   min-width: 17rem;
   padding: 1.5rem 1.5rem 1.1rem;
   border-radius: 28px;
@@ -567,17 +567,17 @@ button.gbrowser__btn:disabled {
   font-family: 'Google Sans', Roboto, Arial, 'Hiragino Sans', 'Noto Sans JP', sans-serif;
 }
 
-:root[data-platform='sheets'] .sheetdemo__dialog-box--sheets .sheetdemo__dialog-text {
+:is(:root[data-platform='sheets'], .is-sheets) .sheetdemo__dialog-box--sheets .sheetdemo__dialog-text {
   padding: 0 0 1.4rem;
   color: #1f1f1f;
   font-size: 14px;
 }
 
-:root[data-platform='sheets'] .sheetdemo__dialog-box--sheets .sheetdemo__dialog-actions {
+:is(:root[data-platform='sheets'], .is-sheets) .sheetdemo__dialog-box--sheets .sheetdemo__dialog-actions {
   padding: 0;
 }
 
-:root[data-platform='sheets'] .sheetdemo__dialog-box--sheets .sheetdemo__dialog-ok {
+:is(:root[data-platform='sheets'], .is-sheets) .sheetdemo__dialog-box--sheets .sheetdemo__dialog-ok {
   min-width: 4.5rem;
   padding: 0.55rem 1.2rem;
   border: 0;
@@ -587,12 +587,12 @@ button.gbrowser__btn:disabled {
   font-weight: 500;
 }
 
-:root[data-platform='sheets'] .sheetdemo__dialog-box--sheets .sheetdemo__dialog-ok:hover {
+:is(:root[data-platform='sheets'], .is-sheets) .sheetdemo__dialog-box--sheets .sheetdemo__dialog-ok:hover {
   background: rgb(11 87 208 / 0.08);
 }
 
 /* 本物は開いた時点で OK にフォーカスがあり、濃い青の輪が出ている。 */
-:root[data-platform='sheets'] .sheetdemo__dialog-box--sheets .sheetdemo__dialog-ok:focus {
+:is(:root[data-platform='sheets'], .is-sheets) .sheetdemo__dialog-box--sheets .sheetdemo__dialog-ok:focus {
   outline: 3px solid #0b57d0;
   outline-offset: 0;
 }

@@ -26,10 +26,37 @@
     demo.querySelectorAll('.is-guide').forEach(function (e) {
       e.classList.remove('is-guide');
     });
+    // Excel のリボン: 「開発」を押す手順のあとは「開発」、それまでは「ホーム」（sheet-client.js と同じ切り替え）。
+    var ribbon = demo.querySelector('.sheet__ribbon');
+    if (ribbon && window.handsonShowRibbonTab && demo.dataset.vdev !== undefined) {
+      window.handsonShowRibbonTab(ribbon, k >= Number(demo.dataset.vdev) ? '開発' : 'ホーム');
+    }
+    // スプレッドシート: エディタを開いたらエディタのタブ、実行したら結果の出るスプレッドシートのタブ。
+    var browser = demo.querySelector('.gbrowser');
+    if (browser && demo.dataset.vopen !== undefined) {
+      var open = Number(demo.dataset.vopen);
+      var ran = Number(demo.dataset.vrun);
+      var pane = k >= ran ? 'sheet' : k >= open ? 'editor' : 'sheet';
+      browser.dataset.pane = pane;
+      browser.querySelectorAll('.gbrowser__tab').forEach(function (t) {
+        var on = t.dataset.pane === pane;
+        t.classList.toggle('is-active', on);
+        t.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    }
+    demo.querySelectorAll('.sheet__menu.is-open').forEach(function (m) {
+      m.classList.remove('is-open');
+      m.querySelector('.sheet__menu-list').hidden = true;
+    });
     var next = plan[k];
     if (next) {
       var target = demo.querySelector('[data-act="' + next + '"]');
-      if (target) target.classList.add('is-guide');
+      if (target) {
+        target.classList.add('is-guide');
+        // 閉じたメニューの中の項目なら、まずメニューを光らせる（「拡張機能」→「Apps Script」）。
+        var menu = target.closest('.sheet__menu');
+        if (menu) menu.querySelector('.sheet__menu-open').classList.add('is-guide');
+      }
     }
     demo.querySelectorAll('.vdemo__steps li').forEach(function (li) {
       var j = Number(li.dataset.vstep);
@@ -54,6 +81,8 @@
     else if (target.closest('.vdemo__reset')) go(demo, 0);
     else if (target.closest('.vdemo__steps li')) go(demo, Number(target.closest('.vdemo__steps li').dataset.vstep));
     else if (target.closest('.vdemo__dialog-ok')) target.closest('.vdemo__dialog').hidden = true;
+    // 光っているメニュー（中に次の手順がある）は、開くだけ（sheet-client.js が開く）。
+    else if (target.closest('.sheet__menu-open')) return;
     // 光っているところ（次の手順）を押したときだけ進む。
     else if (target.closest('[data-act].is-guide')) go(demo, k + 1);
   });
