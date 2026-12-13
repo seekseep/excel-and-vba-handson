@@ -54,6 +54,51 @@ A2 = 税込価格
 
 ![B2 のセルは、番地なら Range("B2")（GAS は getRange('B2')）、行と列の番号なら Cells(2, 2)（GAS は getRange(2, 2)）で指す。番号は 2 行目, 2 列目の順で、行が先、列が後](./images/01-cell-address.svg)
 
+さっきの `WriteCells` を、行と列の番号で書き換えると次のようになります。動きはまったく同じです。
+
+:::::platform
+::::excel
+```vb
+' 番地で指す（さっきのコード）
+Sub WriteCells()
+    Range("A1").Value = "税抜価格"
+    Range("B1").Value = 1200
+    Range("A2").Value = "税込価格"
+End Sub
+
+' 行と列の番号で指す（書き換えたコード）
+Sub WriteCells()
+    Cells(1, 1).Value = "税抜価格"   ' A1 = 1 行目, 1 列目
+    Cells(1, 2).Value = 1200         ' B1 = 1 行目, 2 列目
+    Cells(2, 1).Value = "税込価格"   ' A2 = 2 行目, 1 列目
+End Sub
+```
+
+同じ名前の `Sub` は 1 つのモジュールに 2 つ置けないので、試すときはさっきのコードを書き換えてください。
+::::
+::::sheets
+```js
+// 番地で指す（さっきのコード）
+function writeCells() {
+  const sheet = SpreadsheetApp.getActiveSheet();
+  sheet.getRange('A1').setValue('税抜価格');
+  sheet.getRange('B1').setValue(1200);
+  sheet.getRange('A2').setValue('税込価格');
+}
+
+// 行と列の番号で指す（書き換えたコード）
+function writeCells() {
+  const sheet = SpreadsheetApp.getActiveSheet();
+  sheet.getRange(1, 1).setValue('税抜価格'); // A1 = 1 行目, 1 列目
+  sheet.getRange(1, 2).setValue(1200);       // B1 = 1 行目, 2 列目
+  sheet.getRange(2, 1).setValue('税込価格'); // A2 = 2 行目, 1 列目
+}
+```
+
+同じ名前の関数を 2 つ書くと後ろのほうだけが使われてまぎらわしいので、試すときはさっきのコードを書き換えてください。
+::::
+:::::
+
 番号で指す書き方は、第 3 章で「2 行目から 31 行目まで順番に」処理するときに使います。
 
 ## セルから読んで、計算して、書く
