@@ -39,11 +39,15 @@ VBA の入口は「開発」タブです。初期状態では隠れています�
 
 VBA を書く専用の画面です。「開発」タブ →「Visual Basic」でも開けます（Mac で `Option` + `F11` が効かないときは `fn` も押します）。
 
-![Excel で Alt + F11（Mac は Option + F11）を押すと、VBE が別のウィンドウで開く。「挿入」→「標準モジュール」で左のプロジェクト欄に Module1 ができ、右のコード欄にマクロを書く。Sheet1・ThisWorkbook は別の用途](./images/01-vbe-layout.svg)
+![Mac の Excel で開いた VBE（Microsoft Visual Basic）の画面。左上にプロジェクト（VBAProject の Sheet1・ThisWorkbook）、左下にプロパティ、右下にイミディエイトのウィンドウがある](./images/01-vbe-window.jpg)
 
 - [Office VBA の基礎知識 ― マクロと Visual Basic Editor（Microsoft Learn）](https://learn.microsoft.com/ja-jp/office/vba/library-reference/concepts/getting-started-with-vba-in-office#マクロと-visual-basic-editor)
 - [Excel のキーボード ショートカット（Microsoft サポート）](https://support.microsoft.com/ja-jp/office/excel-のキーボード-ショートカット-1798d9d5-842a-42b8-9c99-9b7213f0040f) … `Alt` + `F11` で VBA エディターが開くことが載っています
 
 ### 変数の宣言を強制する（おすすめ）
 
-VBE の「ツール」→「オプション」→「編集」タブで、**変数の宣言を強制する** にチェックを入れます。新しいモジュールの先頭に `Option Explicit` が自動で入り、変数名の打ち間違いを実行前に教えてくれるようになります。
+VBE の「ツール」→「オプション」→「編集」タブで、**変数の宣言を強制する** にチェックを入れます。Mac では VBE のウィンドウの中にメニューがありません。VBE を前に出した状態で、画面いちばん上のメニューバーの「ツール」を押します。
+
+![VBE の「ツール」→「オプション」を開き、「編集」タブの「変数の宣言を強制する」にチェックを入れて OK を押す。Mac では「ツール」は画面いちばん上のメニューバーにある](./images/02-option-explicit.svg)
+
+新しいモジュールの先頭に `Option Explicit` が自動で入り、変数名の打ち間違いを実行前に教えてくれるようになります。
