@@ -87,7 +87,7 @@ function savePdf_(ss, sheet) {
 ::::sheets
 Apps Script では、シートのボタンをコードで作れません。代わりに、メニューバーに自分のメニューを足して、そこから動かします。
 
-1. Apps Script エディタで、`Invoice.gs` のいちばん上に次の `onOpen` を書いて保存する
+1. Apps Script エディタで、`コード.gs` のいちばん上に次の `onOpen` を書いて保存する
 
    ```js
    function onOpen() {

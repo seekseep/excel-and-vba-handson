@@ -81,7 +81,7 @@ A2 = 税込価格
 同じ名前の `Sub` は 1 つのモジュールに 2 つ置けないので、新しく足さずに、さっきのコードを書き換えてください。
 ::::
 ::::sheets
-:::code[writeCells を書き換える（- の行を消し、+ の行を足す）]{filepath=コード.gs offset=1 newOffset=1}
+:::code[writeCells を書き換える（- の行を消し、+ の行を足す）]{filepath=コード.gs offset=5 newOffset=5}
 ```js
  function writeCells() {
    const sheet = SpreadsheetApp.getActiveSheet();

@@ -19,7 +19,7 @@ title: デバッグする
 ダウンロードした `scores-3-3.xlsm` を開きます（開くときに [マクロを有効にする](../02-sum-and-sumif/LECTURE.md#ダウンロードしたブックのマクロを有効にする) 必要があります）。マクロ `CalcAverage` がもう入っています。「開発」→「Visual Basic」で VBE を開き、左の一覧の `Average` をダブルクリックすると、コードが出ます。
 ::::
 ::::sheets
-上の **サンプルのスプレッドシートをコピー** で、自分のドライブにコピーを作ります。関数 `calcAverage` がもう入っています。「拡張機能」→「Apps Script」でエディタを開き、`Average.gs` を開きます。
+上の **サンプルのスプレッドシートをコピー** で、自分のドライブにコピーを作ります。関数 `calcAverage` がもう入っています。「拡張機能」→「Apps Script」でエディタを開き、`コード.gs` を開きます。
 ::::
 :::::
 
@@ -192,7 +192,7 @@ stop:
 ::diff[CalcAverage を書き換える（- の行を消し、+ の行を足す）]{file="stages/fixed/vba/Average.bas" from="." fromFile="example/vba/Average.bas" title="Average" heading="none"}
 ::::
 ::::sheets
-::diff[calcAverage を書き換える（- の行を消し、+ の行を足す）]{file="stages/fixed/gas/Average.gs" from="." fromFile="example/gas/Average.gs" title="Average.gs" heading="none"}
+::diff[calcAverage を書き換える（- の行を消し、+ の行を足す）]{file="stages/fixed/gas/Average.gs" from="." fromFile="example/gas/Average.gs" title="コード.gs" heading="none"}
 ::::
 :::::
 
@@ -211,7 +211,7 @@ D2 = 75
 「実行時エラー」の小窓で **デバッグ** を押すと、エラーになった行が黄色く表示され、その時点で止まった状態になります。ローカル ウィンドウで変数を確かめてから、■ で止めて直します。
 ::::
 ::::sheets
-実行ログの赤いエラーに「`Average.gs:5`」のように、ファイル名と行番号が出ます。その行にブレークポイントを置いてデバッグ実行すると、エラーの直前の変数を確かめられます。
+実行ログの赤いエラーに「`コード.gs:5`」のように、ファイル名と行番号が出ます。その行にブレークポイントを置いてデバッグ実行すると、エラーの直前の変数を確かめられます。
 ::::
 :::::
 
