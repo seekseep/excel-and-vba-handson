@@ -45,6 +45,7 @@
  */
 
 import path from 'node:path';
+import { materialIcon } from './material-icons.mjs';
 import {
   escapeHtml,
   extractGas,
@@ -324,7 +325,7 @@ function gasHtml(c, attrs, hasLog) {
     `<div class="ddemo__gas-bar"><span class="ddemo__gas-logo" aria-hidden="true"></span><span class="ddemo__gas-name">Apps Script</span>` +
     `<span class="ddemo__gas-project">無題のプロジェクト</span></div>` +
     `<div class="ddemo__gas-toolbar">` +
-    `<span class="ddemo__gbtn is-disabled" aria-hidden="true">▶ 実行</span>` +
+    `<span class="ddemo__gbtn is-disabled" aria-hidden="true">${materialIcon('play_arrow')}実行</span>` +
     `<button type="button" class="ddemo__gbtn" data-act="run">デバッグ</button>` +
     (fn ? `<span class="ddemo__gas-fn">${escapeHtml(fn)}</span>` : '') +
     `<span class="ddemo__sep" aria-hidden="true"></span>` +
@@ -332,18 +333,18 @@ function gasHtml(c, attrs, hasLog) {
     `</div>` +
     `<div class="ddemo__gas-main">` +
     `<div class="ddemo__gas-left">` +
-    `<div class="ddemo__gas-file">${escapeHtml(path.basename(c.file))}</div>` +
+    `<div class="ddemo__gas-file">コード.gs</div>` +
     `<div class="ddemo__code" tabindex="0" role="region" aria-label="${escapeHtml(c.file)}">${codeLinesHtml('sheets', c)}</div>` +
     (hasLog ? logHtml('実行ログ') : '') +
     `</div>` +
     `<div class="ddemo__debugger" hidden>` +
-    `<div class="ddemo__panel-title">デバッガ</div>` +
+    `<div class="ddemo__panel-title ddemo__panel-title--gas">デバッガ<span class="ddemo__panel-icons" aria-hidden="true">${materialIcon('help')}${materialIcon('close')}</span></div>` +
     `<div class="ddemo__debugger-tools">` +
-    `<button type="button" class="ddemo__dbtn" data-act="continue" title="再開">▶</button>` +
-    `<button type="button" class="ddemo__dbtn" data-act="step" title="ステップ オーバー">↷</button>` +
-    `<span class="ddemo__dbtn is-disabled" title="ステップ イン" aria-hidden="true">↓</span>` +
-    `<span class="ddemo__dbtn is-disabled" title="ステップ アウト" aria-hidden="true">↑</span>` +
-    `<button type="button" class="ddemo__dbtn" data-act="stop" title="停止">■</button>` +
+    `<button type="button" class="ddemo__dbtn" data-act="continue" title="再開">${materialIcon('resume')}</button>` +
+    `<button type="button" class="ddemo__dbtn" data-act="step" title="ステップ オーバー">${materialIcon('step_over')}</button>` +
+    `<span class="ddemo__dbtn is-disabled" title="ステップ イン" aria-hidden="true">${materialIcon('step_into')}</span>` +
+    `<span class="ddemo__dbtn is-disabled" title="ステップ アウト" aria-hidden="true">${materialIcon('step_out')}</span>` +
+    `<button type="button" class="ddemo__dbtn" data-act="stop" title="停止">${materialIcon('stop')}</button>` +
     `</div>` +
     `<div class="ddemo__scope">変数</div>` +
     `<div class="ddemo__scope-name">Local</div>` +

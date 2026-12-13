@@ -535,3 +535,30 @@ button.ddemo__dbtn:hover {
     animation: none;
   }
 }
+
+/* Apps Script のデバッガのアイコン（Material Symbols） */
+.ddemo__gas svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+  flex: none;
+}
+.ddemo__gbtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+}
+.ddemo__dbtn svg {
+  width: 20px;
+  height: 20px;
+}
+.ddemo__panel-title--gas {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.ddemo__panel-icons {
+  display: inline-flex;
+  gap: 0.5rem;
+  color: #444746;
+}

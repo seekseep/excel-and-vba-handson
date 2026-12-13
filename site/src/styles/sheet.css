@@ -1470,8 +1470,8 @@ button.sheet__backstage-tile:hover {
 }
 
 .sheet__gicon {
-  width: 16px;
-  height: 16px;
+  width: 18px;
+  height: 18px;
   flex: none;
 }
 
@@ -1519,8 +1519,7 @@ button.sheet__backstage-tile:hover {
   font-size: 10px;
 }
 
-/* ブラウザ枠（gbrowser.css）の中でも線のアイコンのままにする。 */
-.sheet__gicon,
-.sheet__gicon * {
-  fill: none !important;
+/* ツールバーのアイコン（Material Symbols）は文字の色で塗る。 */
+.sheet__gicon {
+  fill: currentColor;
 }

@@ -54,6 +54,7 @@
 
 import { access, readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
+import { materialIcon } from './material-icons.mjs';
 
 export const SHEETDEMO_OPEN_RE = /^::::sheetdemo(?:\[([^\]]*)\])?(?:\{([^}]*)\})?\s*$/;
 export const SHEETCODE_RE = /^::sheetcode(?:\[([^\]]*)\])?(?:\{([^}]*)\})?\s*$/;
@@ -478,36 +479,36 @@ function renderSheet(wb, ws, { range, highlight, after, before, afterStyle, shee
   );
 }
 
+// ツールバーのアイコン名（もとは lucide の名前）→ Material Symbols の名前。本物のスプレッドシートと同じ形にそろえる。
 const SHEETS_ICONS = {
-  'search': '<path d="m21 21-4.34-4.34"/> <circle cx="11" cy="11" r="8"/>',
-  'undo-2': '<path d="M9 14 4 9l5-5"/> <path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5 5.5 5.5 0 0 1-5.5 5.5H11"/>',
-  'redo-2': '<path d="m15 14 5-5-5-5"/> <path d="M20 9H9.5A5.5 5.5 0 0 0 4 14.5 5.5 5.5 0 0 0 9.5 20H13"/>',
-  'printer': '<path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/> <path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/> <rect x="6" y="14" width="12" height="8" rx="1"/>',
-  'paintbrush': '<path d="m14.622 17.897-10.68-2.913"/> <path d="M18.376 2.622a1 1 0 1 1 3.002 3.002L17.36 9.643a.5.5 0 0 0 0 .707l.944.944a2.41 2.41 0 0 1 0 3.408l-.944.944a.5.5 0 0 1-.707 0L8.354 7.348a.5.5 0 0 1 0-.707l.944-.944a2.41 2.41 0 0 1 3.408 0l.944.944a.5.5 0 0 0 .707 0z"/> <path d="M9 8c-1.804 2.71-3.97 3.46-6.583 3.948a.507.507 0 0 0-.302.819l7.32 8.883a1 1 0 0 0 1.185.204C12.735 20.405 16 16.792 16 15"/>',
-  'link': '<path d="m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13"/> <path d="m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11"/> <path d="m9 15 6-6"/>',
-  'message-square-plus': '<path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/> <path d="M12 8v6"/> <path d="M9 11h6"/>',
-  'chart-column': '<path d="M3 3v16a2 2 0 0 0 2 2h16"/> <path d="M18 17V9"/> <path d="M13 17V5"/> <path d="M8 17v-3"/>',
-  'funnel': '<path d="M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z"/>',
-  'sigma': '<path d="M18 7V5a1 1 0 0 0-1-1H6.5a.5.5 0 0 0-.4.8l4.5 6a2 2 0 0 1 0 2.4l-4.5 6a.5.5 0 0 0 .4.8H17a1 1 0 0 0 1-1v-2"/>',
-  'bold': '<path d="M6 12h9a4 4 0 0 1 0 8H7a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h7a4 4 0 0 1 0 8"/>',
-  'italic': '<line x1="19" x2="10" y1="4" y2="4"/> <line x1="14" x2="5" y1="20" y2="20"/> <line x1="15" x2="9" y1="4" y2="20"/>',
-  'strikethrough': '<path d="M16 4H9a3 3 0 0 0-2.83 4"/> <path d="M14 12a4 4 0 0 1 0 8H6"/> <line x1="4" x2="20" y1="12" y2="12"/>',
-  'baseline': '<path d="M4 20h16"/> <path d="m6 16 6-12 6 12"/> <path d="M8 12h8"/>',
-  'paint-bucket': '<path d="M11 7 6 2"/> <path d="M18.992 12H2.041"/> <path d="M21.145 18.38A3.34 3.34 0 0 1 20 16.5a3.3 3.3 0 0 1-1.145 1.88c-.575.46-.855 1.02-.855 1.595A2 2 0 0 0 20 22a2 2 0 0 0 2-2.025c0-.58-.285-1.13-.855-1.595"/> <path d="m8.5 4.5 2.148-2.148a1.205 1.205 0 0 1 1.704 0l7.296 7.296a1.205 1.205 0 0 1 0 1.704l-7.592 7.592a3.615 3.615 0 0 1-5.112 0l-3.888-3.888a3.615 3.615 0 0 1 0-5.112L5.67 7.33"/>',
-  'grid-2x2': '<path d="M12 3v18"/> <path d="M3 12h18"/> <rect x="3" y="3" width="18" height="18" rx="2"/>',
-  'merge': '<path d="m8 6 4-4 4 4"/> <path d="M12 2v10.3a4 4 0 0 1-1.172 2.872L4 22"/> <path d="m20 22-5-5"/>',
-  'align-left': '<path d="M21 5H3"/> <path d="M15 12H3"/> <path d="M17 19H3"/>',
-  'wrap-text': '<path d="m16 16-3 3 3 3"/> <path d="M3 12h14.5a1 1 0 0 1 0 7H13"/> <path d="M3 19h6"/> <path d="M3 5h18"/>',
-  'chevron-down': '<path d="m6 9 6 6 6-6"/>',
-  'plus': '<path d="M5 12h14"/> <path d="M12 5v14"/>',
-  'menu': '<path d="M4 5h16"/> <path d="M4 12h16"/> <path d="M4 19h16"/>',
+  'search': 'search',
+  'undo-2': 'undo',
+  'redo-2': 'redo',
+  'printer': 'print',
+  'paintbrush': 'format_paint',
+  'link': 'link',
+  'message-square-plus': 'add_comment',
+  'chart-column': 'insert_chart',
+  'funnel': 'filter_alt',
+  'sigma': 'functions',
+  'bold': 'format_bold',
+  'italic': 'format_italic',
+  'strikethrough': 'strikethrough_s',
+  'baseline': 'format_color_text',
+  'paint-bucket': 'format_color_fill',
+  'grid-2x2': 'border_all',
+  'merge': 'cell_merge',
+  'align-left': 'format_align_left',
+  'wrap-text': 'wrap_text',
+  'chevron-down': 'arrow_drop_down',
+  'plus': 'add',
+  'menu': 'menu',
 };
-const sheetsIcon = (name) =>
-  `<svg class="sheet__gicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SHEETS_ICONS[name]}</svg>`;
+const sheetsIcon = (name) => materialIcon(SHEETS_ICONS[name], 'sheet__gicon');
 
 /**
  * スプレッドシートのツールバー（メニューバーの下の丸いバー）。見た目だけで、押しても何も起きない。
- * アイコンは lucide（ISC ライセンス）の形を写したもの。
+ * アイコンは Material Symbols（material-icons.mjs）。
  */
 export function sheetsToolbarHtml() {
   const i = (name) => `<span class="sheet__gtool">${sheetsIcon(name)}</span>`;
@@ -1510,6 +1511,9 @@ export function highlightGas(line) {
 
 // Material Symbols 風の線画（塗りは currentColor）。
 const gIcon = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+// Apps Script エディタとブラウザ枠のアイコン。Material Symbols にあるものはそちら（本物と同じ形）を使う。
+const G_MATERIAL = { info: 'info', code: 'code', history: 'history', alarm: 'alarm', list: 'playlist_play', settings: 'settings', undo: 'undo', redo: 'redo', play: 'play_arrow', back: 'arrow_back', forward: 'arrow_forward', reload: 'refresh' };
+const gIconOf = (key) => (G_MATERIAL[key] ? materialIcon(G_MATERIAL[key]) : gIcon(G_ICONS[key]));
 const G_ICONS = {
   info: 'M11 7h2v2h-2zm0 4h2v6h-2zm1-9a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16z',
   code: 'M9.4 16.6 4.8 12l4.6-4.6L8 6l-6 6 6 6zm5.2 0 4.6-4.6-4.6-4.6L16 6l6 6-6 6z',
@@ -1556,9 +1560,10 @@ export function gasEditorHtml(gas, names, log) {
     )
     .join('');
   const rail = ['info', 'code', 'history', 'alarm', 'list', 'settings']
-    .map((k) => `<span class="gbrowser__rail-icon${k === 'code' ? ' is-active' : ''}">${gIcon(G_ICONS[k])}</span>`)
+    .map((k) => `<span class="gbrowser__rail-icon${k === 'code' ? ' is-active' : ''}">${gIconOf(k)}</span>`)
     .join('');
-  const file = gas?.file ?? 'コード.gs';
+  // Drive のサンプル（tools/push_gas.py）と同じく、受講者のエディタにはじめからある名前で見せる
+  const file = 'コード.gs';
   return (
     `<div class="gbrowser__editor sheet__only--sheets">` +
     `<div class="gbrowser__app-bar"><span class="gbrowser__app-logo" aria-hidden="true"></span>` +
@@ -1567,18 +1572,18 @@ export function gasEditorHtml(gas, names, log) {
     `<div class="gbrowser__workspace">` +
     `<div class="gbrowser__rail" aria-hidden="true">${rail}</div>` +
     `<div class="gbrowser__files" aria-hidden="true">` +
-    `<div class="gbrowser__files-head">ファイル<span>＋</span></div>` +
+    `<div class="gbrowser__files-head">ファイル<span>${materialIcon('add')}</span></div>` +
     `<div class="gbrowser__file is-active">${escapeHtml(file)}</div>` +
-    `<div class="gbrowser__files-head">ライブラリ<span>＋</span></div>` +
-    `<div class="gbrowser__files-head">サービス<span>＋</span></div>` +
+    `<div class="gbrowser__files-head">ライブラリ<span>${materialIcon('add')}</span></div>` +
+    `<div class="gbrowser__files-head">サービス<span>${materialIcon('add')}</span></div>` +
     `</div>` +
     `<div class="gbrowser__main">` +
     `<div class="gbrowser__toolbar">` +
-    `<span class="gbrowser__tool" aria-hidden="true">${gIcon(G_ICONS.undo)}</span>` +
-    `<span class="gbrowser__tool" aria-hidden="true">${gIcon(G_ICONS.redo)}</span>` +
+    `<span class="gbrowser__tool" aria-hidden="true">${gIconOf('undo')}</span>` +
+    `<span class="gbrowser__tool" aria-hidden="true">${gIconOf('redo')}</span>` +
     `<span class="gbrowser__tool-sep" aria-hidden="true"></span>` +
-    `<button type="button" class="sheetdemo__gas-run gbrowser__btn">${gIcon(G_ICONS.play)}実行</button>` +
-    `<span class="gbrowser__btn is-disabled" aria-hidden="true">${gIcon(G_ICONS.debug)}デバッグ</span>` +
+    `<button type="button" class="sheetdemo__gas-run gbrowser__btn">${gIconOf('play')}実行</button>` +
+    `<span class="gbrowser__btn is-disabled" aria-hidden="true">${gIconOf('debug')}デバッグ</span>` +
     `<select class="sheetdemo__gas-select" aria-label="実行する関数">${options}</select>` +
     `<span class="gbrowser__tool-sep" aria-hidden="true"></span>` +
     `<span class="gbrowser__log-toggle" aria-hidden="true">実行ログ</span>` +
@@ -1621,14 +1626,14 @@ export function browserHtml(editor, stage, sheetTitle) {
     `<div class="gbrowser__tabs" role="group" aria-label="ブラウザのタブ">` +
     tab('sheet', 'sheets', `${sheetTitle} - Google スプレッドシート`, false) +
     tab('editor', 'gas', '無題のプロジェクト - プロジェクト エディタ - Apps Script', true) +
-    `<span class="gbrowser__newtab" aria-hidden="true">＋</span>` +
+    `<span class="gbrowser__newtab" aria-hidden="true">${materialIcon('add')}</span>` +
     `</div>` +
     `<span class="gbrowser__winctrl" aria-hidden="true"><i class="gbrowser__winctrl-min"></i><i class="gbrowser__winctrl-max"></i><i class="gbrowser__winctrl-close"></i></span>` +
     `</div>` +
     `<div class="gbrowser__navbar" aria-hidden="true">` +
-    `<span class="gbrowser__nav">${gIcon(G_ICONS.back)}</span>` +
-    `<span class="gbrowser__nav">${gIcon(G_ICONS.forward)}</span>` +
-    `<span class="gbrowser__nav">${gIcon(G_ICONS.reload)}</span>` +
+    `<span class="gbrowser__nav">${gIconOf('back')}</span>` +
+    `<span class="gbrowser__nav">${gIconOf('forward')}</span>` +
+    `<span class="gbrowser__nav">${gIconOf('reload')}</span>` +
     `<span class="gbrowser__address">` +
     `<span class="gbrowser__url gbrowser__url--sheet">docs.google.com/spreadsheets/d/1iE7bAHRi88Xa…/edit#gid=0</span>` +
     `<span class="gbrowser__url gbrowser__url--editor">script.google.com/home/projects/14yNSgNByn…/edit</span>` +
