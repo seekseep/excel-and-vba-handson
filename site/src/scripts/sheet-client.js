@@ -540,6 +540,14 @@
     code.scrollTop = Math.max(0, line.offsetTop - code.offsetTop - 8);
   }
 
+  // Excel ／ スプレッドシートを切り替えたら、実行済みのデモを最初の状態に戻す。
+  // （片方で実行すると両方の実行ボタンが押せなくなるので、戻さないともう片方で試せない）
+  document.addEventListener('handson:platform', function () {
+    document.querySelectorAll('.sheetdemo').forEach(function (demo) {
+      if ('ran' in demo.dataset) reset(demo);
+    });
+  });
+
   document.addEventListener('change', function (e) {
     var target = e.target;
     if (!(target instanceof Element) || !target.classList.contains('sheetdemo__gas-select')) return;

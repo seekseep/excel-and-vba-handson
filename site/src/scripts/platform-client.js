@@ -53,6 +53,8 @@
     }
     syncEditors(platform);
     syncControls(platform);
+    // 表計算デモなどが、環境を切り替えたときに状態を戻せるよう知らせる（sheet-client.js）。
+    document.dispatchEvent(new CustomEvent('handson:platform', { detail: platform }));
   }
 
   // ナビゲーションバーの選択欄と、進め方のページの大きなボタン（::platform-choice）の表示をそろえる。
