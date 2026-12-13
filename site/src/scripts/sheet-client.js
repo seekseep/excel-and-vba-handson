@@ -154,8 +154,9 @@
       cell.setAttribute('style', [cell.dataset.beforeStyle, cell.dataset.afterStyle].filter(Boolean).join(';'));
     });
     // ログの欄と、実行で増えるシート（最初に足したものを選んだ状態にする）。
-    var log = demo.querySelector('.sheetdemo__log');
-    if (log) log.hidden = false;
+    demo.querySelectorAll('.sheetdemo__log').forEach(function (log) {
+      log.hidden = false;
+    });
     var added = demo.querySelectorAll('.sheet__tab--added');
     var openAdded = demo.hasAttribute('data-open-added');
     var current = demo.querySelector('.sheet__tab.is-active');
@@ -199,7 +200,7 @@
   var STEPS = ['tab', 'macro', 'run', 'done'];
 
   function guideStep(demo, step) {
-    var guide = demo.querySelector('.sheetdemo__guide');
+    var guide = demo.querySelector('.sheetdemo__guide:not(.sheetdemo__guide--sheets):not(.sheetdemo__guide--vbe):not(.sheetdemo__guide--button)');
     if (!guide) return;
     var i = STEPS.indexOf(step);
     guide.querySelectorAll('li').forEach(function (li) {
@@ -365,8 +366,9 @@
   function reset(demo) {
     var dialog = demo.querySelector('.sheetdemo__dialog');
     if (dialog) dialog.hidden = true;
-    var log = demo.querySelector('.sheetdemo__log');
-    if (log) log.hidden = true;
+    demo.querySelectorAll('.sheetdemo__log').forEach(function (log) {
+      log.hidden = true;
+    });
     if (demo.dataset.startSheet) showSheet(demo.querySelector('.sheet'), demo.dataset.startSheet);
     demo.querySelectorAll('.sheet__tab--added').forEach(function (t) {
       t.hidden = true;
@@ -393,6 +395,7 @@
     showDevTab(demo, false);
     guideStep(demo, 'tab');
     gasReset(demo);
+    vbeReset(demo);
     refresh(demo);
   }
 
@@ -447,10 +450,89 @@
     });
     if (name !== 'sheet') return;
     if (demo.dataset.gasStep === 'look') gasStep(demo, 'done');
+    if (demo.dataset.vbeStep === 'look') vbeStep(demo, 'done');
     // 隠れていた alert の OK には、タブを開いたときにフォーカスを当てる。
     var ok = demo.querySelector('.sheetdemo__dialog:not([hidden]) .sheetdemo__dialog-box--sheets .sheetdemo__dialog-ok');
     if (ok) ok.focus({ preventScroll: true });
   }
+
+  // ---- Excel の 2 つの窓（Excel ／ VBE） ----
+  // VBE の窓でマクロの中をクリック →「▶ 実行」→ Excel の窓で結果を見る、の順に案内する。
+  // 光らせる印は is-xguide（guideStep・gasStep が消す印とは別）。
+
+  var VBE_STEPS = ['select', 'run', 'look', 'done'];
+
+  function vbeStep(demo, step) {
+    var guide = demo.querySelector('.sheetdemo__guide--vbe');
+    if (!guide) return;
+    demo.dataset.vbeStep = step;
+    var i = VBE_STEPS.indexOf(step);
+    guide.querySelectorAll('li').forEach(function (li) {
+      var j = VBE_STEPS.indexOf(li.dataset.step);
+      li.classList.toggle('is-done', j < i);
+      li.classList.toggle('is-current', j === i);
+    });
+    demo.querySelectorAll('.is-xguide').forEach(function (el) {
+      el.classList.remove('is-xguide');
+    });
+    var bar = demo.querySelector('.sheetdemo__bar');
+    var expected = bar ? bar.dataset.macro : '';
+    var target = null;
+    if (step === 'select') target = demo.querySelector('.xvbe__line[data-function="' + expected + '"]');
+    else if (step === 'run') target = demo.querySelector('.sheetdemo__vbe-run');
+    else if (step === 'look') target = demo.querySelector('.xdesk__win[data-pane="sheet"]');
+    if (target) target.classList.add('is-xguide');
+  }
+
+  // コードの行を押すと、そこにカーソルを置く。右上の欄には、その行が入っている Sub の名前を出す（本物と同じ）。
+  function vbeCaret(demo, line) {
+    demo.querySelectorAll('.xvbe__line.is-caret').forEach(function (l) {
+      l.classList.remove('is-caret');
+    });
+    var sub = line ? line.dataset.sub || '' : '';
+    if (line) line.classList.add('is-caret');
+    demo.dataset.vbeSub = sub;
+    var proc = demo.querySelector('.xvbe__proc');
+    if (proc) proc.textContent = sub || '(Declarations)';
+    var step = demo.dataset.vbeStep;
+    if (step !== 'select' && step !== 'run') return;
+    var bar = demo.querySelector('.sheetdemo__bar');
+    vbeStep(demo, bar && sub === bar.dataset.macro ? 'run' : 'select');
+  }
+
+  // 「▶ 実行」。カーソルのある Sub がこのデモのマクロなら結果を出し、Excel の窓を見るよう案内する。
+  function vbeRun(demo) {
+    var bar = demo.querySelector('.sheetdemo__bar');
+    var sub = demo.dataset.vbeSub || '';
+    if (!bar || sub !== bar.dataset.macro || 'ran' in demo.dataset) {
+      vbeStep(demo, 'select');
+      return;
+    }
+    run(demo);
+    // MsgBox は本物でも Excel の窓の上に出るので、そのまま Excel の窓に切り替える。
+    if (demo.querySelector('.sheetdemo__dialog')) {
+      vbeStep(demo, 'look');
+      showPane(demo, 'sheet');
+    } else vbeStep(demo, 'look');
+  }
+
+  function vbeReset(demo) {
+    if (!demo.querySelector('.xvbe')) return;
+    vbeCaret(demo, null);
+    showPane(demo, 'editor');
+    vbeStep(demo, 'select');
+  }
+
+  function initVbe() {
+    document.querySelectorAll('.sheetdemo .xvbe').forEach(function (el) {
+      var demo = el.closest('.sheetdemo');
+      if (demo.dataset.vbeStep) return;
+      vbeStep(demo, 'select');
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initVbe);
+  else initVbe();
+  document.addEventListener('astro:page-load', initVbe);
 
   function gasTime() {
     var d = new Date();
@@ -677,6 +759,15 @@
     }
     if (target.closest('.sheetdemo__macros-run')) {
       runSelectedMacro(demo);
+      return;
+    }
+    var xline = target.closest('.xvbe__line');
+    if (xline) {
+      vbeCaret(demo, xline);
+      return;
+    }
+    if (target.closest('.sheetdemo__vbe-run')) {
+      vbeRun(demo);
       return;
     }
     if (target.closest('.sheetdemo__gas-run') && !demo.classList.contains('vdemo')) {

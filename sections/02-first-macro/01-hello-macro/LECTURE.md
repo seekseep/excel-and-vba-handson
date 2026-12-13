@@ -17,6 +17,7 @@ VBA を書く画面を開いて、メッセージを出すだけの小さなマ�
 ::::excel
 1. Excel で **空白のブック** を新しく作る
 2. 「開発」タブ →「Visual Basic」で VBE を開く（Windows は `Alt` + `F11`、Mac は `Option` + `F11`）
+   - 「開発」タブが見当たらないときは、[開発タブを表示する](../../00-setup/01-excel/LECTURE.md#開発タブを表示する)
 
 ::::vbedemo[空白のブックを作り、「開発」→「Visual Basic」で VBE を開く]
 new:

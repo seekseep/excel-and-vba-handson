@@ -529,6 +529,31 @@ export function sheetsToolbarHtml() {
   );
 }
 
+const VBA_KEYWORDS = new Set(
+  ('Option Explicit Sub End Function Dim As Long Integer String Double Date Boolean Variant Worksheet Range ' +
+    'For To Step Next If Then Else ElseIf Each In Set Nothing True False Do Loop While Wend Until With Exit ' +
+    'Const Private Public And Or Not Call ByVal ByRef Debug Print Stop')
+    .split(' '),
+);
+const VBA_TOKEN_RE = /("(?:[^"]|"")*")|('.*$)|\b([A-Za-z_]\w*)\b/g;
+
+/** VBE と同じ色分け（キーワードは紺、文字列・コメントは色付き）。 */
+export function highlightVba(line) {
+  let out = '';
+  let last = 0;
+  for (const m of line.matchAll(VBA_TOKEN_RE)) {
+    let cls = null;
+    if (m[1]) cls = 'string';
+    else if (m[2]) cls = 'comment';
+    else cls = VBA_KEYWORDS.has(m[3]) ? 'keyword' : null;
+    if (!cls) continue;
+    out += escapeHtml(line.slice(last, m.index));
+    out += `<span class="ddemo__tok--${cls}">${escapeHtml(m[0])}</span>`;
+    last = m.index + m[0].length;
+  }
+  return out + escapeHtml(line.slice(last));
+}
+
 // スプレッドシートのメニューバー。独自メニュー（onOpen で足すもの）は本物と同じく「ヘルプ」の右に出し、
 // 項目はシートのボタンと同じ文字にする（GAS の例はボタンの代わりにこのメニューから実行する）。
 const SHEETS_MENUS = ['ファイル', '編集', '表示', '挿入', '表示形式', 'データ', 'ツール', '拡張機能', 'ヘルプ'];
@@ -685,7 +710,8 @@ export async function sheetHtml(attrs, lectureAbsDir, after, { allowBlank = fals
   const buttonsBySheet = pickButtons(await loadButtons(dir, rel), attrs);
   const hasButtons = Boolean(buttonsBySheet?.get(ws.name)?.length);
   const hasMenu = Boolean(attrs.menu && hasButtons);
-  return { html: renderSheet(wb, ws, { ...common, range: attrs.range, fileName: path.basename(rel), buttonsBySheet }), hasMenu, hasButtons };
+  const buttonMacros = (buttonsBySheet?.get(ws.name) ?? []).map((b) => b.macro);
+  return { html: renderSheet(wb, ws, { ...common, range: attrs.range, fileName: path.basename(rel), buttonsBySheet }), hasMenu, hasButtons, buttonMacros };
 }
 
 // ---- ::::sheetdemo ----
@@ -761,10 +787,19 @@ function styleCss(text) {
 }
 
 /** 実行で出すログ（VBA は Debug.Print のイミディエイト ウィンドウ、GAS は console.log の実行ログ）。 */
-function logHtml(log, { excelOnly = false } = {}) {
+function logHtml(log, { excelOnly = false, sheetsOnly = false } = {}) {
   const lines = (arr) => arr.map((l) => `<span class="sheetdemo__log-line">${escapeHtml(l)}</span>`).join('');
   const excel = log.excel.length ? log.excel : log.sheets;
   const sheets = log.sheets.length ? log.sheets : log.excel;
+  // Excel のログを VBE の窓の中に出すときは、ここ（シートの下）にはスプレッドシートの分だけを出す。
+  if (sheetsOnly) {
+    return (
+      `<div class="sheetdemo__log sheet__only--sheets" hidden>` +
+      `<div class="sheetdemo__log-title">実行ログ</div>` +
+      `<div class="sheetdemo__log-body">${lines(sheets)}</div>` +
+      `</div>`
+    );
+  }
   // スプレッドシートのログは、ブラウザ枠のエディタの実行ログに出す。
   if (excelOnly) {
     return (
@@ -1036,8 +1071,11 @@ export async function buildSheetDemo({ caption, attrs, lines, lectureAbsDir, whe
     : [];
   // Excel: 本文の手順（「開発」タブ →「マクロ」→ 選んで「実行」）をなぞれるよう、Excel の画面の中にリボンを描く。
   // 最初は「ホーム」を開いておき、「開発」を押すと「マクロ」が出る。次に押すところは sheet-client.js が光らせる。
-  const ribbon = useMacro ? excelRibbonHtml() : '';
-  const { html, error, hasMenu, hasButtons } = await sheetHtml(attrs, lectureAbsDir, after, { allowBlank: true, ribbon, menubar: true, before, afterStyle, sheetValues, extraTabs, removedTabs });
+  // Excel: ボタンが無いマクロは、VBE の窓で「マクロの中をクリック → ▶」で動かす（Excel の窓とは別の窓）。
+  // VBE のコードが見つからないときだけ、今までどおり Excel の窓の「開発」→「マクロ」で動かす。
+  const vba = useMacro ? await findVbaFile(codeDirFor(attrs, lectureAbsDir), attrs.macro) : null;
+  const ribbon = useMacro && !vba ? excelRibbonHtml() : '';
+  const { html, error, hasMenu, hasButtons, buttonMacros = [] } = await sheetHtml(attrs, lectureAbsDir, after, { allowBlank: true, ribbon, menubar: true, before, afterStyle, sheetValues, extraTabs, removedTabs });
   if (error) {
     console.warn(`[sheets] ::::sheetdemo ${error} in ${where} (skipped)`);
     return null;
@@ -1051,15 +1089,27 @@ export async function buildSheetDemo({ caption, attrs, lines, lectureAbsDir, whe
   let picker = '';
   let gasEditor = '';
   let guide = '';
+  // このマクロのボタンがシートにあれば（第 5 章）、Excel ではボタンから動かす。VBE の窓は出さない。
+  const excelButtons = useMacro && buttonMacros.includes(attrs.macro);
+  const useVbe = Boolean(vba) && !excelButtons;
   if (useMacro) {
     buttons = `<div class="sheetdemo__bar" data-macro="${escapeHtml(attrs.macro)}">${reset}${note}</div>`;
     // Excel で操作するときの手順の目安。今の手順を太字にする（本物と完全に同じでなくてよい）。
-    guide =
-      `<ol class="sheetdemo__guide sheet__only--excel" aria-label="Excel での動かし方">` +
-      `<li data-step="tab" class="is-current">「開発」タブ</li>` +
-      `<li data-step="macro">「マクロ」</li>` +
-      `<li data-step="run">「${escapeHtml(attrs.macro)}」を選んで「実行」</li>` +
-      `</ol>`;
+    guide = useVbe
+      ? `<ol class="sheetdemo__guide sheetdemo__guide--vbe sheet__only--excel" aria-label="Excel での動かし方">` +
+        `<li data-step="select" class="is-current">VBE で「${escapeHtml(attrs.macro)}」の中をクリック</li>` +
+        `<li data-step="run">「▶ 実行」</li>` +
+        `<li data-step="look">Excel の窓で結果を見る</li>` +
+        `</ol>`
+      : excelButtons
+        ? `<ol class="sheetdemo__guide sheetdemo__guide--button sheet__only--excel" aria-label="Excel での動かし方">` +
+          `<li data-step="press" class="is-current">シートのボタンを押す</li>` +
+          `</ol>`
+        : `<ol class="sheetdemo__guide sheet__only--excel" aria-label="Excel での動かし方">` +
+          `<li data-step="tab" class="is-current">「開発」タブ</li>` +
+          `<li data-step="macro">「マクロ」</li>` +
+          `<li data-step="run">「${escapeHtml(attrs.macro)}」を選んで「実行」</li>` +
+          `</ol>`;
   }
   // 独自メニューがあるときは、スプレッドシートではメニューから動かすのでエディタは出さない。
   // それ以外は、本物と同じく「スプレッドシート」と「Apps Script エディタ」の 2 つのブラウザタブを描き、
@@ -1076,7 +1126,7 @@ export async function buildSheetDemo({ caption, attrs, lines, lectureAbsDir, whe
       `</ol>`;
     gasEditor = gasEditorHtml(gas, names, log);
   }
-  if (useMacro) {
+  if (useMacro && !useVbe && !excelButtons) {
     // Excel の「マクロ」ダイアログ（Windows 版）と同じ並び。一覧は名前順で、開くと先頭が選ばれている。
     // 実行とキャンセル以外のボタンはこのデモでは使わないので、押せない状態で描く。
     const items = [...names]
@@ -1112,7 +1162,7 @@ export async function buildSheetDemo({ caption, attrs, lines, lectureAbsDir, whe
       `</div>` +
       `</div>` +
       `</div>`;
-  } else if (canRun) {
+  } else if (canRun && !useMacro) {
     // シートにボタンがあれば、本物と同じくボタン（スプレッドシートは独自メニュー）のどれからでも動かす
     // （data-any-run）。「▶ 実行」を出すのは、ボタンが無くて動かす手段がほかに無いときだけ。
     buttons =
@@ -1123,12 +1173,20 @@ export async function buildSheetDemo({ caption, attrs, lines, lectureAbsDir, whe
       `</div>`;
   }
   const dialog = hasMsg ? dialogHtml(msg) : '';
-  const logPanel = hasLog ? logHtml(log, { excelOnly: useBrowser }) : '';
+  // Excel のイミディエイトは、本物と同じく VBE の窓の中（コードの下）に出す。
+  const immediate = hasLog && useVbe ? logHtml(log, { excelOnly: true }).replace('class="sheetdemo__log ', 'class="sheetdemo__log xvbe__immediate ') : '';
+  const logPanel = !hasLog || (useVbe && useBrowser) ? '' : logHtml(log, useVbe ? { sheetsOnly: true } : { excelOnly: useBrowser });
   // openTab="added" … 実行後に、増えたシートを選んだ状態にする（シートをコピーしたまま終わるマクロ）。
   const openAdded = attrs.openTab === 'added' ? ' data-open-added' : '';
-  const stage = `<div class="sheetdemo__stage">${html}${picker}${dialog}</div>`;
+  // マクロを動かすブックは .xlsm で保存している（第 2 章）ので、Excel の窓の題名も .xlsm にする。
+  const shown = useMacro ? html.replace(/(<span class="sheet__file"><span class="sheet__only--excel">[^<]*?)\.xlsx</, '$1.xlsm<') : html;
+  const stage = `<div class="sheetdemo__stage">${shown}${picker}${dialog}</div>`;
   // スプレッドシートの表示は、マクロが無くてもブラウザの枠（タブ 1 つ）に入れる。Excel 表示では枠は隠れる。
-  const body = useBrowser ? browserHtml(gasEditor, stage, sheetTitleOf(attrs)) : browserHtml('', stage, sheetTitleOf(attrs), { tabs: ['sheet'], active: 'sheet' });
+  const bookName = path.basename(String(attrs.book || 'Book1.xlsx')).replace(/\.xlsx$/i, '.xlsm');
+  const vbe = useVbe ? vbeWindowHtml(vba, bookName, immediate) : '';
+  const body = useBrowser
+    ? browserHtml(gasEditor, stage, sheetTitleOf(attrs), { vbe, bookName })
+    : browserHtml('', stage, sheetTitleOf(attrs), { tabs: ['sheet'], active: useVbe ? 'editor' : 'sheet', vbe, bookName });
   return `<figure class="sheetdemo not-content"${openAdded}>${buttons}${guide}${body}${logPanel}${cap}</figure>`;
 }
 
@@ -1633,12 +1691,87 @@ export function sheetTitleOf(attrs) {
   return path.basename(String(attrs.book)).replace(/\.[^.]+$/, '');
 }
 
+/** codeDir/vba/*.bas から、Sub <name> を持つファイルを探す。{ file, src } か null。 */
+export async function findVbaFile(codeDir, name) {
+  if (!codeDir) return null;
+  const vbaDir = path.join(codeDir, 'vba');
+  let files;
+  try {
+    files = (await readdir(vbaDir)).filter((f) => f.endsWith('.bas')).sort();
+  } catch (e) {
+    if (e.code === 'ENOENT') return null;
+    throw e;
+  }
+  const start = new RegExp(`^Sub ${escapeRe(name)}\\s*\\(`, 'mi');
+  for (const file of files) {
+    const src = await readCode(path.join(vbaDir, file));
+    if (src && start.test(src)) return { file, src };
+  }
+  return null;
+}
+
+/**
+ * Excel のデモで、Excel の窓とは別に出す VBE の窓。モジュールのコードを出し、
+ * 実行したいマクロの中をクリック → ▶（F5）で実行する（本物の VBE と同じ動かし方）。
+ * 行には、その行が入っている Sub の名前（data-sub）を付ける。切り替えは .gbrowser[data-pane]（sheet-client.js）。
+ */
+function vbeWindowHtml(vba, bookName, immediate = '') {
+  const module = vba ? path.basename(vba.file, '.bas') : 'Module1';
+  const book = escapeHtml(bookName);
+  let sub = '';
+  const lines = (vba ? vba.src.replace(/\s+$/, '') : '')
+    .split('\n')
+    .map((l) => {
+      const start = l.match(/^Sub (\w+)\s*\(/i);
+      if (start) sub = start[1];
+      const attrs = (start ? ` data-function="${escapeHtml(sub)}"` : '') + (sub ? ` data-sub="${escapeHtml(sub)}"` : '');
+      const html = `<div class="ddemo__line xvbe__line"${attrs}><span class="ddemo__gutter" aria-hidden="true"></span><span class="ddemo__text">${highlightVba(l) || ' '}</span></div>`;
+      if (/^End Sub\b/i.test(l)) sub = '';
+      return html;
+    })
+    .join('');
+  const menus = ['ファイル', '編集', '表示', '挿入', '書式', 'デバッグ', '実行', 'ツール', 'アドイン', 'ウィンドウ', 'ヘルプ'].map((t) => `<span>${t}</span>`).join('');
+  return (
+    `<div class="xvbe sheet__only--excel">` +
+    `<div class="ddemo__app ddemo__vbe">` +
+    `<div class="ddemo__vbe-title">Microsoft Visual Basic for Applications - ${book} - [${escapeHtml(module)} (コード)]</div>` +
+    `<div class="ddemo__vbe-menu" aria-hidden="true">${menus}</div>` +
+    `<div class="ddemo__vbe-toolbar">` +
+    `<button type="button" class="ddemo__tool sheetdemo__vbe-run" title="Sub/ユーザー フォームの実行 (F5)"><span class="ddemo__icon ddemo__icon--run" aria-hidden="true">▶</span>実行</button>` +
+    `<span class="ddemo__tool is-disabled" aria-hidden="true"><span class="ddemo__icon">❚❚</span>中断</span>` +
+    `<span class="ddemo__tool is-disabled" aria-hidden="true"><span class="ddemo__icon">■</span>リセット</span>` +
+    `</div>` +
+    `<div class="vdemo__body xvbe__body">` +
+    `<div class="vdemo__project"><div class="ddemo__panel-title">プロジェクト - VBAProject</div>` +
+    `<ul class="vdemo__tree"><li class="vdemo__node vdemo__node--project">VBAProject (${book})` +
+    `<ul><li class="vdemo__node vdemo__node--folder">標準モジュール<ul><li class="vdemo__node vdemo__node--module is-selected">${escapeHtml(module)}</li></ul></li></ul></li></ul></div>` +
+    `<div class="vdemo__right"><div class="ddemo__vbe-window vdemo__window">` +
+    `<div class="ddemo__vbe-wintitle">${book} - ${escapeHtml(module)} (コード)</div>` +
+    `<div class="ddemo__vbe-procs" aria-hidden="true"><span>(General)</span><span class="xvbe__proc">(Declarations)</span></div>` +
+    `<div class="ddemo__code vdemo__code xvbe__code" tabindex="0" role="region" aria-label="${escapeHtml(module)} のコード">${lines}</div>` +
+    `</div>${immediate}</div></div></div></div>`
+  );
+}
+
+/** Excel の 2 つの窓（Excel ／ VBE）を切り替えるバー。GAS のブラウザのタブと同じく data-pane で切り替える。 */
+function excelDeskHtml(bookName, active) {
+  const win = (pane, cls, title) =>
+    `<button type="button" class="gbrowser__tab xdesk__win${pane === active ? ' is-active' : ''}" data-pane="${pane}" aria-pressed="${pane === active}" title="${escapeHtml(title)}">` +
+    `<span class="xdesk__icon xdesk__icon--${cls}" aria-hidden="true"></span><span class="xdesk__title">${escapeHtml(title)}</span></button>`;
+  return (
+    `<div class="xdesk sheet__only--excel" role="group" aria-label="ウィンドウ">` +
+    win('sheet', 'excel', `${bookName} - Excel`) +
+    win('editor', 'vbe', 'Microsoft Visual Basic for Applications') +
+    `</div>`
+  );
+}
+
 /**
  * 2 つのタブを持つブラウザの枠。Excel 表示では枠もエディタも隠し、シート（stage）だけを出す。
  * どちらのタブを出すかは .gbrowser の data-pane（sheet-client.js が切り替える）。
  * 左の信号機（macOS）と右のウィンドウボタン（Windows）は両方描き、<html data-os> で片方だけ出す（gbrowser.css）。
  */
-export function browserHtml(editor, stage, sheetTitle, { tabs = ['sheet', 'editor'], active = 'editor' } = {}) {
+export function browserHtml(editor, stage, sheetTitle, { tabs = ['sheet', 'editor'], active = 'editor', vbe = '', bookName = '' } = {}) {
   const tab = (pane, cls, title, active) =>
     `<button type="button" class="gbrowser__tab${active ? ' is-active' : ''}" data-pane="${pane}" aria-pressed="${active}" title="${escapeHtml(title)}">` +
     `<span class="gbrowser__favicon gbrowser__favicon--${cls}" aria-hidden="true"></span>` +
@@ -1667,6 +1800,7 @@ export function browserHtml(editor, stage, sheetTitle, { tabs = ['sheet', 'edito
     `</span>` +
     `</div>` +
     `</div>` +
+    (vbe ? excelDeskHtml(bookName, active) + vbe : '') +
     editor +
     stage +
     `</div>`

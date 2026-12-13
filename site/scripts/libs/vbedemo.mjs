@@ -34,8 +34,11 @@
 import path from 'node:path';
 import {
   escapeHtml, extractVba, extractGas, inlineHtml, codeDirFor, readCode, sheetHtml, excelRibbonHtml,
-  browserHtml, gasEditorHtml, findGasFile, dialogHtml, gasNameOf,
+  browserHtml, gasEditorHtml, findGasFile, dialogHtml, gasNameOf, highlightVba,
 } from './sheets.mjs';
+
+// ::tree の VBE 表示（project-diff.mjs）がここから読む。
+export { highlightVba };
 
 export const VBEDEMO_OPEN_RE = /^::::(vbedemo|gasdemo)(?:\[([^\]]*)\])?(?:\{([^}]*)\})?\s*$/;
 const CLOSE_RE = /^::::\s*$/;
@@ -55,29 +58,6 @@ const GAS_ACTIONS = {
   run: { label: '▶ 実行', title: '関数を選んで「▶ 実行」。結果（小窓）はスプレッドシートのタブに出る' },
 };
 
-const VBA_KEYWORDS = new Set(
-  ('Option Explicit Sub End Function Dim As Long Integer String Double Date Boolean Variant Worksheet Range ' +
-    'For To Step Next If Then Else ElseIf Each In Set Nothing True False Do Loop While Wend Until With Exit ' +
-    'Const Private Public And Or Not Call ByVal ByRef Debug Print Stop')
-    .split(' '),
-);
-const VBA_TOKEN_RE = /("(?:[^"]|"")*")|('.*$)|\b([A-Za-z_]\w*)\b/g;
-
-export function highlightVba(line) {
-  let out = '';
-  let last = 0;
-  for (const m of line.matchAll(VBA_TOKEN_RE)) {
-    let cls = null;
-    if (m[1]) cls = 'string';
-    else if (m[2]) cls = 'comment';
-    else cls = VBA_KEYWORDS.has(m[3]) ? 'keyword' : null;
-    if (!cls) continue;
-    out += escapeHtml(line.slice(last, m.index));
-    out += `<span class="ddemo__tok--${cls}">${escapeHtml(m[0])}</span>`;
-    last = m.index + m[0].length;
-  }
-  return out + escapeHtml(line.slice(last));
-}
 
 function parseSteps(lines, where) {
   const steps = [];

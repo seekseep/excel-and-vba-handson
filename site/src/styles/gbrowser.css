@@ -743,3 +743,173 @@ button.gbrowser__btn:disabled {
 .ddemo__gas-toolbar > * {
   flex: none;
 }
+
+
+/* ---- Excel の 2 つの窓（Excel ／ VBE、libs/sheets.mjs の excelDeskHtml・vbeWindowHtml） ----
+   Excel 表示では、タスクバーのようなバーで「Excel の窓」と「VBE の窓」を切り替える。
+   どちらを出すかはスプレッドシートと同じく .gbrowser[data-pane]（editor = VBE）。 */
+:root:not([data-platform='sheets']) .gbrowser:has(> .xvbe)[data-pane='editor'] > .sheetdemo__stage,
+.gbrowser[data-pane='sheet'] > .xvbe {
+  display: none;
+}
+
+.xdesk {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 6px;
+  padding: 4px;
+  border-radius: 8px;
+  background: #e8ebef;
+  color-scheme: light;
+}
+
+.xdesk__win {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 5px 10px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: #1f1f1f;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.xdesk__win:hover {
+  background: rgb(255 255 255 / 0.6);
+}
+
+.xdesk__win.is-active {
+  border-color: #c4c9d0;
+  background: #fff;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.08);
+}
+
+.xdesk__title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.xdesk__icon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 3px;
+}
+
+.xdesk__icon--excel {
+  background: #107c41 linear-gradient(135deg, transparent 45%, rgb(255 255 255 / 0.85) 46% 54%, transparent 55%), linear-gradient(45deg, transparent 45%, rgb(255 255 255 / 0.85) 46% 54%, transparent 55%);
+  background-color: #107c41;
+}
+
+.xdesk__icon--vbe {
+  background: #6b4fbb;
+  position: relative;
+}
+
+.xdesk__icon--vbe::after {
+  content: '</>';
+  position: absolute;
+  inset: 0;
+  color: #fff;
+  font: 700 8px/18px ui-monospace, Menlo, Consolas, monospace;
+  text-align: center;
+}
+
+.xvbe__line {
+  cursor: text;
+}
+
+.xvbe__line.is-caret > .ddemo__text {
+  box-shadow: inset 2px 0 0 #000;
+  background: rgb(0 120 215 / 0.08);
+}
+
+.xvbe__code {
+  max-height: 26rem;
+  overflow: auto;
+}
+
+.xvbe .sheetdemo__vbe-run {
+  cursor: pointer;
+}
+
+/* 次に押すところ（Excel の窓と VBE の窓）。ほかの案内と同じ見た目。 */
+.sheetdemo .is-xguide {
+  outline: 2px solid #f0a020;
+  outline-offset: 1px;
+  animation: sheetdemo-guide 1.4s ease-in-out infinite;
+}
+
+.sheetdemo .xvbe__line.is-xguide {
+  outline-offset: -2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheetdemo .is-xguide {
+    animation: none;
+  }
+}
+
+
+/* ---- 全画面: どのデモも、画面の高さいっぱいまで窓を伸ばし、コード欄が残りの高さを使う ---- */
+:is(.sheetdemo:fullscreen, .sheetdemo.is-fullscreen) > :is(.gbrowser, .ddemo__stage, .vdemo__stage),
+:is(.sheetdemo:fullscreen, .sheetdemo.is-fullscreen) .ddemo__stage > .gbrowser {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* 中の窓（VBE ／ Excel ／ Apps Script）。見えている方だけが伸びる（隠れた方は display: none のまま）。 */
+:is(.sheetdemo:fullscreen, .sheetdemo.is-fullscreen) :is(.xvbe, .ddemo__stage > .ddemo__app, .gbrowser > .ddemo__app, .vdemo__stage > .vdemo__vbe, .vdemo__stage > .vdemo__excel) {
+  flex: 1;
+  min-height: 0;
+}
+
+:is(.sheetdemo:fullscreen, .sheetdemo.is-fullscreen) :is(.xvbe, .ddemo__app, .vdemo__excel, .vdemo__right, .ddemo__vbe-window, .ddemo__gas-left) {
+  display: flex;
+  flex-direction: column;
+}
+
+:is(.sheetdemo:fullscreen, .sheetdemo.is-fullscreen) .xvbe > .ddemo__app,
+:is(.sheetdemo:fullscreen, .sheetdemo.is-fullscreen) :is(.vdemo__body, .ddemo__vbe-window, .ddemo__gas-main, .vdemo__excel > .sheet) {
+  flex: 1;
+  min-height: 0;
+}
+
+:is(.sheetdemo:fullscreen, .sheetdemo.is-fullscreen) :is(.ddemo__code, .xvbe__code, .vdemo__code) {
+  flex: 1;
+  max-height: none;
+  min-height: 0;
+}
+
+:is(.sheetdemo:fullscreen, .sheetdemo.is-fullscreen) .ddemo__gas-left {
+  min-height: 0;
+}
+
+:is(.sheetdemo:fullscreen, .sheetdemo.is-fullscreen) .xvbe__immediate .sheetdemo__log-body {
+  max-height: 12rem;
+  overflow: auto;
+}
+
+/* ---- VBE の窓の中のイミディエイト（コードの下） ---- */
+.xvbe__immediate {
+  margin: 0.4rem 0 0;
+  border-color: #a8a8a8;
+  border-radius: 0;
+}
+
+.xvbe__immediate .sheetdemo__log-title {
+  background: #dfe6f2;
+  color: #1f1f1f;
+  font-weight: 400;
+}
+
+/* デバッガーのデモでは、Excel 表示のときブラウザの枠（中身はスプレッドシート用だけ）ごと隠す。 */
+:root:not([data-platform='sheets']) .ddemo__stage > .gbrowser:not(.is-sheets .gbrowser) {
+  display: none;
+}
