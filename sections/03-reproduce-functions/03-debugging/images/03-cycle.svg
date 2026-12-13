@@ -4,13 +4,13 @@
 <text x="500" y="44" text-anchor="middle" font-size="29.166666666666664" fill="#0f172a" font-weight="700">原因の探し方：4 つの手順をくり返す</text>
 <rect x="90" y="80" width="330" height="120" rx="16" fill="#fef9c3" stroke="#f59e0b" stroke-width="2.0"/>
 <text x="255" y="120" text-anchor="middle" font-size="23.61111111111111" fill="#475569" font-weight="600">① ずれを確かめる</text>
-<text x="255" y="154" text-anchor="middle" font-size="20.833333333333332" fill="#475569" font-weight="400"><tspan x="255" dy="0">期待（関数 68,580）と</tspan><tspan x="255" dy="30.2083">結果（VBA 67,330）の差は 1,250</tspan></text>
+<text x="255" y="154" text-anchor="middle" font-size="20.833333333333332" fill="#475569" font-weight="400"><tspan x="255" dy="0">期待（4 人の平均 75 点）と</tspan><tspan x="255" dy="30.2083">結果（60 点）が違う</tspan></text>
 <rect x="580" y="80" width="330" height="120" rx="16" fill="#dbeafe" stroke="#3b82f6" stroke-width="2.0"/>
 <text x="745" y="120" text-anchor="middle" font-size="23.61111111111111" fill="#475569" font-weight="600">② 怪しいところで止める</text>
-<text x="745" y="154" text-anchor="middle" font-size="20.833333333333332" fill="#475569" font-weight="400"><tspan x="745" dy="0">合計を足している行に</tspan><tspan x="745" dy="30.2083">ブレークポイント</tspan></text>
+<text x="745" y="154" text-anchor="middle" font-size="20.833333333333332" fill="#475569" font-weight="400"><tspan x="745" dy="0">くり返しの中の If の行に</tspan><tspan x="745" dy="30.2083">ブレークポイント</tspan></text>
 <rect x="580" y="280" width="330" height="120" rx="16" fill="#dcfce7" stroke="#22c55e" stroke-width="2.0"/>
 <text x="745" y="320" text-anchor="middle" font-size="23.61111111111111" fill="#475569" font-weight="600">③ 比べながら進める</text>
-<text x="745" y="354" text-anchor="middle" font-size="20.833333333333332" fill="#475569" font-weight="400"><tspan x="745" dy="0">変数を見て 1 行ずつ。</tspan><tspan x="745" dy="30.2083">正しく動くときとどこから違うか</tspan></text>
+<text x="745" y="354" text-anchor="middle" font-size="20.833333333333332" fill="#475569" font-weight="400"><tspan x="745" dy="0">変数を見て 1 行ずつ。</tspan><tspan x="745" dy="30.2083">思っていた値とどこから違うか</tspan></text>
 <rect x="90" y="280" width="330" height="120" rx="16" fill="#ede9fe" stroke="#8b5cf6" stroke-width="2.0"/>
 <text x="255" y="320" text-anchor="middle" font-size="23.61111111111111" fill="#475569" font-weight="600">④ 直して確かめる</text>
 <text x="255" y="354" text-anchor="middle" font-size="20.833333333333332" fill="#475569" font-weight="400"><tspan x="255" dy="0">直したらもう一度実行して、</tspan><tspan x="255" dy="30.2083">期待どおりになるか見る</tspan></text>

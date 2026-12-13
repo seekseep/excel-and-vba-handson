@@ -9,13 +9,7 @@
     "done": "1geF81VSmJLdp2LGM6gfvxQ7a4kLoVan48OirxWjmhK4",
     "script": "1BOnOGAbWSlEMqxHGbrbxFiPBGEwnBDKQDqy9T-Dmwo2XQgdfNEaO2Nzm"
   },
-  "03-reproduce-functions/03-debugger-intro": {
-    "start": "1z-QZaUUQE16eX5DWR6dNH4ugcjYTKyGj-4cBWq3RmTo",
-    "done": "199gQNf68azX2U3EO7vrhv0e75uSMnqK3EQPV39UBlTo",
-    "script": "1jXEyx9OGrCHRAQ6hfMp4eP88x2T1Xl2KxX1bypDxU-38baE6QkRQHvs_"
-  },
-  "03-reproduce-functions/04-debugging": {
-    "start": "1ssaMrkA0wsYOUzuXTzQl3EZTdRSflofPXEPet7Lllt0",
+  "03-reproduce-functions/03-debugging": {
     "done": "1o7HVEcTTX9ekIgz4Id3JLWlWxI1xwtsaITS4WbZ-j-0",
     "script": "1Sc7p0yLy4soBDtcooVPpIzapYKqcvgCG72GiMKozwV0M14TZS3tBwdxJ"
   },
