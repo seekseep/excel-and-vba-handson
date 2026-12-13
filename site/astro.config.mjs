@@ -192,9 +192,9 @@ export default defineConfig({
         },
         // Starlight v0.39+ では autogenerate を items 配列に入れる（label と autogenerate を同階層に書けない）。
         // 章（セクション）を追加したらここに足す。
-        { label: '1. そのExcel作業、本当に手作業が必要？', items: [{ autogenerate: { directory: '01-why-automate' } }] },
-        { label: '2. はじめてのマクロを動かそう', items: [{ autogenerate: { directory: '02-first-macro' } }] },
-        { label: '3. Excel関数をVBAで再現しよう', items: [{ autogenerate: { directory: '03-reproduce-functions' } }] },
+        { label: '1. その手作業は必要？', items: [{ autogenerate: { directory: '01-why-automate' } }] },
+        { label: '2. 初めてのマクロ', items: [{ autogenerate: { directory: '02-first-macro' } }] },
+        { label: '3. 関数をマクロで再現', items: [{ autogenerate: { directory: '03-reproduce-functions' } }] },
         { label: '4. VBAだからできること', items: [{ autogenerate: { directory: '04-what-vba-can-do' } }] },
         { label: '5. ボタンひとつで請求書を作ろう', items: [{ autogenerate: { directory: '05-invoice-button' } }] },
         { label: '6. 扱いやすい表を作ろう', items: [{ autogenerate: { directory: '06-table-design' } }] },
