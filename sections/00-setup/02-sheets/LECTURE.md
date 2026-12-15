@@ -28,7 +28,14 @@ Google スプレッドシートでは、VBA の代わりに **Google Apps Script
 
 スプレッドシートのメニューで「拡張機能」→ **Apps Script** を押すと、新しいタブでエディタが開きます。このスクリプトはいま開いているスプレッドシートに紐づいていて、そのシートを読み書きできます。エディタの `コード.gs` に入っている `function myFunction() { }` を消して、教材のコードを貼り付けます。
 
-![スプレッドシートのタブで「拡張機能」→「Apps Script」を押すと、Apps Script エディタが新しいタブで開く。エディタでコードを書き、関数を選んで ▶ 実行すると、結果（小窓やセルの値）はスプレッドシートのタブに出る](./images/02-two-tabs.svg)
+::::gasdemo[「拡張機能」→「Apps Script」でエディタを開き、書いて ▶ 実行すると、結果はスプレッドシートのタブに出る]{src="02-first-macro/01-hello-macro" code="FirstMacro" macro="Hello"}
+open:
+  エディタは新しいタブで開きます。上の 2 つのタブで、スプレッドシートとエディタを行き来できます。
+type:
+  `function myFunction() { }` を消して、教材のコードを貼り付けます。
+run: こんにちは、Apps Script！
+  結果（小窓やセルの値）は、スプレッドシートのタブに出ます。
+::::
 
 - [Google Apps Script の概要（Google for Developers）](https://developers.google.com/apps-script/overview?hl=ja)
 - [コンテナにバインドされたスクリプト（Google for Developers）](https://developers.google.com/apps-script/guides/bound?hl=ja) … スプレッドシートに紐づいたスクリプトの仕組み

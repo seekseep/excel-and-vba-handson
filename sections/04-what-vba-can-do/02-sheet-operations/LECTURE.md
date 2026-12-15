@@ -14,11 +14,11 @@ title: シートとファイルを操作する
 [サンプルのスプレッドシートをコピー](./done-spreadsheet)
 :::
 
-どちらのブックにもデモのコードが入っています。Excel では「開発」→「マクロ」から、スプレッドシートでは Apps Script エディタから実行します。
+デモのコードが入っているので、:excel[VBE（:kbd[Alt+F11]）で左の一覧の `ObjectDemo` をダブルクリックし、マクロの中をクリックして **▶** で]:sheets[Apps Script エディタから]実行します。
 
 ## デモ 1: 表を飾る（`DecorateSales`）
 
-見出しに色を付け、表に罫線を引き、金額が 5,000 円以上のセルを赤い太字にします。
+見出しに色を付け、表に罫線を引き、金額が 5,000 円以上のセルを赤字にします。
 
 :::::platform
 ::::excel
@@ -30,7 +30,6 @@ salesSheet.Range("A1:F" & lastRow).Borders.LineStyle = xlContinuous
 For i = 2 To lastRow
     If salesSheet.Cells(i, 6).Value >= 5000 Then
         salesSheet.Cells(i, 6).Font.Color = RGB(192, 0, 0)
-        salesSheet.Cells(i, 6).Font.Bold = True
     End If
 Next i
 ```
@@ -45,7 +44,7 @@ salesSheet.getRange('A1:F' + lastRow).setBorder(true, true, true, true, true, tr
 for (let i = 2; i <= lastRow; i++) {
   const cell = salesSheet.getRange(i, 6);
   if (cell.getValue() >= 5000) {
-    cell.setFontColor('#c00000').setFontWeight('bold');
+    cell.setFontColor('#c00000');
   }
 }
 ```
@@ -58,21 +57,21 @@ for (let i = 2; i <= lastRow; i++) {
 
 :::::platform
 ::::excel
-「開発」タブ →「マクロ」で `DecorateSales` を選んで「実行」を押します。
+VBE で `DecorateSales` の中をクリックし、ツールバーの **▶**（Sub/ユーザー フォームの実行）を押します。
 ::::
 ::::sheets
 Apps Script エディタの関数の選択欄で `decorateSales` を選び、「▶ 実行」を押します。
 ::::
 :::::
 
-::::sheetdemo[DecorateSales を実行すると、見出しに色が付き、罫線が引かれ、5,000 円以上の金額が赤い太字になる]{book="book/sales.xlsx" sheet="売上" macro="DecorateSales" macros="ShowObjects,DecorateSales,SplitByCustomer,DeleteDemoSheets,SaveBackup"}
+::::sheetdemo[DecorateSales を実行すると、見出しに色が付き、罫線が引かれ、5,000 円以上の金額が赤字になる]{book="book/sales.xlsx" sheet="売上" macro="DecorateSales" macros="ShowObjects,DecorateSales,SplitByCustomer,DeleteDemoSheets,SaveBackup"}
 style A1:F1 = background #1f4e79, color #ffffff
 style A1:F31 = border
-style F7 = color #c00000, bold
-style F12 = color #c00000, bold
-style F15 = color #c00000, bold
-style F17 = color #c00000, bold
-style F19 = color #c00000, bold
+style F7 = color #c00000
+style F12 = color #c00000
+style F15 = color #c00000
+style F17 = color #c00000
+style F19 = color #c00000
 ::::
 
 :::notice[それ、条件付き書式でもできます]
@@ -137,7 +136,7 @@ for (let c = 5; c <= 9; c++) {
 
 :::::platform
 ::::excel
-「開発」タブ →「マクロ」で `SplitByCustomer` を選んで「実行」を押します。
+VBE で `SplitByCustomer` の中をクリックし、ツールバーの **▶**（Sub/ユーザー フォームの実行）を押します。
 ::::
 ::::sheets
 Apps Script エディタの関数の選択欄で `splitByCustomer` を選び、「▶ 実行」を押します。
@@ -221,7 +220,7 @@ for (const sheet of ss.getSheets()) {
 
 :::::platform
 ::::excel
-「開発」タブ →「マクロ」で `DeleteDemoSheets` を選んで「実行」を押します。
+VBE で `DeleteDemoSheets` の中をクリックし、ツールバーの **▶**（Sub/ユーザー フォームの実行）を押します。
 ::::
 ::::sheets
 Apps Script エディタの関数の選択欄で `deleteDemoSheets` を選び、「▶ 実行」を押します。
@@ -267,7 +266,7 @@ DriveApp.getFileById(ss.getId()).makeCopy('売上_バックアップ_' + stamp);
 
 :::::platform
 ::::excel
-「開発」タブ →「マクロ」で `SaveBackup` を選んで「実行」を押します。
+VBE で `SaveBackup` の中をクリックし、ツールバーの **▶**（Sub/ユーザー フォームの実行）を押します。
 ::::
 ::::sheets
 Apps Script エディタの関数の選択欄で `saveBackup` を選び、「▶ 実行」を押します。
@@ -290,7 +289,7 @@ msgbox.sheets = 売上_バックアップ_20261031_180000 をドライブに保�
 | 宛名を書く | `Range(...).Value` | 2 |
 | その顧客の明細だけを書き写す | `For` と `If` | 3・4 |
 | PDF にする | シートの `.ExportAsFixedFormat` | 5 |
-| ボタン（メニュー）で実行する | ボタンへのマクロの登録（GAS は `onOpen` のメニュー） | 5 |
+| ボタン（メニュー）で実行する | :excel[ボタンへのマクロの登録]:sheets[`onOpen` で作るメニュー] | 5 |
 
 ## どの道具を使うか
 
@@ -310,9 +309,9 @@ VBA は強力ですが、関数や標準の機能で済むなら、そのほう�
 
 :::faq
 
-### `DeleteDemoSheets` で消したシートを元に戻せますか？
+### デモで消したシートを元に戻せますか？
 
-戻せません。試す前にブックを保存しておけば、保存せずに閉じて開き直すことで戻せます（スプレッドシートは「ファイル」→「変更履歴」から）。
+:excel[マクロでは戻せません。試す前にブックを保存しておけば、保存せずに閉じて開き直すことで戻せます。]:sheets[「ファイル」→「変更履歴」から、消す前の版に戻せます。]
 
 ### シートがもうあるかどうかを確かめてから作ることはできますか？
 

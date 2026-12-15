@@ -4,7 +4,7 @@
    Excel 表示では枠もエディタも隠れ（sheet__only--sheets）、中のシートだけが今までどおり出る。
    本物の画面に合わせ、ダークモードでも中身は明るい色のままにする。 */
 
-:root[data-platform='sheets'] .gbrowser {
+:is(:root[data-platform='sheets'], .is-sheets) .gbrowser {
   --g-blue: #0b57d0;
   --g-text: #1f1f1f;
   --g-sub: #444746;
@@ -26,13 +26,13 @@
 }
 
 /* エディタのタブを開いているときはシートを隠し、シートのタブではエディタを隠す。 */
-:root[data-platform='sheets'] .gbrowser[data-pane='editor'] > .sheetdemo__stage,
+:is(:root[data-platform='sheets'], .is-sheets) .gbrowser[data-pane='editor'] > .sheetdemo__stage,
 .gbrowser[data-pane='sheet'] > .gbrowser__editor {
   display: none;
 }
 
 /* 枠の中のシートは、枠と二重にならないよう縁を消す。 */
-:root[data-platform='sheets'] .gbrowser .sheet {
+:is(:root[data-platform='sheets'], .is-sheets) .gbrowser .sheet {
   border: 0;
   border-radius: 0;
 }
@@ -555,11 +555,11 @@ button.gbrowser__btn:disabled {
 /* ---- スプレッドシートの alert（Material 3 のダイアログ） ----
    sheet.css の .sheetdemo__dialog-box--sheets を上書きする。メニューから動かすデモ（5-3）にも効く。 */
 
-:root[data-platform='sheets'] .sheetdemo__dialog {
+:is(:root[data-platform='sheets'], .is-sheets) .sheetdemo__dialog {
   background: rgb(60 64 67 / 0.45);
 }
 
-:root[data-platform='sheets'] .sheetdemo__dialog-box--sheets {
+:is(:root[data-platform='sheets'], .is-sheets) .sheetdemo__dialog-box--sheets {
   min-width: 17rem;
   padding: 1.5rem 1.5rem 1.1rem;
   border-radius: 28px;
@@ -567,17 +567,17 @@ button.gbrowser__btn:disabled {
   font-family: 'Google Sans', Roboto, Arial, 'Hiragino Sans', 'Noto Sans JP', sans-serif;
 }
 
-:root[data-platform='sheets'] .sheetdemo__dialog-box--sheets .sheetdemo__dialog-text {
+:is(:root[data-platform='sheets'], .is-sheets) .sheetdemo__dialog-box--sheets .sheetdemo__dialog-text {
   padding: 0 0 1.4rem;
   color: #1f1f1f;
   font-size: 14px;
 }
 
-:root[data-platform='sheets'] .sheetdemo__dialog-box--sheets .sheetdemo__dialog-actions {
+:is(:root[data-platform='sheets'], .is-sheets) .sheetdemo__dialog-box--sheets .sheetdemo__dialog-actions {
   padding: 0;
 }
 
-:root[data-platform='sheets'] .sheetdemo__dialog-box--sheets .sheetdemo__dialog-ok {
+:is(:root[data-platform='sheets'], .is-sheets) .sheetdemo__dialog-box--sheets .sheetdemo__dialog-ok {
   min-width: 4.5rem;
   padding: 0.55rem 1.2rem;
   border: 0;
@@ -587,12 +587,12 @@ button.gbrowser__btn:disabled {
   font-weight: 500;
 }
 
-:root[data-platform='sheets'] .sheetdemo__dialog-box--sheets .sheetdemo__dialog-ok:hover {
+:is(:root[data-platform='sheets'], .is-sheets) .sheetdemo__dialog-box--sheets .sheetdemo__dialog-ok:hover {
   background: rgb(11 87 208 / 0.08);
 }
 
 /* 本物は開いた時点で OK にフォーカスがあり、濃い青の輪が出ている。 */
-:root[data-platform='sheets'] .sheetdemo__dialog-box--sheets .sheetdemo__dialog-ok:focus {
+:is(:root[data-platform='sheets'], .is-sheets) .sheetdemo__dialog-box--sheets .sheetdemo__dialog-ok:focus {
   outline: 3px solid #0b57d0;
   outline-offset: 0;
 }
@@ -668,4 +668,248 @@ button.gbrowser__btn:disabled {
     gap: 0.4rem;
     padding-inline: 0.6rem;
   }
+}
+
+/* ---- Apps Script エディタを本物（Monaco）に寄せる ---- */
+.gbrowser__files-tools {
+  display: inline-flex;
+  gap: 0.5rem;
+}
+.gbrowser__file.is-active {
+  box-shadow: inset 4px 0 0 var(--g-blue);
+  background: #f0f4f9;
+  color: var(--g-text);
+}
+.gbrowser__tool {
+  color: var(--g-sub);
+}
+.gbrowser__select-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+.gbrowser .gbrowser__select-wrap .sheetdemo__gas-select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-inline-end: 1.6rem;
+}
+.gbrowser svg.gbrowser__select-arrow {
+  position: absolute;
+  right: 0.2rem;
+  pointer-events: none;
+}
+.gbrowser__code {
+  background: #f8fafd;
+}
+
+/* 文字の色（本物のエディタの明るいテーマ）と、括弧の組の色分け、インデントのガイド。
+   スプレッドシートのデモ（gbrowser）とデバッガーのデモ（ddemo）の両方で使う。 */
+.gbrowser__tok--keyword {
+  color: #0000ff;
+}
+.gbrowser__tok--string {
+  color: #a31515;
+}
+.gbrowser__tok--comment {
+  color: #008000;
+}
+.gbrowser__tok--number {
+  color: #098658;
+}
+.gbrowser__tok--global {
+  color: #e3116c;
+}
+.gbrowser__tok--bracket0 {
+  color: #0431fa;
+}
+.gbrowser__tok--bracket1 {
+  color: #319331;
+}
+.gbrowser__tok--bracket2 {
+  color: #7b3814;
+}
+.gbrowser__ind {
+  box-shadow: inset 1px 0 0 #d3d3d3;
+}
+
+/* 本物と同じく、ツールバーは 1 行に並べ、入りきらない分は右端で切る */
+.gbrowser__toolbar,
+.ddemo__gas-toolbar {
+  flex-wrap: nowrap;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.gbrowser__toolbar > *,
+.ddemo__gas-toolbar > * {
+  flex: none;
+}
+
+
+/* ---- Excel の 2 つの窓（Excel ／ VBE、libs/sheets.mjs の excelDeskHtml・vbeWindowHtml） ----
+   Excel 表示では、タスクバーのようなバーで「Excel の窓」と「VBE の窓」を切り替える。
+   どちらを出すかはスプレッドシートと同じく .gbrowser[data-pane]（editor = VBE）。 */
+:root:not([data-platform='sheets']) .gbrowser:has(> .xvbe)[data-pane='editor'] > .sheetdemo__stage,
+.gbrowser[data-pane='sheet'] > .xvbe {
+  display: none;
+}
+
+.xdesk {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 6px;
+  padding: 4px;
+  border-radius: 8px;
+  background: #e8ebef;
+  color-scheme: light;
+}
+
+.xdesk__win {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 5px 10px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: #1f1f1f;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.xdesk__win:hover {
+  background: rgb(255 255 255 / 0.6);
+}
+
+.xdesk__win.is-active {
+  border-color: #c4c9d0;
+  background: #fff;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.08);
+}
+
+.xdesk__title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.xdesk__icon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 3px;
+}
+
+.xdesk__icon--excel {
+  background: #107c41 linear-gradient(135deg, transparent 45%, rgb(255 255 255 / 0.85) 46% 54%, transparent 55%), linear-gradient(45deg, transparent 45%, rgb(255 255 255 / 0.85) 46% 54%, transparent 55%);
+  background-color: #107c41;
+}
+
+.xdesk__icon--vbe {
+  background: #6b4fbb;
+  position: relative;
+}
+
+.xdesk__icon--vbe::after {
+  content: '</>';
+  position: absolute;
+  inset: 0;
+  color: #fff;
+  font: 700 8px/18px ui-monospace, Menlo, Consolas, monospace;
+  text-align: center;
+}
+
+.xvbe__line {
+  cursor: text;
+}
+
+.xvbe__line.is-caret > .ddemo__text {
+  box-shadow: inset 2px 0 0 #000;
+  background: rgb(0 120 215 / 0.08);
+}
+
+.xvbe__code {
+  max-height: 26rem;
+  overflow: auto;
+}
+
+.xvbe .sheetdemo__vbe-run {
+  cursor: pointer;
+}
+
+/* 次に押すところ（Excel の窓と VBE の窓）。ほかの案内と同じ見た目。 */
+.sheetdemo .is-xguide {
+  outline: 2px solid #f0a020;
+  outline-offset: 1px;
+  animation: sheetdemo-guide 1.4s ease-in-out infinite;
+}
+
+.sheetdemo .xvbe__line.is-xguide {
+  outline-offset: -2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheetdemo .is-xguide {
+    animation: none;
+  }
+}
+
+
+/* ---- 全画面: どのデモも、画面の高さいっぱいまで窓を伸ばし、コード欄が残りの高さを使う ---- */
+:is(.sheetdemo:fullscreen, .sheetdemo.is-fullscreen) > :is(.gbrowser, .ddemo__stage, .vdemo__stage),
+:is(.sheetdemo:fullscreen, .sheetdemo.is-fullscreen) .ddemo__stage > .gbrowser {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* 中の窓（VBE ／ Excel ／ Apps Script）。見えている方だけが伸びる（隠れた方は display: none のまま）。 */
+:is(.sheetdemo:fullscreen, .sheetdemo.is-fullscreen) :is(.xvbe, .ddemo__stage > .ddemo__app, .gbrowser > .ddemo__app, .vdemo__stage > .vdemo__vbe, .vdemo__stage > .vdemo__excel) {
+  flex: 1;
+  min-height: 0;
+}
+
+:is(.sheetdemo:fullscreen, .sheetdemo.is-fullscreen) :is(.xvbe, .ddemo__app, .vdemo__excel, .vdemo__right, .ddemo__vbe-window, .ddemo__gas-left) {
+  display: flex;
+  flex-direction: column;
+}
+
+:is(.sheetdemo:fullscreen, .sheetdemo.is-fullscreen) .xvbe > .ddemo__app,
+:is(.sheetdemo:fullscreen, .sheetdemo.is-fullscreen) :is(.vdemo__body, .ddemo__vbe-window, .ddemo__gas-main, .vdemo__excel > .sheet) {
+  flex: 1;
+  min-height: 0;
+}
+
+:is(.sheetdemo:fullscreen, .sheetdemo.is-fullscreen) :is(.ddemo__code, .xvbe__code, .vdemo__code) {
+  flex: 1;
+  max-height: none;
+  min-height: 0;
+}
+
+:is(.sheetdemo:fullscreen, .sheetdemo.is-fullscreen) .ddemo__gas-left {
+  min-height: 0;
+}
+
+:is(.sheetdemo:fullscreen, .sheetdemo.is-fullscreen) .xvbe__immediate .sheetdemo__log-body {
+  max-height: 12rem;
+  overflow: auto;
+}
+
+/* ---- VBE の窓の中のイミディエイト（コードの下） ---- */
+.xvbe__immediate {
+  margin: 0.4rem 0 0;
+  border-color: #a8a8a8;
+  border-radius: 0;
+}
+
+.xvbe__immediate .sheetdemo__log-title {
+  background: #dfe6f2;
+  color: #1f1f1f;
+  font-weight: 400;
+}
+
+/* デバッガーのデモでは、Excel 表示のときブラウザの枠（中身はスプレッドシート用だけ）ごと隠す。 */
+:root:not([data-platform='sheets']) .ddemo__stage > .gbrowser:not(.is-sheets .gbrowser) {
+  display: none;
 }

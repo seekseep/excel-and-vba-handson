@@ -535,3 +535,111 @@ button.ddemo__dbtn:hover {
     animation: none;
   }
 }
+
+/* Apps Script のデバッガのアイコン（Material Symbols） */
+.ddemo__gas svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+  flex: none;
+}
+.ddemo__gbtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+}
+.ddemo__dbtn svg {
+  width: 20px;
+  height: 20px;
+}
+.ddemo__panel-title--gas {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.ddemo__panel-icons {
+  display: inline-flex;
+  gap: 0.5rem;
+  color: #444746;
+}
+
+/* ---- Apps Script のデバッガーのデモを本物に寄せる（ファイル一覧・紫のブレークポイントと止まっている行） ---- */
+.gbrowser .ddemo__gas {
+  border: 0;
+  border-radius: 0;
+}
+.ddemo__gtool {
+  display: inline-flex;
+  padding: 0.2rem;
+  color: #444746;
+}
+.ddemo__gas-fn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.1rem;
+}
+.ddemo__gas-main {
+  grid-template-columns: minmax(0, 1fr);
+}
+@container (min-width: 40rem) {
+  .ddemo__gas-main {
+    grid-template-columns: 10rem minmax(0, 1fr);
+  }
+  .ddemo__gas-main:has(> .ddemo__debugger:not([hidden])) {
+    grid-template-columns: 10rem minmax(0, 1fr) 13rem;
+  }
+}
+@container (max-width: 39.99rem) {
+  .ddemo__gas-files {
+    display: none;
+  }
+}
+.ddemo__gas-files {
+  border-right: 1px solid var(--dd-line);
+  color: #444746;
+}
+.ddemo__gas-files-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 0.8rem;
+  border-bottom: 1px solid var(--dd-line);
+  font-weight: 500;
+}
+.ddemo__gas-files-head span {
+  display: inline-flex;
+  gap: 0.4rem;
+}
+.ddemo__gas-files-item {
+  padding: 0.45rem 0.8rem;
+  border-bottom: 1px solid var(--dd-line);
+}
+.ddemo__gas-files-item.is-active {
+  box-shadow: inset 4px 0 0 #0b57d0;
+  background: #f0f4f9;
+  color: #1f1f1f;
+}
+.ddemo__gas .ddemo__code {
+  background: #f8fafd;
+}
+.ddemo__gas {
+  --dd-bp: #7b2cbf;
+}
+.ddemo__gas .ddemo__line.is-current {
+  background: #e7dcf5;
+}
+.ddemo__gas .ddemo__line.is-current > .ddemo__text {
+  box-shadow: none;
+}
+/* 本物は止まっている行に矢印を出さず、行の色だけで示す */
+.ddemo__gas .ddemo__line.is-current > .ddemo__gutter::after {
+  display: none;
+}
+.ddemo__gas .ddemo__line.is-bp > .ddemo__no {
+  color: #1f1f1f;
+  font-weight: 400;
+}
+.ddemo__no {
+  padding-inline-end: 0.6rem;
+  width: 2.8em;
+}

@@ -52,7 +52,6 @@ Sub CreateInvoices()
         invoiceSheet.Range("B9").Value = total
     Next c
 
-    customerSheet.Activate
     MsgBox (lastCustomerRow - 1) & " 件の請求書を作りました"
 End Sub
 

@@ -29,6 +29,7 @@
  *
  *   ::::sheetdemo / ::::formulademo / ::sheetcode … スプレッドシートの表示。書き方は sheets.mjs を参照。
  *   ::::debugdemo … デバッガーの操作を 1 手ずつ見せる。書き方は debugdemo.mjs を参照。
+ *   ::::vbedemo … VBE の画面の動き（開く・標準モジュール・書く・実行）を 1 手ずつ見せる。vbedemo.mjs を参照。
  *   ::diff{file="..."} / ::tree … 前の節との差分・この節のディレクトリツリー。project-diff.mjs を参照。
  *                       ::diff{file="example/vba/Invoice.bas"} のように example/ から書く。
  *                       ::tree[見出し] でエディタのヘッダの文言を付けられる（この教材の拡張）。
@@ -47,6 +48,7 @@ import { assetsDownloadUrlFor, previewUrlFor } from './naming.mjs';
 import { buildDiffBlock, buildTreeBlock } from './project-diff.mjs';
 import { expandSheetSentinels } from './sheets.mjs';
 import { expandDebugSentinels } from './debugdemo.mjs';
+import { expandVbeSentinels } from './vbedemo.mjs';
 import { spreadsheetCopyUrl } from './spreadsheets.mjs';
 
 const CODEVIEW_RE = /^::codeview(?:\[([^\]]*)\])?(?:\{([^}]*)\})?\s*$/;
@@ -209,6 +211,12 @@ export async function expandSentinels(body, { lectureAbsDir, sec, lec, base, whe
     where,
     parseAttrs,
   });
+  // `::::vbedemo`（VBE の画面の動きを 1 手ずつ見せる）は vbedemo.mjs で展開する。
+  body = await expandVbeSentinels(body, {
+    lectureAbsDir: inLecture ? lectureAbsDir : path.join(ROOT, 'sections', '_', '_'),
+    where,
+    parseAttrs,
+  });
   // `::::debugdemo`（デバッガーの操作を 1 手ずつ見せる）は debugdemo.mjs で展開する。
   body = await expandDebugSentinels(body, {
     lectureAbsDir: inLecture ? lectureAbsDir : path.join(ROOT, 'sections', '_', '_'),
@@ -257,10 +265,16 @@ export async function expandSentinels(body, { lectureAbsDir, sec, lec, base, whe
         label: tr[1] ? tr[1].trim() : '',
         // ::codeview と同じく、節を終えた状態のブックとスプレッドシートのボタンをヘッダに付ける。
         bookUrl: bookUrl(base, await doneBookOf(sec, lec)),
+        book: await doneBookOf(sec, lec),
         sheetUrl: await spreadsheetCopyUrl(sec, lec, 'done'),
       });
       if (block) out.push(block);
-      else console.warn(`[sentinels] ::tree but no project files in ${where} (skipped)`);
+      else {
+        // 中身が無いときは、直前の見出し（「この節を終えたときのディレクトリ」など）も出さない。
+        let k = out.length - 1;
+        while (k >= 0 && !out[k].trim()) k--;
+        if (k >= 0 && /^#{1,6}\s/.test(out[k])) out.splice(k);
+      }
       continue;
     }
     const cv = line.match(CODEVIEW_RE);

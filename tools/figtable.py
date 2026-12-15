@@ -51,8 +51,11 @@ def table(c, x, y, rows, widths, color="blue", h=32, fills=None, scale="caption"
 
 def _fit(text, size, w):
     """セルの幅に収まる字の大きさ。収まるなら size のまま、はみ出すなら縮める。"""
-    tw = text_width(text, size, bold=True)
-    return size if tw <= w - 8 else size * (w - 8) / tw
+    # 見る人の環境のフォント（Mac のヒラギノなど）は、ここで見積もる幅より広いことがある。
+    # 見積もりに 1 割ほどの余裕を持たせ、左右にも余白を取って、はみ出さないようにする。
+    tw = text_width(text, size, bold=True) * 1.12
+    room = w - 12
+    return size if tw <= room else size * room / tw
 
 
 def _cell(c, x, y, w, h, text, size, weight, bg="#ffffff"):

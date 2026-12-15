@@ -55,8 +55,9 @@ def push(key, entry):
         for f in work.iterdir():
             if f.name != ".clasp.json":
                 f.unlink() if f.is_file() else shutil.rmtree(f)
+        # 本文は、受講者のエディタにはじめからある「コード.gs」に書く前提なので、1 つだけのときはその名前で入れる
         for f in gas_files:
-            shutil.copy(f, work / f.name)
+            shutil.copy(f, work / ("コード.gs" if len(gas_files) == 1 else f.name))
         (work / "appsscript.json").write_text(json.dumps(MANIFEST, indent=2) + "\n")
         clasp("push", "--force", cwd=work)
     print(f"[push_gas] {key}: {', '.join(f.name for f in gas_files)} -> {entry['script']}")

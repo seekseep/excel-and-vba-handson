@@ -98,3 +98,93 @@
 :root[data-platform='sheets'] .platform-only--excel {
   display: none !important;
 }
+
+/* Windows ／ Mac の書き分け（remark-platform.mjs の **Windows:** / **Mac:**・:win[]・:mac[]・:kbd[]）。
+   どちらを出すかは <html data-os="windows|mac">（ナビゲーションバーの選択欄と platform-client.js）。 */
+:root:not([data-os='mac']) .os-only--mac,
+:root[data-os='mac'] .os-only--windows {
+  display: none !important;
+}
+
+.kbd kbd {
+  padding: 0.05em 0.4em;
+  border: 1px solid var(--sl-color-gray-4);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  background: var(--sl-color-gray-7, #f6f6f6);
+  font-family: var(--__sl-font-mono, ui-monospace, monospace);
+  font-size: 0.85em;
+}
+
+:root:not([data-os='mac']) .os-choice__option--windows,
+:root[data-os='mac'] .os-choice__option--mac {
+  border-color: var(--sl-color-accent);
+  background: color-mix(in srgb, var(--sl-color-accent) 10%, var(--sl-color-black));
+}
+
+:root:not([data-os='mac']) .os-choice__option--windows .platform-choice__name::after,
+:root[data-os='mac'] .os-choice__option--mac .platform-choice__name::after {
+  content: '  ✓ 選択中';
+  color: var(--sl-color-accent-high);
+  font-size: var(--sl-text-sm);
+  font-weight: 600;
+}
+
+.os-choice__label {
+  margin: 0;
+  color: var(--sl-color-gray-2);
+  font-size: var(--sl-text-sm);
+}
+
+.platform-choice__wrap .os-choice {
+  margin-top: 0.4rem;
+}
+
+/* ---- ヘッダーの「教材の環境」「パソコンの種類」のアイコン ----
+   @handsondo/starlight は選んでいる値を絵文字で出すが、ここでは Material Design Icons（@mdi/svg 7.4.47、Apache-2.0）の
+   アイコンに差し替える。色は各製品の色（Apple は文字の色）。 */
+.header label:has(option[value='excel']:checked),
+.header label:has(option[value='sheets']:checked),
+.header label:has(option[value='windows']:checked),
+.header label:has(option[value='mac']:checked) {
+  --hub-select-emoji: '' !important;
+}
+
+.header label:has(option[value='excel']:checked) > .label-icon,
+.header label:has(option[value='sheets']:checked) > .label-icon,
+.header label:has(option[value='windows']:checked) > .label-icon,
+.header label:has(option[value='mac']:checked) > .label-icon {
+  display: none;
+}
+
+.header label:has(option[value='excel']:checked)::before,
+.header label:has(option[value='sheets']:checked)::before,
+.header label:has(option[value='windows']:checked)::before,
+.header label:has(option[value='mac']:checked)::before {
+  content: '' !important;
+  width: 1.3rem;
+  height: 1.3rem;
+  background: var(--hub-select-color, currentColor);
+  -webkit-mask: var(--hub-select-icon) center / contain no-repeat;
+  mask: var(--hub-select-icon) center / contain no-repeat;
+  pointer-events: none;
+}
+
+.header label:has(option[value='excel']:checked) { --hub-select-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M21.17 3.25Q21.5 3.25 21.76 3.5 22 3.74 22 4.08V19.92Q22 20.26 21.76 20.5 21.5 20.75 21.17 20.75H7.83Q7.5 20.75 7.24 20.5 7 20.26 7 19.92V17H2.83Q2.5 17 2.24 16.76 2 16.5 2 16.17V7.83Q2 7.5 2.24 7.24 2.5 7 2.83 7H7V4.08Q7 3.74 7.24 3.5 7.5 3.25 7.83 3.25M7 13.06L8.18 15.28H9.97L8 12.06L9.93 8.89H8.22L7.13 10.9L7.09 10.96L7.06 11.03Q6.8 10.5 6.5 9.96 6.25 9.43 5.97 8.89H4.16L6.05 12.08L4 15.28H5.78M13.88 19.5V17H8.25V19.5M13.88 15.75V12.63H12V15.75M13.88 11.38V8.25H12V11.38M13.88 7V4.5H8.25V7M20.75 19.5V17H15.13V19.5M20.75 15.75V12.63H15.13V15.75M20.75 11.38V8.25H15.13V11.38M20.75 7V4.5H15.13V7Z'/%3E%3C/svg%3E"); --hub-select-color: #107c41; }
+.header label:has(option[value='sheets']:checked) { --hub-select-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M19%2C11V9H11V5H9V9H5V11H9V19H11V11H19M19%2C3C19.5%2C3 20%2C3.2 20.39%2C3.61C20.8%2C4 21%2C4.5 21%2C5V19C21%2C19.5 20.8%2C20 20.39%2C20.39C20%2C20.8 19.5%2C21 19%2C21H5C4.5%2C21 4%2C20.8 3.61%2C20.39C3.2%2C20 3%2C19.5 3%2C19V5C3%2C4.5 3.2%2C4 3.61%2C3.61C4%2C3.2 4.5%2C3 5%2C3H19Z'/%3E%3C/svg%3E"); --hub-select-color: #0f9d58; }
+.header label:has(option[value='windows']:checked) { --hub-select-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3%2C12V6.75L9%2C5.43V11.91L3%2C12M20%2C3V11.75L10%2C11.9V5.21L20%2C3M3%2C13L9%2C13.09V19.9L3%2C18.75V13M20%2C13.25V22L10%2C20.09V13.1L20%2C13.25Z'/%3E%3C/svg%3E"); --hub-select-color: #0078d4; }
+.header label:has(option[value='mac']:checked) { --hub-select-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M18.71%2C19.5C17.88%2C20.74 17%2C21.95 15.66%2C21.97C14.32%2C22 13.89%2C21.18 12.37%2C21.18C10.84%2C21.18 10.37%2C21.95 9.1%2C22C7.79%2C22.05 6.8%2C20.68 5.96%2C19.47C4.25%2C17 2.94%2C12.45 4.7%2C9.39C5.57%2C7.87 7.13%2C6.91 8.82%2C6.88C10.1%2C6.86 11.32%2C7.75 12.11%2C7.75C12.89%2C7.75 14.37%2C6.68 15.92%2C6.84C16.57%2C6.87 18.39%2C7.1 19.56%2C8.82C19.47%2C8.88 17.39%2C10.1 17.41%2C12.63C17.44%2C15.65 20.06%2C16.66 20.09%2C16.67C20.06%2C16.74 19.67%2C18.11 18.71%2C19.5M13%2C3.5C13.73%2C2.67 14.94%2C2.04 15.94%2C2C16.07%2C3.17 15.6%2C4.35 14.9%2C5.19C14.21%2C6.04 13.07%2C6.7 11.95%2C6.61C11.8%2C5.46 12.36%2C4.26 13%2C3.5Z'/%3E%3C/svg%3E"); --hub-select-color: var(--sl-color-white); }
+
+/* GitHub へのリンクも同じアイコン集（Material Design Icons の github）にそろえる。 */
+.header a[rel='me'][href*='github.com'] > svg {
+  display: none;
+}
+
+.header a[rel='me'][href*='github.com']::before {
+  content: '';
+  width: 1.3rem;
+  height: 1.3rem;
+  background: var(--sl-color-white);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12%2C2A10%2C10 0 0%2C0 2%2C12C2%2C16.42 4.87%2C20.17 8.84%2C21.5C9.34%2C21.58 9.5%2C21.27 9.5%2C21C9.5%2C20.77 9.5%2C20.14 9.5%2C19.31C6.73%2C19.91 6.14%2C17.97 6.14%2C17.97C5.68%2C16.81 5.03%2C16.5 5.03%2C16.5C4.12%2C15.88 5.1%2C15.9 5.1%2C15.9C6.1%2C15.97 6.63%2C16.93 6.63%2C16.93C7.5%2C18.45 8.97%2C18 9.54%2C17.76C9.63%2C17.11 9.89%2C16.67 10.17%2C16.42C7.95%2C16.17 5.62%2C15.31 5.62%2C11.5C5.62%2C10.39 6%2C9.5 6.65%2C8.79C6.55%2C8.54 6.2%2C7.5 6.75%2C6.15C6.75%2C6.15 7.59%2C5.88 9.5%2C7.17C10.29%2C6.95 11.15%2C6.84 12%2C6.84C12.85%2C6.84 13.71%2C6.95 14.5%2C7.17C16.41%2C5.88 17.25%2C6.15 17.25%2C6.15C17.8%2C7.5 17.45%2C8.54 17.35%2C8.79C18%2C9.5 18.38%2C10.39 18.38%2C11.5C18.38%2C15.32 16.04%2C16.16 13.81%2C16.41C14.17%2C16.72 14.5%2C17.33 14.5%2C18.26C14.5%2C19.6 14.5%2C20.68 14.5%2C21C14.5%2C21.27 14.66%2C21.59 15.17%2C21.5C19.14%2C20.16 22%2C16.42 22%2C12A10%2C10 0 0%2C0 12%2C2Z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12%2C2A10%2C10 0 0%2C0 2%2C12C2%2C16.42 4.87%2C20.17 8.84%2C21.5C9.34%2C21.58 9.5%2C21.27 9.5%2C21C9.5%2C20.77 9.5%2C20.14 9.5%2C19.31C6.73%2C19.91 6.14%2C17.97 6.14%2C17.97C5.68%2C16.81 5.03%2C16.5 5.03%2C16.5C4.12%2C15.88 5.1%2C15.9 5.1%2C15.9C6.1%2C15.97 6.63%2C16.93 6.63%2C16.93C7.5%2C18.45 8.97%2C18 9.54%2C17.76C9.63%2C17.11 9.89%2C16.67 10.17%2C16.42C7.95%2C16.17 5.62%2C15.31 5.62%2C11.5C5.62%2C10.39 6%2C9.5 6.65%2C8.79C6.55%2C8.54 6.2%2C7.5 6.75%2C6.15C6.75%2C6.15 7.59%2C5.88 9.5%2C7.17C10.29%2C6.95 11.15%2C6.84 12%2C6.84C12.85%2C6.84 13.71%2C6.95 14.5%2C7.17C16.41%2C5.88 17.25%2C6.15 17.25%2C6.15C17.8%2C7.5 17.45%2C8.54 17.35%2C8.79C18%2C9.5 18.38%2C10.39 18.38%2C11.5C18.38%2C15.32 16.04%2C16.16 13.81%2C16.41C14.17%2C16.72 14.5%2C17.33 14.5%2C18.26C14.5%2C19.6 14.5%2C20.68 14.5%2C21C14.5%2C21.27 14.66%2C21.59 15.17%2C21.5C19.14%2C20.16 22%2C16.42 22%2C12A10%2C10 0 0%2C0 12%2C2Z'/%3E%3C/svg%3E") center / contain no-repeat;
+}

@@ -234,7 +234,14 @@ function createInvoices() {
 
 セルは「番地」か「行と列の番号」で指します。（2・3 章）
 
-![B2 のセルは、番地なら Range("B2")（GAS は getRange('B2')）、行と列の番号なら Cells(2, 2)（GAS は getRange(2, 2)）で指す。番号は 2 行目, 2 列目の順で、行が先、列が後](./images/01-cell-address.svg)
+:::::platform
+::::excel
+![B2 のセルは、番地なら Range("B2")、行と列の番号なら Cells(2, 2) で指す。番号は 2 行目, 2 列目の順で、行が先、列が後](./images/01-cell-address.svg)
+::::
+::::sheets
+![B2 のセルは、番地なら getRange('B2')、行と列の番号なら getRange(2, 2) で指す。番号は 2 行目, 2 列目の順で、行が先、列が後](./images/01-cell-address-gas.svg)
+::::
+:::::
 
 :::::platform
 ::::excel
@@ -291,7 +298,14 @@ salesSheet.getRange('A1').setValue('日付');
 
 明細の行数は月によって変わるので、最後の行を数えて使います。（3 章）
 
-![A 列のいちばん下の行（Rows.Count。1048576 行目）から End(xlUp)（Ctrl + ↑）で上へ飛ぶと、値がある最後の行の 31 行目で止まり、lastRow = 31 になる。GAS は sheet.getLastRow() で同じ 31 が返る](./images/02-last-row.svg)
+:::::platform
+::::excel
+![A 列のいちばん下の行（Rows.Count。1048576 行目）から End(xlUp) で上へ飛ぶと、値がある最後の行の 31 行目で止まり、lastRow = 31 になる](./images/02-last-row.svg)
+::::
+::::sheets
+![sheet.getLastRow() は、値がある最後の行番号の 31 を返し、lastRow = 31 になる](./images/02-last-row-gas.svg)
+::::
+:::::
 
 :::::platform
 ::::excel

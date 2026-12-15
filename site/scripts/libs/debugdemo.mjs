@@ -45,12 +45,14 @@
  */
 
 import path from 'node:path';
+import { materialIcon } from './material-icons.mjs';
 import {
   escapeHtml,
   extractGas,
   extractVba,
   gasNameOf,
-  highlightGas,
+  highlightGasLines,
+  browserHtml,
   inlineHtml,
   codeDirFor,
   readCode,
@@ -70,6 +72,14 @@ const ACTIONS = {
     run: { label: 'F5', title: 'F5 で実行する' },
     step: { label: 'F8', title: 'F8 で 1 行進める（ステップ イン）' },
     continue: { label: 'F5', title: 'F5 で続きを実行する（継続）' },
+    stop: { label: '■', title: '■（リセット）で実行を止める' },
+  },
+  // Mac の VBE（キーが Windows と違う。ブレークポイントと実行はクリックで行う）。
+  'excel-mac': {
+    break: { label: '●', title: '左の灰色の帯をクリックして、ブレークポイントを置く', off: 'もう一度クリックして、ブレークポイントを外す' },
+    run: { label: '▶', title: 'ツールバーの ▶ で実行する' },
+    step: { label: '⇧⌘I', title: 'Shift + ⌘ + I で 1 行進める（ステップ イン）' },
+    continue: { label: '▶', title: 'ツールバーの ▶ で続きを実行する（継続）' },
     stop: { label: '■', title: '■（リセット）で実行を止める' },
   },
   sheets: {
@@ -261,9 +271,10 @@ function buildStates(steps, code, where) {
 // ---- 描画 ----
 
 function codeLinesHtml(platform, c) {
+  const gasHtml = platform === 'sheets' ? highlightGasLines(c.lines) : null;
   return c.lines
     .map((l, i) => {
-      const text = platform === 'excel' ? highlightVba(l) : highlightGas(l);
+      const text = platform === 'excel' ? highlightVba(l) : gasHtml[i];
       const no = platform === 'sheets' ? `<span class="ddemo__no">${c.start + i}</span>` : '';
       return (
         `<div class="ddemo__line" data-line="${i}">` +
@@ -294,11 +305,11 @@ function vbeHtml(c, attrs, hasLog) {
     `<div class="ddemo__vbe-title">Microsoft Visual Basic for Applications${book}<span class="ddemo__mode" hidden> [中断]</span></div>` +
     `<div class="ddemo__vbe-menu" aria-hidden="true">${menus}</div>` +
     `<div class="ddemo__vbe-toolbar">` +
-    `<button type="button" class="ddemo__tool" data-act="run continue" title="Sub/ユーザー フォームの実行 ／ 継続 (F5)"><span class="ddemo__icon ddemo__icon--run" aria-hidden="true">▶</span>実行 (F5)</button>` +
+    `<button type="button" class="ddemo__tool" data-act="run continue" title="Sub/ユーザー フォームの実行 ／ 継続 (F5)"><span class="ddemo__icon ddemo__icon--run" aria-hidden="true">▶</span>実行<span class="os-only--windows"> (F5)</span></button>` +
     `<span class="ddemo__tool is-disabled" aria-hidden="true"><span class="ddemo__icon" aria-hidden="true">❚❚</span>中断</span>` +
     `<button type="button" class="ddemo__tool" data-act="stop" title="リセット"><span class="ddemo__icon ddemo__icon--stop" aria-hidden="true">■</span>リセット</button>` +
     `<span class="ddemo__sep" aria-hidden="true"></span>` +
-    `<button type="button" class="ddemo__tool" data-act="step" title="ステップ イン (F8)"><span class="ddemo__icon" aria-hidden="true">⤵</span>ステップ イン (F8)</button>` +
+    `<button type="button" class="ddemo__tool" data-act="step" title="ステップ イン (F8)"><span class="ddemo__icon" aria-hidden="true">⤵</span>ステップ イン<span class="os-only--windows"> (F8)</span><span class="os-only--mac"> (⇧⌘I)</span></button>` +
     `</div>` +
     `<div class="ddemo__vbe-window">` +
     `<div class="ddemo__vbe-wintitle">${escapeHtml(c.module)} (コード)</div>` +
@@ -324,26 +335,38 @@ function gasHtml(c, attrs, hasLog) {
     `<div class="ddemo__gas-bar"><span class="ddemo__gas-logo" aria-hidden="true"></span><span class="ddemo__gas-name">Apps Script</span>` +
     `<span class="ddemo__gas-project">無題のプロジェクト</span></div>` +
     `<div class="ddemo__gas-toolbar">` +
-    `<span class="ddemo__gbtn is-disabled" aria-hidden="true">▶ 実行</span>` +
-    `<button type="button" class="ddemo__gbtn" data-act="run">デバッグ</button>` +
-    (fn ? `<span class="ddemo__gas-fn">${escapeHtml(fn)}</span>` : '') +
+    `<span class="ddemo__gtool" aria-hidden="true">${materialIcon('undo')}</span>` +
+    `<span class="ddemo__gtool" aria-hidden="true">${materialIcon('redo')}</span>` +
+    `<span class="ddemo__sep" aria-hidden="true"></span>` +
+    `<span class="ddemo__gtool" aria-hidden="true">${materialIcon('save')}</span>` +
+    `<span class="ddemo__sep" aria-hidden="true"></span>` +
+    `<span class="ddemo__gbtn is-disabled" aria-hidden="true">${materialIcon('play_arrow')}実行</span>` +
+    `<button type="button" class="ddemo__gbtn" data-act="run">${materialIcon('frame_reload')}デバッグ</button>` +
+    (fn ? `<span class="ddemo__gas-fn">${escapeHtml(fn)}${materialIcon('arrow_drop_down')}</span>` : '') +
+    `<span class="ddemo__gbtn is-disabled" aria-hidden="true">${materialIcon('stop')}停止</span>` +
     `<span class="ddemo__sep" aria-hidden="true"></span>` +
     `<span class="ddemo__gas-logtoggle" aria-hidden="true">実行ログ</span>` +
+    `<span class="ddemo__sep" aria-hidden="true"></span>` +
     `</div>` +
     `<div class="ddemo__gas-main">` +
+    `<div class="ddemo__gas-files" aria-hidden="true">` +
+    `<div class="ddemo__gas-files-head">ファイル<span>${materialIcon('sort_by_alpha')}${materialIcon('add')}</span></div>` +
+    `<div class="ddemo__gas-files-item is-active">コード.gs</div>` +
+    `<div class="ddemo__gas-files-head">ライブラリ<span>${materialIcon('add')}</span></div>` +
+    `<div class="ddemo__gas-files-head">サービス<span>${materialIcon('add')}</span></div>` +
+    `</div>` +
     `<div class="ddemo__gas-left">` +
-    `<div class="ddemo__gas-file">${escapeHtml(path.basename(c.file))}</div>` +
     `<div class="ddemo__code" tabindex="0" role="region" aria-label="${escapeHtml(c.file)}">${codeLinesHtml('sheets', c)}</div>` +
     (hasLog ? logHtml('実行ログ') : '') +
     `</div>` +
     `<div class="ddemo__debugger" hidden>` +
-    `<div class="ddemo__panel-title">デバッガ</div>` +
+    `<div class="ddemo__panel-title ddemo__panel-title--gas">デバッガ<span class="ddemo__panel-icons" aria-hidden="true">${materialIcon('help')}${materialIcon('close')}</span></div>` +
     `<div class="ddemo__debugger-tools">` +
-    `<button type="button" class="ddemo__dbtn" data-act="continue" title="再開">▶</button>` +
-    `<button type="button" class="ddemo__dbtn" data-act="step" title="ステップ オーバー">↷</button>` +
-    `<span class="ddemo__dbtn is-disabled" title="ステップ イン" aria-hidden="true">↓</span>` +
-    `<span class="ddemo__dbtn is-disabled" title="ステップ アウト" aria-hidden="true">↑</span>` +
-    `<button type="button" class="ddemo__dbtn" data-act="stop" title="停止">■</button>` +
+    `<button type="button" class="ddemo__dbtn" data-act="continue" title="再開">${materialIcon('resume')}</button>` +
+    `<button type="button" class="ddemo__dbtn" data-act="step" title="ステップ オーバー">${materialIcon('step_over')}</button>` +
+    `<span class="ddemo__dbtn is-disabled" title="ステップ イン" aria-hidden="true">${materialIcon('step_into')}</span>` +
+    `<span class="ddemo__dbtn is-disabled" title="ステップ アウト" aria-hidden="true">${materialIcon('step_out')}</span>` +
+    `<button type="button" class="ddemo__dbtn" data-act="stop" title="停止">${materialIcon('stop')}</button>` +
     `</div>` +
     `<div class="ddemo__scope">変数</div>` +
     `<div class="ddemo__scope-name">Local</div>` +
@@ -381,9 +404,19 @@ export async function buildDebugDemo({ caption, attrs, lines, lectureAbsDir, whe
   const plan = steps.map((s, k) => ({ act: s.action, line: { excel: at[k].excel ?? null, sheets: at[k].sheets ?? null } }));
   const hasLog = (p) => steps.some((s) => s.log[p].length);
 
-  const label = (p, s, k) => (s.action === 'break' && at[k][p + 'Off'] ? '○' : ACTIONS[p][s.action].label);
-  const title = (p, s, k) => (s.action === 'break' && at[k][p + 'Off'] ? ACTIONS[p].break.off : ACTIONS[p][s.action].title);
-  const both = (fn) => PLATFORMS.map((p) => `<span class="sheet__only--${p}">${fn(p)}</span>`).join('');
+  const atKey = (p) => (p === 'excel-mac' ? 'excel' : p);
+  const label = (p, s, k) => (s.action === 'break' && at[k][atKey(p) + 'Off'] ? '○' : ACTIONS[p][s.action].label);
+  const title = (p, s, k) => (s.action === 'break' && at[k][atKey(p) + 'Off'] ? ACTIONS[p].break.off : ACTIONS[p][s.action].title);
+  // Excel は Windows と Mac で言い方が違えば両方を描き、<html data-os> で片方だけ出す（platform.css）。
+  const both = (fn) =>
+    PLATFORMS.map((p) => {
+      let inner = fn(p);
+      if (p === 'excel') {
+        const mac = fn('excel-mac');
+        if (mac !== inner) inner = `<span class="os-only--windows">${inner}</span><span class="os-only--mac">${mac}</span>`;
+      }
+      return `<span class="sheet__only--${p}">${inner}</span>`;
+    }).join('');
 
   const bar =
     `<div class="sheetdemo__bar">` +
@@ -425,7 +458,7 @@ export async function buildDebugDemo({ caption, attrs, lines, lectureAbsDir, whe
       )
       .join('') +
     `</div>`;
-  const apps = (code.excel ? vbeHtml(code.excel, attrs, hasLog('excel')) : '') + (code.sheets ? gasHtml(code.sheets, attrs, hasLog('sheets')) : '');
+  const apps = (code.excel ? vbeHtml(code.excel, attrs, hasLog('excel')) : '') + (code.sheets ? browserHtml(gasHtml(code.sheets, attrs, hasLog('sheets')), '', '', { tabs: ['editor'], active: 'editor' }) : '');
   const cap = caption ? `<figcaption class="sheetdemo__caption">${escapeHtml(caption)}</figcaption>` : '';
   const data = escapeHtml(JSON.stringify({ states, plan }));
   return (

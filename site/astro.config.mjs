@@ -66,6 +66,12 @@ const debugClient = readFileSync(
   'utf8',
 );
 
+// `::::vbedemo` の VBE の画面の動き（1 手ずつ進める）の client。全ページに inline 注入。
+const vbeClient = readFileSync(
+  fileURLToPath(new URL('./src/scripts/vbe-client.js', import.meta.url)),
+  'utf8',
+);
+
 /**
  * カスタム callout（remark-callout.mjs）を Starlight 標準の asides より「前」に
  * 登録するためのインライン統合。Starlight は astro:config:setup で自身の remark
@@ -145,6 +151,7 @@ export default defineConfig({
         './src/styles/cards.css',
         './src/styles/gbrowser.css',
         './src/styles/debug.css',
+        './src/styles/vbe.css',
       ],
       // テーマ切り替えの場所に Excel ／ スプレッドシートの切り替えを置き、いつもライトで表示する。
       components: {
@@ -171,6 +178,8 @@ export default defineConfig({
         { tag: 'script', content: sheetClient },
         // `::::debugdemo` のデバッガーの操作の client。
         { tag: 'script', content: debugClient },
+        // `::::vbedemo` の VBE の画面の client。
+        { tag: 'script', content: vbeClient },
       ],
       defaultLocale: 'root',
       locales: {
@@ -192,12 +201,12 @@ export default defineConfig({
         },
         // Starlight v0.39+ では autogenerate を items 配列に入れる（label と autogenerate を同階層に書けない）。
         // 章（セクション）を追加したらここに足す。
-        { label: '1. そのExcel作業、本当に手作業が必要？', items: [{ autogenerate: { directory: '01-why-automate' } }] },
-        { label: '2. はじめてのマクロを動かそう', items: [{ autogenerate: { directory: '02-first-macro' } }] },
-        { label: '3. Excel関数をVBAで再現しよう', items: [{ autogenerate: { directory: '03-reproduce-functions' } }] },
-        { label: '4. VBAだからできること', items: [{ autogenerate: { directory: '04-what-vba-can-do' } }] },
-        { label: '5. ボタンひとつで請求書を作ろう', items: [{ autogenerate: { directory: '05-invoice-button' } }] },
-        { label: '6. 扱いやすい表を作ろう', items: [{ autogenerate: { directory: '06-table-design' } }] },
+        { label: '1. その手作業は必要？', items: [{ autogenerate: { directory: '01-why-automate' } }] },
+        { label: '2. 初めてのマクロ', items: [{ autogenerate: { directory: '02-first-macro' } }] },
+        { label: '3. 関数をマクロで再現', items: [{ autogenerate: { directory: '03-reproduce-functions' } }] },
+        { label: '4. マクロにしかできないこと', items: [{ autogenerate: { directory: '04-what-vba-can-do' } }] },
+        { label: '5. 請求書を作ろう', items: [{ autogenerate: { directory: '05-invoice-button' } }] },
+        { label: '6. 扱いやすい表', items: [{ autogenerate: { directory: '06-table-design' } }] },
         {
           label: '付録',
           items: [

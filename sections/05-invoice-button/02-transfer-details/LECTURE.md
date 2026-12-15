@@ -14,7 +14,14 @@ title: 明細を書き写す
 [サンプルのスプレッドシートをコピー](./start-spreadsheet)
 :::
 
-前の節から続けている人は、そのブックのまま進めてください。ここから始める人は、上のボタンから 5-1（テンプレートをコピーして宛名を書く）を終えた状態のブックをダウンロードしてください。Excel では、マクロ入りのブック（`.xlsm`）を開くときに [マクロを有効にする](../../03-reproduce-functions/02-sum-and-sumif/LECTURE.md#ダウンロードしたブックのマクロを有効にする) 必要があります。スプレッドシートでは、上の「サンプルのスプレッドシートをコピー」で自分のドライブにコピーを作り、5-1 の「この節の完成コード」の欄にある `Invoice.gs` を Apps Script エディタに貼って、前の節を終えた状態にしてから進めてください。
+:::::platform
+::::excel
+前の節から続けている人は、そのブックのまま進めてください。ここから始める人は、上の **この節を始めるブックをダウンロード** から 5-1（テンプレートから作る）を終えた状態のブックを受け取ってください。マクロ入りのブック（`.xlsm`）を開くときは、[マクロを有効にする](../../03-reproduce-functions/02-sum-and-sumif/LECTURE.md#ダウンロードしたブックのマクロを有効にする) 必要があります。
+::::
+::::sheets
+前の節から続けている人は、そのスプレッドシートのまま進めてください。ここから始める人は、上の **サンプルのスプレッドシートをコピー** で自分のドライブにコピーを作り、5-1 の「この節の完成コード」の欄にある `Invoice.gs` を Apps Script エディタに貼って、前の節を終えた状態にしてから進めてください。
+::::
+:::::
 
 売上シートからその顧客の明細だけを請求書に書き写し、1 社分を 5 社分に広げます。
 
@@ -22,62 +29,12 @@ title: 明細を書き写す
 
 売上シートを上から順に見て、顧客名が一致する行だけを請求書の 12 行目から書き写します。第 3 章の `SumByCustomer` とほぼ同じ形です。違うのは、足すだけでなく **書き写す** ことと、書き写し先の行 `lineRow` を 1 つずつ下げていくことです。
 
-**書く場所:** 5-1 の「宛名と発行日」のあと、`End Sub`（GAS は最後の `}`）の前
-
 :::::platform
 ::::excel
-```vb
-    ' 売上からこの顧客の行だけを明細に転記する
-    lineRow = 12
-    total = 0
-    For i = 2 To lastSalesRow
-        If salesSheet.Cells(i, 2).Value = customerName Then
-            invoiceSheet.Cells(lineRow, 1).Value = salesSheet.Cells(i, 1).Value
-            invoiceSheet.Cells(lineRow, 2).Value = salesSheet.Cells(i, 3).Value
-            invoiceSheet.Cells(lineRow, 3).Value = salesSheet.Cells(i, 4).Value
-            invoiceSheet.Cells(lineRow, 4).Value = salesSheet.Cells(i, 5).Value
-            invoiceSheet.Cells(lineRow, 5).Value = salesSheet.Cells(i, 6).Value
-            total = total + salesSheet.Cells(i, 6).Value
-            lineRow = lineRow + 1
-        End If
-    Next i
-    invoiceSheet.Range("E33").Value = total
-    invoiceSheet.Range("B9").Value = total
-```
-
-新しい変数を使うので、`Sub` の先頭の `Dim` に次を足し、`lastSalesRow` を求める行も足します。
-
-```vb
-    Dim lastSalesRow As Long
-    Dim i As Long
-    Dim lineRow As Long
-    Dim total As Long
-```
-
-```vb
-    lastSalesRow = salesSheet.Cells(salesSheet.Rows.Count, 1).End(xlUp).Row
-```
+::diff[CreateInvoices に書き足す（+ の行を足す）]{file="stages/one-customer/vba/Invoice.bas" from="05-invoice-button/01-copy-template" fromFile="example/vba/Invoice.bas" title="Module1" heading="none"}
 ::::
 ::::sheets
-```js
-  // 売上からこの顧客の行だけを明細に転記する
-  const lastSalesRow = salesSheet.getLastRow();
-  let lineRow = 12;
-  let total = 0;
-  for (let i = 2; i <= lastSalesRow; i++) {
-    if (salesSheet.getRange(i, 2).getValue() === customerName) {
-      invoiceSheet.getRange(lineRow, 1).setValue(salesSheet.getRange(i, 1).getValue());
-      invoiceSheet.getRange(lineRow, 2).setValue(salesSheet.getRange(i, 3).getValue());
-      invoiceSheet.getRange(lineRow, 3).setValue(salesSheet.getRange(i, 4).getValue());
-      invoiceSheet.getRange(lineRow, 4).setValue(salesSheet.getRange(i, 5).getValue());
-      invoiceSheet.getRange(lineRow, 5).setValue(salesSheet.getRange(i, 6).getValue());
-      total = total + salesSheet.getRange(i, 6).getValue();
-      lineRow = lineRow + 1;
-    }
-  }
-  invoiceSheet.getRange('E33').setValue(total);
-  invoiceSheet.getRange('B9').setValue(total);
-```
+::diff[createInvoices に書き足す（+ の行を足す）]{file="stages/one-customer/gas/Invoice.gs" from="05-invoice-button/01-copy-template" fromFile="example/gas/Invoice.gs" title="コード.gs" heading="none"}
 ::::
 :::::
 
@@ -89,7 +46,7 @@ title: 明細を書き写す
 
 :::::platform
 ::::excel
-「顧客」シートの **請求書を作る** ボタンを押します（「開発」タブ →「マクロ」で `CreateInvoices` を選んで「実行」を押しても同じです）。
+「顧客」シートの **請求書を作る** ボタンを押します。
 ::::
 ::::sheets
 Apps Script エディタの関数の選択欄で `createInvoices` を選び、「▶ 実行」を押します。
@@ -127,47 +84,26 @@ tabs = 請求書_ひまわり商事 <- 請求書テンプレート
 
 :::::platform
 ::::excel
-```vb
-    lastCustomerRow = customerSheet.Cells(customerSheet.Rows.Count, 1).End(xlUp).Row
+::diff[CreateInvoices を書き換える（- の行を消し、+ の行を足す）]{file="stages/all-customers/vba/Invoice.bas" from="." fromFile="stages/one-customer/vba/Invoice.bas" title="Module1" heading="none" ignoreSpace="true"}
 
-    For c = 2 To lastCustomerRow
-        customerName = customerSheet.Cells(c, 1).Value
-        ' …5-1 とこの節で書いた、コピー〜合計までの行…
-    Next c
-
-    customerSheet.Activate
-    MsgBox (lastCustomerRow - 1) & " 件の請求書を作りました"
-```
-
-`Dim lastCustomerRow As Long` も足し、`lastCustomerRow` を求める行は `lastSalesRow` の行の下に置きます。
+`For c` 〜 `Next c` の間の行は、1 段（スペース 4 つ）字下げしておくと読みやすくなります。
 ::::
 ::::sheets
-```js
-  const lastSalesRow = salesSheet.getLastRow();
-  const lastCustomerRow = customerSheet.getLastRow();
+::diff[createInvoices を書き換える（- の行を消し、+ の行を足す）]{file="stages/all-customers/gas/Invoice.gs" from="." fromFile="stages/one-customer/gas/Invoice.gs" title="コード.gs" heading="none" ignoreSpace="true"}
 
-  for (let c = 2; c <= lastCustomerRow; c++) {
-    const customerName = customerSheet.getRange(c, 1).getValue();
-    // …5-1 とこの節で書いた、コピー〜合計までの行…
-  }
-
-  ss.setActiveSheet(customerSheet);
-  SpreadsheetApp.getUi().alert((lastCustomerRow - 1) + ' 件の請求書を作りました');
-```
-
-明細の前に書いた `const lastSalesRow = ...` の行は、くり返しの外（前）に移します。
+`for` の `{ }` の中の行は、1 段（スペース 2 つ）字下げしておくと読みやすくなります。
 ::::
 :::::
 
-くり返しが終わったら、顧客シートに戻して（VBA は `customerSheet.Activate`、GAS は `ss.setActiveSheet(customerSheet)`）、何件作ったかをメッセージで知らせます。顧客は 2 行目からなので、件数は `lastCustomerRow - 1` です。
+くり返しが終わったら、何件作ったかをメッセージで知らせます。顧客は 2 行目からなので、件数は `lastCustomerRow - 1` です。
 
-実行する前に、さっき作った「請求書_ひまわり商事」シートを手で削除してください（5-1 と同じです）。残したまま実行すると「その名前はすでに使用されています」のエラーで止まり、名前を付けられなかったテンプレートのコピー（Excel は「請求書テンプレート (2)」、スプレッドシートは「請求書テンプレート のコピー」）も残ります。そのときは、そのシートも削除してからやり直してください。
+実行する前に、さっき作った「請求書_ひまわり商事」シートを手で削除してください（5-1 と同じです）。残したまま実行すると「その名前はすでに使用されています」のエラーで止まり、名前を付けられなかったテンプレートのコピー（:excel[「請求書テンプレート (2)」]:sheets[「請求書テンプレート のコピー」]）も残ります。そのときは、そのシートも削除してからやり直してください。
 
 実行すると、5 社分の請求書シートができます。
 
 :::::platform
 ::::excel
-「顧客」シートの **請求書を作る** ボタンを押します（「開発」タブ →「マクロ」で `CreateInvoices` を選んで「実行」を押しても同じです）。
+「顧客」シートの **請求書を作る** ボタンを押します。
 ::::
 ::::sheets
 Apps Script エディタの関数の選択欄で `createInvoices` を選び、「▶ 実行」を押します。
@@ -243,7 +179,14 @@ msgbox = 5 件の請求書を作りました
 
 もう一度実行すると「その名前はすでに使用されています」というエラーになります。そこで、作る前に前回の請求書シートを消す `DeleteInvoices` を用意して、最初に呼びます。
 
-![シート名が「請求書_」で始まるかで分ける。売上・顧客・請求書テンプレートは残し、請求書_ひまわり商事など 5 枚の請求書シートは消す](./images/03-delete-tabs.svg)
+:::::platform
+::::excel
+![シート名が「請求書_」で始まるか（Left(ws.Name, 4) = "請求書_"）で分ける。売上・顧客・請求書テンプレートは残し、請求書_ひまわり商事など 5 枚の請求書シートは消す](./images/03-delete-tabs.svg)
+::::
+::::sheets
+![シート名が「請求書_」で始まるか（startsWith('請求書_')）で分ける。売上・顧客・請求書テンプレートは残し、請求書_ひまわり商事など 5 枚の請求書シートは消す](./images/03-delete-tabs-gas.svg)
+::::
+:::::
 
 :::::platform
 ::::excel
@@ -287,7 +230,7 @@ function deleteInvoices() {
 
 :::::platform
 ::::excel
-「開発」タブ →「マクロ」で `DeleteInvoices` を選んで「実行」を押します。
+VBE で `DeleteInvoices` の中をクリックし、ツールバーの **▶**（Sub/ユーザー フォームの実行）を押します。
 ::::
 ::::sheets
 Apps Script エディタの関数の選択欄で `deleteInvoices` を選び、「▶ 実行」を押します。

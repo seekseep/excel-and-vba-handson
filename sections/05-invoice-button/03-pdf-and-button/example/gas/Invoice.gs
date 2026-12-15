@@ -2,7 +2,6 @@ function onOpen() {
   SpreadsheetApp.getUi()
     .createMenu('請求書')
     .addItem('請求書を作る', 'createInvoices')
-    .addItem('請求書シートを消す', 'deleteInvoices')
     .addToUi();
 }
 
@@ -51,7 +50,6 @@ function createInvoices() {
     savePdf_(ss, invoiceSheet);
   }
 
-  ss.setActiveSheet(customerSheet);
   SpreadsheetApp.getUi().alert((lastCustomerRow - 1) + ' 件の請求書を作りました');
 }
 

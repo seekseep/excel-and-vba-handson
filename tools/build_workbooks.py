@@ -400,10 +400,46 @@ def save_xlsm(wb, lecture_dir, name, buttons=()):
     print(f"[build_workbooks] {xlsm_path.relative_to(ROOT)}（マクロ入り）")
 
 
+SCORES = [
+    # 名前, 点数（None は欠席）
+    ("青木", 80),
+    ("石田", 70),
+    ("上野", None),
+    ("江口", 90),
+    ("小川", 60),
+]
+
+
+def build_scores_33(lecture_dir):
+    """3-3 の練習用ブック。正しい平均は 4 人で 75 点、間違いのマクロは 5 人で割って 60 点を出す。"""
+    wb = Workbook()
+    ws = wb.active
+    ws.title = "テスト"
+    for col, h in enumerate(["名前", "点数"], start=1):
+        cell = ws.cell(row=1, column=col, value=h)
+        cell.font = BOLD
+        cell.fill = HEADER_FILL
+        cell.border = BOX
+    for r, (name, score) in enumerate(SCORES, start=2):
+        ws.cell(row=r, column=1, value=name).border = BOX
+        ws.cell(row=r, column=2, value=score).border = BOX
+    label = ws["D1"]
+    label.value = "平均点"
+    label.font = BOLD
+    label.fill = HEADER_FILL
+    label.border = BOX
+    ws["D2"].border = BOX
+    ws["D2"].fill = INPUT_FILL
+    ws.column_dimensions["A"].width = 10
+    ws.column_dimensions["B"].width = 8
+    ws.column_dimensions["C"].width = 3
+    ws.column_dimensions["D"].width = 10
+    save(wb, lecture_dir, "scores")
+
+
 # 節ごとのボタン。表示する文字は本文（「◯◯」ボタンを押します）と揃える
 INVOICE_BUTTONS = {
     "CreateInvoices": Button("顧客", "F2", "請求書を作る", "CreateInvoices"),
-    "DeleteInvoices": Button("顧客", "F5", "請求書シートを消す", "DeleteInvoices"),
 }
 
 
@@ -627,8 +663,6 @@ def main():
     for lecture, end_state, buttons, with_start in (
         ("01-calc-amounts", end_31, (), True),
         ("02-sum-and-sumif", end_32, (), False),
-        ("03-debugger-intro", end_32, (), False),
-        ("04-debugging", end_32, (), True),
     ):
         wb = Workbook()
         ws = wb.active
@@ -636,6 +670,9 @@ def main():
         write_sales_sheet(ws, sales, with_amount=False)
         write_summary_area(ws)
         save(wb, SECTIONS / "03-reproduce-functions" / lecture, "sales", end_state, buttons, with_start=with_start)
+
+    # 3-3: デバッグの練習だけは売上から離れて、テストの点数の表（欠席の人は空欄）。マクロは間違いを残したまま入れる
+    build_scores_33(SECTIONS / "03-reproduce-functions" / "03-debugging")
 
     # 4 章: 同じ表を金額まで埋めた状態（デモは集計済みの表から始める）
     for lecture, buttons in (
@@ -650,12 +687,12 @@ def main():
         save(wb, SECTIONS / "04-what-vba-can-do" / lecture, "sales", buttons=buttons)
 
     # 5 章: 金額まで埋まった売上明細 + 顧客 + 請求書テンプレート
-    # 「請求書を作る」は 5-1、「請求書シートを消す」は 5-3 で受講者が置く。.xlsx は 5-1〜5-3 で同じ
+    # 「請求書を作る」は 5-1 で受講者が置く。.xlsx は 5-1〜5-3 で同じ
     create = pick(INVOICE_BUTTONS, "CreateInvoices")
     for lecture, buttons, with_start in (
         ("01-copy-template", create, True),
         ("02-transfer-details", create, False),
-        ("03-pdf-and-button", list(INVOICE_BUTTONS.values()), False),
+        ("03-pdf-and-button", create, False),
     ):
         wb = Workbook()
         ws = wb.active
