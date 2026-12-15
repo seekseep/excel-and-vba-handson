@@ -40,7 +40,7 @@ right, gy, h = grid(c, gas=False)
 y31 = gy + h * 6.5
 ybottom = gy + h * 9.5
 c.link((right + 8, ybottom), (right + 8, y31), route="elbow", start="e", end="e", stub=40)
-c.text(right + 24, (y31 + ybottom) / 2 - 4, "End(xlUp)\nCtrl + ↑ で上へ", scale="body", align="left", font="technical")
+c.text(right + 24, (y31 + ybottom) / 2 - 4, "End(xlUp)\nで上へ飛ぶ", scale="body", align="left", font="technical")
 tx = 430
 c.text(tx, gy + h * 1.5, "Cells(Rows.Count, 1)", scale="label", align="left", font="technical", fill="#0f172a")
 c.text(tx + 24, gy + h * 1.5 + 30, ".End(xlUp).Row", scale="label", align="left", font="technical", fill="#0f172a")

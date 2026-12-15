@@ -300,7 +300,7 @@ salesSheet.getRange('A1').setValue('日付');
 
 :::::platform
 ::::excel
-![A 列のいちばん下の行（Rows.Count。1048576 行目）から End(xlUp)（Ctrl + ↑）で上へ飛ぶと、値がある最後の行の 31 行目で止まり、lastRow = 31 になる](./images/02-last-row.svg)
+![A 列のいちばん下の行（Rows.Count。1048576 行目）から End(xlUp) で上へ飛ぶと、値がある最後の行の 31 行目で止まり、lastRow = 31 になる](./images/02-last-row.svg)
 ::::
 ::::sheets
 ![sheet.getLastRow() は、値がある最後の行番号の 31 を返し、lastRow = 31 になる](./images/02-last-row-gas.svg)

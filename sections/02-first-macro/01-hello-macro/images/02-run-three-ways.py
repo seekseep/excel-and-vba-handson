@@ -1,4 +1,4 @@
-"""Excel でマクロを動かす 3 つの入口。VBE の F5、「開発」→「マクロ」の一覧、シートのボタン。どれも同じ Hello が動く（SOURCE-PATH-GOAL の合流）。"""
+"""Excel でマクロを動かす 3 つの入口。VBE の ▶、「開発」→「マクロ」の一覧、シートのボタン。どれも同じ Hello が動く（SOURCE-PATH-GOAL の合流）。"""
 import pathlib
 import sys
 sys.path.insert(0, str(next(p / ".claude/skills/genfig" for p in pathlib.Path(__file__).resolve().parents if (p / ".claude/skills/genfig").is_dir())))
@@ -6,7 +6,7 @@ from genfig import Canvas
 
 c = Canvas(1000, 420)
 ways = [
-    (40, "VBE で F5", "Sub の中にカーソルを置く\n（ツールバーの ▶ でも同じ）"),
+    (40, "VBE の ▶", "Sub の中をクリックして\nツールバーの ▶"),
     (150, "「開発」→「マクロ」", "一覧から Hello を選んで\n「実行」"),
     (260, "シートのボタン", "ボタンを押す\n（置き方は第 5 章）"),
 ]

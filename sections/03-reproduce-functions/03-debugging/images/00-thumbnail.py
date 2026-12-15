@@ -9,8 +9,8 @@ stop = c.node(130, 140, "ブレークポイント\nで止める", emoji_cp="1f53
 look = c.node(400, 140, "変数の値を見る", emoji_cp="1f50d")                # 🔍
 step = c.node(660, 140, "1 行だけ進める", emoji_cp="23ed")                 # ⏭️
 bug = c.node(910, 140, "おかしな値を\n見つける", emoji_cp="1f41e")         # 🐞
-c.link(stop, look, label="F5")
-c.link(look, step, label="F8")
+c.link(stop, look, label="▶ 実行")
+c.link(look, step, label="1 行ずつ")
 c.link(step, look, label="くり返す", primary=False, route="elbow", start="s", end="s")
 c.link(step, bug, dash="dashed")
 c.save("00-thumbnail.svg")

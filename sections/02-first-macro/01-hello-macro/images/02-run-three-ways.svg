@@ -2,8 +2,8 @@
 <defs><marker id="aR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="#475569"/></marker><marker id="aRsub" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="#94a3b8"/></marker></defs>
 <rect x="0" y="0" width="1000" height="420" fill="#ffffff"/>
 <rect x="30" y="40" width="340" height="100" rx="16" fill="#dbeafe" stroke="#3b82f6" stroke-width="2.0"/>
-<text x="200" y="78" text-anchor="middle" font-size="23.61111111111111" fill="#0f172a" font-weight="600">VBE で F5</text>
-<text x="200" y="104" text-anchor="middle" font-size="20.833333333333332" fill="#475569" font-weight="400"><tspan x="200" dy="0">Sub の中にカーソルを置く</tspan><tspan x="200" dy="30.2083">（ツールバーの ▶ でも同じ）</tspan></text>
+<text x="200" y="78" text-anchor="middle" font-size="23.61111111111111" fill="#0f172a" font-weight="600">VBE の ▶</text>
+<text x="200" y="104" text-anchor="middle" font-size="20.833333333333332" fill="#475569" font-weight="400"><tspan x="200" dy="0">Sub の中をクリックして</tspan><tspan x="200" dy="30.2083">ツールバーの ▶</tspan></text>
 <rect x="30" y="150" width="340" height="100" rx="16" fill="#dbeafe" stroke="#3b82f6" stroke-width="2.0"/>
 <text x="200" y="188" text-anchor="middle" font-size="23.61111111111111" fill="#0f172a" font-weight="600">「開発」→「マクロ」</text>
 <text x="200" y="214" text-anchor="middle" font-size="20.833333333333332" fill="#475569" font-weight="400"><tspan x="200" dy="0">一覧から Hello を選んで</tspan><tspan x="200" dy="30.2083">「実行」</tspan></text>
