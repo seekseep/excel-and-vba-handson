@@ -47,11 +47,30 @@ const ACTION_RE = /^(new|dev|open|insert|type|run)\s*:\s*(.*)$/;
 const ACTIONS = {
   new: { label: '空白のブック', title: '「ファイル」→「新規」→「空白のブック」で新しいブックを作る' },
   dev: { label: '「開発」タブ', title: 'リボンの「開発」タブを押す' },
-  open: { label: 'Visual Basic', title: '「Visual Basic」で VBE を開く（Windows は Alt + F11、Mac は Option + F11 でも開く）' },
-  insert: { label: '標準モジュール', title: '「挿入」→「標準モジュール」で Module1 を作る（Mac は画面いちばん上のメニューバーの「挿入」）' },
+  open: { label: 'Visual Basic', title: {
+    windows: '「Visual Basic」で VBE を開く（Alt + F11 でも開く）',
+    mac: '「Visual Basic」で VBE を開く（Option + F11 でも開く）',
+  } },
+  insert: { label: '標準モジュール', title: {
+    windows: '「挿入」→「標準モジュール」で Module1 を作る',
+    mac: '画面いちばん上のメニューバーの「挿入」→「標準モジュール」で Module1 を作る',
+  } },
   type: { label: 'コードを書く', title: 'Module1 のコードの画面に書く' },
-  run: { label: '▶ 実行', title: 'ツールバーの ▶ で実行する（Windows は F5 でも同じ）' },
+  run: { label: '▶ 実行', title: {
+    windows: 'ツールバーの ▶ で実行する（F5 でも同じ）',
+    mac: 'ツールバーの ▶ で実行する',
+  } },
 };
+// title は文字列か { windows, mac }。OS で違うときは両方を出し、CSS（data-os）で片方だけ見せる。
+function titleText(t) {
+  return typeof t === 'string' ? t : t.windows;
+}
+function titleHtml(t) {
+  if (typeof t === 'string') return escapeHtml(t);
+  return `<span class="os-only os-only--windows">${escapeHtml(t.windows)}</span>` +
+    `<span class="os-only os-only--mac">${escapeHtml(t.mac)}</span>`;
+}
+
 const GAS_ACTIONS = {
   open: { label: 'Apps Script', title: 'メニューの「拡張機能」→「Apps Script」で、エディタを新しいタブで開く' },
   type: { label: 'コードを書く', title: '「コード.gs」の function myFunction() { } を消して、コードを書く' },
@@ -94,7 +113,7 @@ function frame({ steps, actions, stage, caption, data, sheets = false }) {
   const plan = steps.map((s) => s.action);
   const guide =
     `<ol class="sheetdemo__guide fdemo__steps vdemo__steps" aria-label="手順">` +
-    steps.map((s, k) => `<li data-vstep="${k + 1}"><button type="button" class="fdemo__goto" title="${escapeHtml(actions[s.action].title)}">${escapeHtml(actions[s.action].label)}</button></li>`).join('') +
+    steps.map((s, k) => `<li data-vstep="${k + 1}"><button type="button" class="fdemo__goto" title="${escapeHtml(titleText(actions[s.action].title))}">${escapeHtml(actions[s.action].label)}</button></li>`).join('') +
     `</ol>`;
   const explain =
     `<div class="fdemo__explain" aria-live="polite">` +
@@ -102,7 +121,7 @@ function frame({ steps, actions, stage, caption, data, sheets = false }) {
     steps
       .map(
         (s, k) =>
-          `<div class="vdemo__say" data-vstep="${k + 1}" hidden><p class="fdemo__say-title">${escapeHtml(actions[s.action].title)}</p>` +
+          `<div class="vdemo__say" data-vstep="${k + 1}" hidden><p class="fdemo__say-title">${titleHtml(actions[s.action].title)}</p>` +
           s.notes.map((n) => `<p class="fdemo__say-note">${inlineHtml(n)}</p>`).join('') +
           `</div>`,
       )
