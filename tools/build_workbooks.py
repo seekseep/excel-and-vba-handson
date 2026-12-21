@@ -5,7 +5,7 @@
   - .xlsx … マクロなし。節を始める状態。本文の表計算デモが描き、章の最初の節ではそのまま配る。
            同じ章で中身が変わらない節には置かない（デモは src= で最初の節のブックを指す）
   - .xlsm … .xlsx と同じ中身に、その節を終えた状態のマクロ（example/vba/*.bas）を入れたもの。
-           Excel の受講者がダウンロードするのはこちら（build-downloads.mjs）
+           Excel の受講者がダウンロードするのはこちら
 スプレッドシートの受講者は、Google ドライブのサンプルをコピーして始める（sections/spreadsheets.json）。
 .xlsm のマクロの部分（vbaProject.bin）は tools/vba_project.py が仕様どおりに組み立てる（Excel は不要）。
 
