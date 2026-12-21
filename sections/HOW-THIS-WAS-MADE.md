@@ -11,21 +11,17 @@ title: 付録
 
 ## genfig ― 説明文から図を作る
 
-[genfig](https://github.com/seekseep/genfig-skill) は、「ブラウザがサーバーにリクエストを送る」のような説明文から、FigJam 風の図（SVG）を作るスキルです。説明に含まれる関係（流れ・入れ物・分かれる・くり返す など）を読み取り、絵文字と図形を並べて矢印でつなぎます。
+genfig は、「ブラウザがサーバーにリクエストを送る」のような説明文から、FigJam 風の図（SVG）を作るスキルです。説明に含まれる関係（流れ・入れ物・分かれる・くり返す など）を読み取り、絵文字と図形を並べて矢印でつなぎます。
 
 ![月末の 5 つの作業を、genfig で図にしたもの](./01-why-automate/01-monthly-closing/images/01-monthly-work.svg)
 
 この教材の図（各節の先頭の図や、上の「月末の 5 つの作業」の図）は、すべて genfig で作りました。図は 1 枚ずつ Python のスクリプトとして各節の `images/` に残してあるので、文言を直して作り直すこともできます。
 
-```sh
-git clone https://github.com/seekseep/genfig-skill.git ~/.claude/skills/genfig
-```
-
-入れたあとは、Claude Code に「この説明に図を入れて」「〜の図を作って」と頼むと使われます。
+Claude Code に「この説明に図を入れて」「〜の図を作って」と頼むと使われます。
 
 ## handson-builder ― ハンズオン教材のリポジトリを組み立てる
 
-[handson-builder](https://github.com/seekseep/handson-builder) は、勉強会・ハンズオン教材のリポジトリを丸ごと組み立てるスキルです。「章 ＋ 節」の 2 階層の本文、節ごとに動かせるサンプル、それを取り込んだ解説サイト（Astro Starlight）、GitHub Pages への自動公開までを、決まった形でそろえます。
+handson-builder は、勉強会・ハンズオン教材のリポジトリを丸ごと組み立てるスキルです。「章 ＋ 節」の 2 階層の本文、節ごとに動かせるサンプル、それを取り込んだ解説サイト（Astro Starlight）、GitHub Pages への自動公開までを、決まった形でそろえます。
 
 この教材で使っている、次のような仕組みもこのスキルに入っています。
 
@@ -36,8 +32,4 @@ git clone https://github.com/seekseep/genfig-skill.git ~/.claude/skills/genfig
 
 Office マクロ（VBA ＋ GAS）のほかに、Cloudflare、Docker と PostgreSQL、ブラウザだけで動くアプリ（ゲームなど）の教材にも対応しています。
 
-```sh
-git clone https://github.com/seekseep/handson-builder.git ~/.claude/skills/handson-builder
-```
-
-入れたあとは、Claude Code に「○○の勉強会教材を作って」「VBA のハンズオンを作って」と頼むと使われます。
+Claude Code に「○○の勉強会教材を作って」「VBA のハンズオンを作って」と頼むと使われます。
